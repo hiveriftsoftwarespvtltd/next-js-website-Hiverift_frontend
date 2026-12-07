@@ -17,6 +17,7 @@ import {
   Globe
 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import { Button } from "./ui/button";
 
 const serviceOptions = [
@@ -114,6 +115,7 @@ export function ProjectEnquiry() {
       const res = await submitContactForm(data);
 
       if (res.success) {
+        trackLeadConversion("homepage_enquiry_form", formData.service);
         setSubmitStatus("success");
         setFormData({
           name: "",

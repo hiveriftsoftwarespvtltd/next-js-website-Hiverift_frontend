@@ -177,8 +177,11 @@ function WebDevelopmentMockup() {
                 <img
                   src={curTab.image}
                   alt={curTab.imageAlt}
-                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500 opacity-90"
+                  width={800}
+                  height={450}
                   loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500 opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
                 
@@ -344,6 +347,10 @@ function EcommerceFlowAnimation() {
                 <img
                   src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400"
                   alt="Product Detail"
+                  width={88}
+                  height={88}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -400,6 +407,10 @@ function EcommerceFlowAnimation() {
                   <img
                     src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=150"
                     alt="Cart Item"
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
                     className="w-10 h-10 rounded-lg object-cover border border-slate-200"
                   />
                   <div>

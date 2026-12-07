@@ -10,23 +10,40 @@ interface Props {
 
 export const dynamic = "force-dynamic";
 
+async function resolveBlogPost(id: string) {
+  const staticMatch = blogPosts.find(
+    (p) => p.id === Number(id) || String(p.id) === String(id) || p.slug === id
+  );
+  const apiMatch = await getBlogByIdFromApi(id);
+  return apiMatch || staticMatch || undefined;
+}
+
+function getCanonicalBlogUrl(post: { id: string | number; slug?: string; seo?: { canonicalUrl?: string } }) {
+  const primarySlug = post.slug || String(post.id);
+  const defaultCanonical = `https://hiverift.com/blog/${primarySlug}`;
+  const custom = post.seo?.canonicalUrl?.trim();
+  if (!custom) return defaultCanonical;
+  // Never emit an ID-based canonical if a clean slug exists
+  const endsWithRawId = /\/blog\/([a-f0-9]{24}|\d+)\/?$/i.test(custom);
+  if (endsWithRawId && post.slug) return defaultCanonical;
+  return custom;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  let post = blogPosts.find((p) => p.id === Number(id) || String(p.id) === String(id) || p.slug === id);
-  if (!post) {
-    post = (await getBlogByIdFromApi(id)) || undefined;
-  }
+  const post = await resolveBlogPost(id);
 
   if (!post) {
     return {
       title: "Article Details | HiveRift Blog",
       description: "Read latest articles and insights on HiveRift Blog.",
+      robots: { index: false, follow: true },
     };
   }
 
   const metaTitle = post.seo?.metaTitle || `${post.title} | HiveRift Blog`;
   const metaDescription = post.seo?.metaDescription || post.desc;
-  const canonicalUrl = post.seo?.canonicalUrl || `https://hiverift.com/blog/${post.slug || post.id}`;
+  const canonicalUrl = getCanonicalBlogUrl(post);
   const ogTitle = post.seo?.ogTitle || post.title;
   const ogDescription = post.seo?.ogDescription || post.desc;
   const ogImage = post.seo?.ogImage || post.image;
@@ -66,10 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogDetailPage({ params }: Props) {
   const { id } = await params;
-  let post = blogPosts.find((p) => p.id === Number(id) || String(p.id) === String(id) || p.slug === id);
-  if (!post) {
-    post = (await getBlogByIdFromApi(id)) || undefined;
-  }
+  const post = await resolveBlogPost(id);
 
   const initialPost = post || {
     id: id,

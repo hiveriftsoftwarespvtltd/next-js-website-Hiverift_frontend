@@ -19,10 +19,15 @@ import { Footer } from "@/app/components/Footer";
 import { MobileStickyBar } from "@/app/components/MobileStickyBar";
 
 export const metadata: Metadata = {
-  title: "Website Development Company in Delhi NCR | HiveRift",
-  description: "Professional web design, apps, SEO, and software services in Delhi NCR for growth-focused brands.",
+  title: "HiveRift | Software Engineering, Web & AI Solutions in Delhi NCR",
+  description: "Full-stack software engineering agency in Delhi NCR building custom websites, eCommerce stores, mobile apps, ERP systems, and AI automation.",
   alternates: {
     canonical: "https://hiverift.com",
+    languages: {
+      "en-IN": "https://hiverift.com",
+      "en-US": "https://hiverift.us",
+      "x-default": "https://hiverift.com",
+    },
   },
   openGraph: {
     title: "Web Development & Website Design Company in Delhi NCR | HiveRift",

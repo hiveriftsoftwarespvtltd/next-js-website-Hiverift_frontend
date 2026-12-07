@@ -39,6 +39,7 @@ import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import { EcommerceTechCanvas } from "./components/EcommerceTechCanvas";
 import { EcommerceHeroShowcase } from "./components/EcommerceHeroShowcase";
 import { EcommerceArchitectureComparison } from "./components/EcommerceArchitectureComparison";
@@ -235,6 +236,7 @@ export default function EcommerceContent() {
 
       const res = await submitContactForm(data);
       if (res.success) {
+        trackLeadConversion("ecommerce_service_form", `eCommerce: ${formData.storeType}`);
         Swal.fire({
           icon: "success",
           title: "eCommerce Requirements Received!",
@@ -564,15 +566,51 @@ export default function EcommerceContent() {
               <div className="text-xs font-mono text-emerald-300 font-bold">Omnichannel ERP • Warehouse Sync</div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#063326]/80 border border-emerald-800/80 hover:border-emerald-500/60 transition-all">
-              <div className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider mb-2">
-                #custom_ecommerce_delhi
+            <div className="p-6 rounded-2xl bg-[#063326]/80 border border-emerald-800/80 hover:border-emerald-500/60 transition-all flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                  #custom_ecommerce_delhi
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">Custom eCommerce Website Development Delhi</h3>
+                <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                  Headless Next.js 15 &amp; Shopify Storefront API architectures engineered for high-concurrency flash sales, bespoke product configurators, and 99.99% uptime—proven on our{" "}
+                  <Link href="/case-studies/buxaa-travel" className="text-emerald-300 underline decoration-emerald-500/60 hover:text-emerald-200 font-semibold">
+                    BUXAA headless eCommerce architecture
+                  </Link>{" "}
+                  deployment.
+                </p>
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Custom eCommerce Website Development Delhi</h3>
-              <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                Headless Next.js 15 & Shopify Storefront API architectures engineered for high-concurrency flash sales, bespoke product configurators, and 99.99% uptime.
-              </p>
               <div className="text-xs font-mono text-emerald-300 font-bold">Headless Next.js • Zero Vendor Lock-in</div>
+            </div>
+          </div>
+
+          {/* Proven Headless eCommerce Case Study Callout (BUXAA) */}
+          <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#063326]/90 border border-emerald-700/60 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+                Featured Headless Architecture Case Study
+              </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                BUXAA Travel Gear — Next.js Headless eCommerce Architecture
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                See how HiveRift migrated BUXAA off marketplace dependence onto a custom Next.js headless eCommerce architecture with sub-second page transitions, 360-degree product inspection, and a 1-click UPI &amp; Razorpay checkout funnel.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/case-studies/buxaa-travel"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg"
+              >
+                <span>Read BUXAA Case Study</span>
+                <ArrowRight size={14} />
+              </Link>
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition-all"
+              >
+                <span>All Case Studies</span>
+              </Link>
             </div>
           </div>
         </div>

@@ -140,7 +140,7 @@ export async function getBlogByIdFromApi(id: string): Promise<BlogPost | null> {
     console.warn("Backend API unavailable for ID, falling back to static blogData:", error);
   }
 
-  return blogPosts.find(p => String(p.id) === String(id)) || null;
+  return blogPosts.find(p => String(p.id) === String(id) || p.slug === id) || null;
 }
 
 export async function seedBlogsApi() {

@@ -121,6 +121,10 @@ export function DelhiNcrNetworkShowcase() {
             <img
               src="/delhi-ncr-network-map.png"
               alt="HiveRift Delhi NCR Network Coverage Map - Gurgaon, Delhi, Noida"
+              width={1024}
+              height={341}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto max-h-[360px] sm:max-h-[420px] object-contain transition-transform duration-700 group-hover:scale-[1.015]"
             />
           </div>

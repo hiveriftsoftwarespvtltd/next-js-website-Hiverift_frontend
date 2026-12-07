@@ -60,6 +60,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     id: 1,
+    slug: "why-your-rs-5000-website-is-costing-you-more",
     category: "Web Development",
     title: "Why Your Rs. 5,000 Website Is Costing You More Than You Think",
     desc: "Cheap websites may save money upfront but lose you customers daily. Here's the real cost of a bad website for Indian businesses.",
@@ -96,6 +97,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 2,
+    slug: "how-indian-smes-can-get-10x-more-leads-without-doubling-budget",
     category: "Digital Marketing",
     title: "How Indian SMEs Can Get 10x More Leads Without Doubling Their Budget",
     desc: "Smart digital marketing doesn't mean spending more it means spending right. Here's the playbook for Indian SMEs in 2026.",
@@ -132,6 +134,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 3,
+    slug: "local-seo-for-indian-businesses-rank-1-in-your-city",
     category: "SEO",
     title: "Local SEO for Indian Businesses: How to Rank #1 in Your City",
     desc: "Local SEO is the most underused growth tool for Indian small businesses. Here's a step-by-step guide to ranking in your city.",
@@ -168,6 +171,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 4,
+    slug: "does-your-business-actually-need-a-mobile-app",
     category: "Mobile Apps",
     title: "Does Your Business Actually Need a Mobile App? Here's How to Decide",
     desc: "Not every business needs a mobile app but the ones that do see massive growth. Here's an honest guide to deciding if an app is right.",
@@ -204,6 +208,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 5,
+    slug: "why-8-out-of-10-indian-startups-fail-online",
     category: "Business Growth",
     title: "Why 8 Out of 10 Indian Startups Fail Online",
     desc: "Most Indian startups make the same 5 digital mistakes. Here's what they are and how to avoid them before they cost you.",
@@ -240,6 +245,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 6,
+    slug: "ai-for-indian-businesses-in-2026-whats-actually-useful",
     category: "Tech & AI",
     title: "AI for Indian Businesses in 2026: What's Actually Useful",
     desc: "AI is everywhere in 2026 but which AI tools actually help Indian businesses grow? Here's an honest breakdown.",

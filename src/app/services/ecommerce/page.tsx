@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import EcommerceContent from "./EcommerceContent";
-import { createBreadcrumbSchema, createFAQSchema, siteConfig } from "@/app/config/schema";
+import { createBreadcrumbSchema } from "@/app/config/schema";
 
 export const metadata: Metadata = {
   title: "Ecommerce Website Development Company in Delhi NCR | HiveRift",
@@ -45,20 +45,13 @@ export default function EcommercePage() {
 
   const ecommerceServiceSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": "https://hiverift.com/services/ecommerce#service",
+    serviceType: "eCommerce Website Development",
     name: "HiveRift - eCommerce Website Development Company in Delhi NCR",
     url: "https://hiverift.com/services/ecommerce",
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    priceRange: "Custom Milestone Scoping",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.streetAddress,
-      addressLocality: "New Delhi",
-      addressRegion: "Delhi",
-      postalCode: "110005",
-      addressCountry: "IN",
+    provider: {
+      "@id": "https://hiverift.com/#organization",
     },
     areaServed: [
       { "@type": "City", name: "Delhi" },

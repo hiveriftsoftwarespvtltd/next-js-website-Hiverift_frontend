@@ -566,6 +566,10 @@ export default function LocationsContent() {
                 <img
                   src="/delhi-ncr-network-map.png"
                   alt="HiveRift Delhi NCR Network Coverage Map - Gurgaon, Delhi, Noida"
+                  width={1024}
+                  height={341}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto max-h-[500px] object-contain transition-transform duration-500 hover:scale-[1.01]"
                 />
               </div>

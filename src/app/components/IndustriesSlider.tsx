@@ -166,6 +166,10 @@ export function IndustriesSlider() {
                       <img
                         src={industry.image}
                         alt={industry.name}
+                        width={600}
+                        height={320}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-emerald-900 via-emerald-900/70 to-transparent group-hover:from-emerald-800 group-hover:via-emerald-800/80 transition-all duration-500"></div>

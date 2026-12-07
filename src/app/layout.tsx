@@ -52,14 +52,6 @@ export const metadata: Metadata = {
     "Website Development Company in Udyog Vihar Gurgaon",
     "KhatuShyam Technologies"
   ],
-  alternates: {
-    canonical: "https://hiverift.com",
-    languages: {
-      "en-IN": "https://hiverift.com",
-      "en-US": "https://hiverift.us",
-      "x-default": "https://hiverift.com",
-    },
-  },
   openGraph: {
     title: "HiveRift - Premier Software Engineering & Digital Agency",
     description:
@@ -110,6 +102,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head suppressHydrationWarning>
+        <link rel="preload" as="image" href="/logo.png" />
         {/* Facebook Pixel */}
         <Script id="fb-pixel" strategy="afterInteractive">
           {`

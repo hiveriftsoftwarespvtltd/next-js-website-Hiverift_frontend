@@ -110,6 +110,19 @@ export default async function CaseStudyDetailPage({ params }: Props) {
     notFound();
   }
 
+  const relatedServiceHref =
+    project.category === "ecommerce"
+      ? "/services/ecommerce"
+      : project.category === "app" || project.category === "mobile"
+      ? "/services/mobile-development"
+      : "/services/web-development";
+  const relatedServiceLabel =
+    project.category === "ecommerce"
+      ? "Explore eCommerce Development Services"
+      : project.category === "app" || project.category === "mobile"
+      ? "Explore Mobile App Development"
+      : "Explore Web Development Services";
+
   const prevProject =
     currentIndex > 0
       ? portfolioProjects[currentIndex - 1]
@@ -128,14 +141,23 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           
           {/* Breadcrumb Navigation */}
-          <div className="mb-8 flex items-center justify-between">
-            <Link
-              href="/case-studies"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50/30"
-            >
-              <ArrowLeft size={14} />
-              <span>Back to All Case Studies</span>
-            </Link>
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50/30"
+              >
+                <ArrowLeft size={14} />
+                <span>Back to All Case Studies</span>
+              </Link>
+              <Link
+                href={relatedServiceHref}
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-800 shadow-xs transition-all hover:border-emerald-500 hover:bg-emerald-100"
+              >
+                <span>{relatedServiceLabel}</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
 
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 bg-emerald-100 border border-emerald-300 px-3.5 py-1.5 rounded-full shadow-xs">
               <Sparkles size={12} className="text-emerald-700" />
@@ -370,6 +392,13 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <Link
+                    href={relatedServiceHref}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold border border-white/25 hover:border-white/50 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <span>{relatedServiceLabel}</span>
+                    <ArrowRight size={14} />
+                  </Link>
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/30 hover:scale-105 cursor-pointer"

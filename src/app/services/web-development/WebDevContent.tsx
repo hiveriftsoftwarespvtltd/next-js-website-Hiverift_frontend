@@ -50,6 +50,7 @@ import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import { WebTechCanvas } from "./components/WebTechCanvas";
 import { WebDevHeroShowcase } from "./components/WebDevHeroShowcase";
 import { ArchitectureComparison } from "./components/ArchitectureComparison";
@@ -421,6 +422,7 @@ export default function WebDevContent() {
 
       const res = await submitContactForm(data);
       if (res.success) {
+        trackLeadConversion("web_development_form", `Website Dev: ${formData.websiteType}`);
         Swal.fire({
           icon: "success",
           title: "Project Requirements Received!",

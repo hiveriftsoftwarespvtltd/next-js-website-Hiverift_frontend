@@ -113,6 +113,10 @@ export function EnhancedIndustries() {
                   <img
                     src={item.image}
                     alt={item.name}
+                    width={600}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-900/40 to-transparent group-hover:via-gray-900/60 transition-all duration-500"></div>

@@ -321,6 +321,10 @@ export default function BlogDetailContent({ post }: BlogDetailContentProps) {
                   src={currentPost.image}
                   alt={currentPost.imageAlt || currentPost.title}
                   title={currentPost.imageTitle || currentPost.title}
+                  width={1200}
+                  height={675}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
@@ -711,6 +715,10 @@ export default function BlogDetailContent({ post }: BlogDetailContentProps) {
                           <img
                             src={rPost.image}
                             alt={rPost.title}
+                            width={56}
+                            height={56}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                             onError={(e) => {
                               const target = e.target as HTMLImageElement;
@@ -773,6 +781,10 @@ export default function BlogDetailContent({ post }: BlogDetailContentProps) {
                         <img
                           src={rPost.image}
                           alt={rPost.title}
+                          width={800}
+                          height={500}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;

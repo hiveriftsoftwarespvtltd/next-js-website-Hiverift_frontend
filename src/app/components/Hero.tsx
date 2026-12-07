@@ -20,6 +20,7 @@ import {
 import { submitContactForm } from "@/app/actions/contactActions";
 import { openEnquiryModal } from "./EnquiryModal";
 import { TechGlobeBackground } from "./TechGlobeBackground";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import Swal from "sweetalert2";
 
 export function Hero() {
@@ -81,6 +82,7 @@ export function Hero() {
 
       const res = await submitContactForm(data);
       if (res.success) {
+        trackLeadConversion("hero_form", formData.service);
         Swal.fire({
           icon: "success",
           title: "Proposal Request Received!",
@@ -388,6 +390,7 @@ export function Hero() {
                       <option value="Custom Web Application / SaaS">Custom Web Application / SaaS</option>
                       <option value="Mobile App Development (iOS/Android)">Mobile App Development</option>
                       <option value="Digital Marketing & Local SEO">Digital Marketing & Local SEO</option>
+                      <option value="AI Automation">AI Automation</option>
                       <option value="Website Redesign & Speed Optimization">Website Redesign & Optimization</option>
                     </select>
                     <ChevronDown size={14} strokeWidth={2} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />

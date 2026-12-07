@@ -81,7 +81,11 @@ export function EnhancedPartners() {
               <div className="h-24 md:h-32 bg-slate-50 border border-gray-100 rounded-2xl p-6 flex flex-col items-center justify-center  hover:grayscale-0 hover:bg-white hover:border-emerald-200 hover:shadow-xl transition-all duration-500">
                 <img 
                   src={partner.logo} 
-                  alt={partner.name} 
+                  alt={partner.name}
+                  width={120}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-8 md:max-h-12 w-auto object-contain mb-2"
                 />
                 <span className="text-[10px] md:text-xs font-medium text-gray-400">{partner.category}</span>

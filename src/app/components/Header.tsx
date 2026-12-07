@@ -119,6 +119,10 @@ export function Header() {
             <img
               src="/logo.png"
               alt="HiveRift"
+              width={1318}
+              height={482}
+              fetchPriority="high"
+              decoding="async"
               className="h-9 sm:h-11 w-auto object-contain block transition-transform group-hover:scale-105 duration-200"
             />
           </Link>

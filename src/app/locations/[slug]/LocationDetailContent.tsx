@@ -355,6 +355,10 @@ export default function LocationDetailContent({ location }: LocationDetailConten
                   <img
                     src="/delhi-ncr-network-map.png"
                     alt="Delhi NCR Network Coverage Map"
+                    width={1024}
+                    height={341}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto max-h-[360px] object-contain"
                   />
                 </div>

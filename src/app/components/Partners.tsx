@@ -156,6 +156,10 @@ export function Partners() {
                     <img
                       src={partner.logo}
                       alt={partner.name}
+                      width={160}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
                       className="max-w-full max-h-full object-contain"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';

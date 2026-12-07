@@ -15,6 +15,7 @@ import {
   Calendar
 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import Swal from "sweetalert2";
 
 export const openEnquiryModal = (service?: string | unknown, mode: "proposal" | "meeting" = "proposal") => {
@@ -154,6 +155,10 @@ export function EnquiryModal({ isOpen: controlledIsOpen, onClose: controlledOnCl
 
       const res = await submitContactForm(data);
       if (res.success) {
+        trackLeadConversion(
+          formMode === "meeting" ? "enquiry_modal_meeting" : "enquiry_modal_proposal",
+          formMode === "meeting" ? "Schedule On-Site Meeting" : formData.service
+        );
         closeModal();
         Swal.fire({
           icon: "success",
@@ -341,6 +346,7 @@ export function EnquiryModal({ isOpen: controlledIsOpen, onClose: controlledOnCl
                 <option value="Custom Web Application / SaaS">Custom Web Application / SaaS</option>
                 <option value="Mobile App Development (iOS/Android)">Mobile App Development</option>
                 <option value="Digital Marketing & Local SEO">Digital Marketing & Local SEO</option>
+                <option value="AI Automation">AI Automation</option>
                 <option value="Website Redesign & Speed Optimization">Website Redesign & Optimization</option>
               </select>
               <ChevronDown size={14} strokeWidth={2} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />

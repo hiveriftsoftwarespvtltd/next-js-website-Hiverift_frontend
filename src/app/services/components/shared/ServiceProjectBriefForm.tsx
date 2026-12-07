@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Swal from "sweetalert2";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 
 export interface ServiceProjectBriefFormProps {
   serviceTitle: string;
@@ -64,6 +65,7 @@ export function ServiceProjectBriefForm({
       dataToSend.append("name", formData.name);
       dataToSend.append("email", formData.email);
       dataToSend.append("phone", formData.phone);
+      dataToSend.append("service", `${serviceTitle}: ${formData.projectType}`);
       dataToSend.append(
         "message",
         `[${serviceTitle}] Type: ${formData.projectType} | Estimated Budget: ${formData.budget.trim() || "Not provided"} | Timeline: ${formData.timeline}\n\nProject Brief:\n${formData.message}`
@@ -72,6 +74,7 @@ export function ServiceProjectBriefForm({
       const result = await submitContactForm(dataToSend);
 
       if (result.success) {
+        trackLeadConversion("service_brief_form", `${serviceTitle}: ${formData.projectType}`);
         Swal.fire({
           icon: "success",
           title: "Project Brief Received!",

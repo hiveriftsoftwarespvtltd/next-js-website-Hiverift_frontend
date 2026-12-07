@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import {
   Calendar,
   Clock,
+  ArrowLeft,
   ArrowRight,
   Filter,
   Search,
@@ -35,22 +36,58 @@ import { getBlogsFromApi } from "@/app/actions/adminActions";
 
 
 
-export default function BlogContent() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [posts, setPosts] = useState<BlogPost[]>(blogPosts);
+const POSTS_PER_PAGE = 12;
+
+interface BlogContentProps {
+  initialPosts?: BlogPost[];
+  allPosts?: BlogPost[];
+  recentPosts?: BlogPost[];
+  currentPage?: number;
+  totalPages?: number;
+  totalCount?: number;
+  initialCategory?: string;
+  initialQuery?: string;
+}
+
+export default function BlogContent({
+  initialPosts,
+  allPosts,
+  recentPosts: initialRecentPosts,
+  currentPage: serverCurrentPage = 1,
+  totalPages: serverTotalPages = 1,
+  totalCount: serverTotalCount,
+  initialCategory = "All",
+  initialQuery = "",
+}: BlogContentProps = {}) {
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [posts, setPosts] = useState<BlogPost[]>(allPosts || initialPosts || blogPosts);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    getBlogsFromApi(activeCategory, searchQuery).then((data) => {
-      if (data) {
-        setPosts(data);
-      }
-    });
-  }, [activeCategory, searchQuery]);
+    setActiveCategory(initialCategory);
+  }, [initialCategory]);
+
+  useEffect(() => {
+    setSearchQuery(initialQuery);
+  }, [initialQuery]);
+
+  useEffect(() => {
+    if (allPosts && allPosts.length > 0) {
+      setPosts(allPosts);
+    } else {
+      getBlogsFromApi(activeCategory, searchQuery).then((data) => {
+        if (data) {
+          setPosts(data);
+        }
+      });
+    }
+  }, [allPosts, activeCategory, searchQuery]);
 
   // Dynamically extract categories
   const dynamicCategories = ["All", "Web Development", "Digital Marketing", "SEO", "Mobile Apps", "Business Growth", "Tech & AI"];
+
+  const isClientSearchActive = searchQuery.trim().length > 0 && searchQuery.trim() !== initialQuery;
 
   const filteredPosts = posts.filter(post => {
     const matchesCategory = activeCategory === "All" || post.category.toLowerCase() === activeCategory.toLowerCase();
@@ -59,6 +96,37 @@ export default function BlogContent() {
       post.desc.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  const computedTotalPages = isClientSearchActive
+    ? Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE))
+    : serverTotalPages;
+
+  const activePage = isClientSearchActive ? 1 : serverCurrentPage;
+  const displayedPosts = isClientSearchActive
+    ? filteredPosts.slice(0, POSTS_PER_PAGE)
+    : initialPosts || filteredPosts.slice((activePage - 1) * POSTS_PER_PAGE, activePage * POSTS_PER_PAGE);
+
+  const recentSidebarPosts = initialRecentPosts || posts.slice(0, 4);
+
+  const buildBlogHref = (pageNum: number, cat: string = activeCategory) => {
+    const params = new URLSearchParams();
+    if (cat && cat !== "All") params.set("category", cat);
+    if (pageNum > 1) params.set("page", String(pageNum));
+    const qs = params.toString();
+    return qs ? `/blog?${qs}` : "/blog";
+  };
+
+  const getVisiblePageNumbers = (curr: number, total: number): (number | "ellipsis")[] => {
+    if (total <= 7) return Array.from({ length: total }, (_, idx) => idx + 1);
+    const pages: (number | "ellipsis")[] = [1];
+    if (curr > 3) pages.push("ellipsis");
+    for (let p = Math.max(2, curr - 1); p <= Math.min(total - 1, curr + 1); p++) {
+      pages.push(p);
+    }
+    if (curr < total - 2) pages.push("ellipsis");
+    pages.push(total);
+    return pages;
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -100,11 +168,12 @@ export default function BlogContent() {
               In-depth technical blueprints, headless commerce playbooks, full-stack architecture patterns, and data-driven marketing guides written by HiveRift's core engineering team.
             </p>
 
-            {/* Quick Filter Pills */}
+            {/* Quick Filter Pills - Crawlable Anchors */}
             <div className="flex flex-wrap justify-center items-center gap-2 pt-4">
               {dynamicCategories.map((cat, i) => (
-                <button
+                <Link
                   key={i}
+                  href={buildBlogHref(1, cat)}
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all shadow-xs ${
                     activeCategory === cat
@@ -113,7 +182,7 @@ export default function BlogContent() {
                   }`}
                 >
                   {cat}
-                </button>
+                </Link>
               ))}
             </div>
           </motion.div>
@@ -127,7 +196,7 @@ export default function BlogContent() {
 
             {/* Left Column - Blog List (Smaller Horizontal Layout) */}
             <div className="lg:col-span-8 space-y-8">
-              {filteredPosts.map((post, idx) => (
+              {displayedPosts.map((post, idx) => (
                 <article
                   key={String(post.id || idx)}
                   className="group flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl hover:border-emerald-200 transition-all duration-300"
@@ -137,7 +206,10 @@ export default function BlogContent() {
                     <img
                       src={post.image}
                       alt={post.title}
+                      width={800}
+                      height={500}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -187,10 +259,68 @@ export default function BlogContent() {
                 </article>
               ))}
 
-              {filteredPosts.length === 0 && (
+              {displayedPosts.length === 0 && (
                 <div className="text-center py-20">
                   <p className="text-slate-400 font-bold text-xl">No posts found in this category yet.</p>
                 </div>
+              )}
+
+              {/* Crawlable Pagination Anchors */}
+              {computedTotalPages > 1 && (
+                <nav
+                  aria-label="Blog pagination"
+                  className="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80"
+                >
+                  <div className="text-xs font-bold text-slate-500">
+                    Page {activePage} of {computedTotalPages}
+                    {typeof serverTotalCount === "number" && !isClientSearchActive
+                      ? ` (${serverTotalCount} articles)`
+                      : ` (${filteredPosts.length} articles)`}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {activePage > 1 ? (
+                      <Link
+                        href={buildBlogHref(activePage - 1)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors"
+                      >
+                        <ArrowLeft size={14} />
+                        <span>Previous</span>
+                      </Link>
+                    ) : null}
+
+                    {getVisiblePageNumbers(activePage, computedTotalPages).map((item, idx) =>
+                      item === "ellipsis" ? (
+                        <span key={`e-${idx}`} className="px-2 text-xs font-bold text-slate-400">
+                          ...
+                        </span>
+                      ) : (
+                        <Link
+                          key={item}
+                          href={buildBlogHref(item)}
+                          aria-current={item === activePage ? "page" : undefined}
+                          className={`min-w-[36px] h-9 px-3 rounded-xl text-xs font-black flex items-center justify-center transition-all border ${
+                            item === activePage
+                              ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                              : "bg-white text-slate-700 border-slate-200 hover:border-emerald-500 hover:text-emerald-700"
+                          }`}
+                        >
+                          {item}
+                        </Link>
+                      )
+                    )}
+
+                    {activePage < computedTotalPages ? (
+                      <Link
+                        href={buildBlogHref(activePage + 1)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors"
+                      >
+                        <span>Next</span>
+                        <ArrowRight size={14} />
+                      </Link>
+                    ) : null}
+                  </div>
+                </nav>
               )}
 
               {/* Share Article Section */}
@@ -237,13 +367,14 @@ export default function BlogContent() {
                 <h3 className="text-lg font-black text-gray-900 mb-6 tracking-tight">Categories</h3>
                 <div className="space-y-2">
                   {dynamicCategories.map((cat, i) => (
-                    <button
+                    <Link
                       key={i}
+                      href={buildBlogHref(1, cat)}
                       onClick={() => setActiveCategory(cat)}
                       className={`w-full flex items-center justify-between p-3 rounded-xl transition-all group ${activeCategory === cat ? "bg-emerald-50 text-emerald-700" : "hover:bg-slate-50 text-gray-600"}`}
                     >
                       <span className="text-sm font-bold">{cat}</span>
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -252,12 +383,16 @@ export default function BlogContent() {
               <div className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm">
                 <h3 className="text-lg font-black text-gray-900 mb-6 tracking-tight">Latest Posts</h3>
                 <div className="space-y-6">
-                  {posts.slice(0, 4).map((post, i) => (
+                  {recentSidebarPosts.slice(0, 4).map((post, i) => (
                     <Link key={i} href={`/blog/${post.slug || post.id}`} className="flex items-center gap-4 group">
                       <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
                         <img
                           src={post.image}
                           alt={post.title}
+                          width={64}
+                          height={64}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;

@@ -138,7 +138,11 @@ export function Footer() {
               <img
                 src="/logo.png"
                 alt="HiveRift"
-                className="h-8 sm:h-9 w-auto object-contain block"
+                width={1318}
+                height={482}
+                loading="lazy"
+                decoding="async"
+                className="h-9 sm:h-11 w-auto object-contain block"
               />
             </Link>
 

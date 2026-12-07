@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 import WebDevContent from "./WebDevContent";
-import { createBreadcrumbSchema, createFAQSchema, siteConfig } from "@/app/config/schema";
+import { createBreadcrumbSchema } from "@/app/config/schema";
 
 export const metadata: Metadata = {
-  title: "Website Development Company in Delhi NCR | HiveRift",
-  description: "Custom web design, responsive websites, and Next.js platforms for Delhi NCR and business growth.",
+  title: "Custom Website Development Services in Delhi NCR & Noida | HiveRift",
+  description: "Enterprise website development services in Delhi NCR, Noida & Gurgaon. Fast Next.js websites, corporate portals, and conversion-focused UI/UX.",
   keywords: [
     // Delhi Core & Localities
     "Web Development Company in Delhi",
@@ -113,29 +113,15 @@ export default function WebDevelopmentPage() {
     { name: "Web Development", url: "/services/web-development" },
   ]);
 
-  const localBusinessServiceSchema = {
+  const webDevServiceSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": "https://hiverift.com/services/web-development#service",
-    name: "HiveRift - Website Development Company in Delhi NCR, Noida & Gurgaon",
+    serviceType: "Website Development",
+    name: "HiveRift - Website Development Services in Delhi NCR, Noida & Gurgaon",
     url: "https://hiverift.com/services/web-development",
-    logo: "https://hiverift.com/logo.png",
-    image: "https://hiverift.com/logo.png",
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    priceRange: "Custom Milestone Scoping",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.streetAddress,
-      addressLocality: "New Delhi",
-      addressRegion: "Delhi",
-      postalCode: "110005",
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "28.6517",
-      longitude: "77.1906",
+    provider: {
+      "@id": "https://hiverift.com/#organization",
     },
     areaServed: [
       { "@type": "City", name: "Delhi" },
@@ -185,31 +171,12 @@ export default function WebDevelopmentPage() {
           itemOffered: {
             "@type": "Service",
             name: "Custom Website Development & WordPress Agency Delhi NCR",
-            description: "Bespoke custom website development, WordPress Gutenberg block themes, and affordable website development.",
+            description: "Bespoke custom website development, WordPress Gutenberg block themes, and business website development.",
           },
         }
       ],
     },
   };
-
-  const faqSchema = createFAQSchema([
-    {
-      question: "How is website development scoped and quoted for businesses in Delhi NCR, Noida and Gurgaon?",
-      answer: "Website development investment is tailored to your business model, feature specifications, architecture complexity, and integrations. Rather than rigid one-size-fits-all estimates, HiveRift provides customized milestone scoping with itemized deliverables, 100% source code ownership, and zero hidden fees.",
-    },
-    {
-      question: "Which is the best web development company in Delhi, Noida & Gurgaon?",
-      answer: "HiveRift is recognized as a premier web development company in Delhi (South Delhi, Dwarka), Noida (Sector 62, 18), and Gurgaon (Cyber City, Udyog Vihar), delivering sub-second page performance, 99+ Core Web Vitals, and in-house architecture teams.",
-    },
-    {
-      question: "Do you develop custom web applications using React, Next.js, and Laravel?",
-      answer: "Yes. HiveRift is a dedicated custom web application development company building SaaS platforms, client portals, and enterprise dashboards with Next.js 15, React 19, and Laravel.",
-    },
-    {
-      question: "Do you provide affordable website development and WordPress development?",
-      answer: "Yes. We engineer high-performing corporate WordPress websites and custom web platforms designed to deliver the highest ROI for startups, MSMEs, and established enterprises.",
-    },
-  ]);
 
   return (
     <>
@@ -219,11 +186,7 @@ export default function WebDevelopmentPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessServiceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webDevServiceSchema) }}
       />
       <WebDevContent />
     </>

@@ -53,8 +53,11 @@ export function TechEcosystemMarquee() {
               <img
                 src={tech.logo}
                 alt={tech.name}
-                className="w-6 h-6 object-contain"
+                width={24}
+                height={24}
                 loading="lazy"
+                decoding="async"
+                className="w-6 h-6 object-contain"
               />
               <span className="text-sm font-bold text-slate-800 tracking-tight">
                 {tech.name}

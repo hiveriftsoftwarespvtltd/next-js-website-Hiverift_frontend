@@ -9,6 +9,7 @@ import { Footer } from "@/app/components/Footer";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import { submitContactForm } from "@/app/actions/contactActions";
 import { siteConfig } from "@/app/config/schema";
+import { trackLeadConversion } from "@/app/utils/analytics";
 
 const services = [
   "Website Development",
@@ -16,6 +17,7 @@ const services = [
   "ERP Development",
   "Mobile App Development",
   "Custom Software",
+  "AI Automation",
   "Digital Marketing",
 ];
 
@@ -60,6 +62,7 @@ export default function ContactPageContent() {
 
       const result = await submitContactForm(payload);
       if (!result.success) throw new Error(result.message || "Could not submit your request.");
+      trackLeadConversion("contact_page", formData.service);
       router.push("/thank-you");
     } catch (error) {
       Swal.fire({

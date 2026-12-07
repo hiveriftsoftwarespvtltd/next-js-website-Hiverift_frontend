@@ -109,7 +109,7 @@ export const indiaOperatingEntitySchema = {
 
 export const canadaOperatingEntitySchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": "https://hiverift.com/#org-canada",
   name: "HiveRift Canada",
   parentOrganization: { "@id": "https://hiverift.com/#organization" },
@@ -223,14 +223,6 @@ export const servicesSchema = {
           "@type": "Service",
           name: "Cloud & DevOps Engineering",
           description: "Cloud infrastructure setup, CI/CD, and deployment automation",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Digital Marketing & SEO",
-          description: "Data-driven SEO, Google Ads, and digital growth marketing",
         },
       },
     ],

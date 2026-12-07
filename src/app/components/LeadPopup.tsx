@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { X, Send, CheckCircle2 } from "lucide-react";
 import Swal from "sweetalert2";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 
 interface LeadPopupProps {
   isOpen: boolean;
@@ -73,6 +74,7 @@ export function LeadPopup({ isOpen, onClose, selectedPlan }: LeadPopupProps) {
       const result = await submitContactForm(data);
 
       if (result.success) {
+        trackLeadConversion("lead_popup", formData.service);
         onClose();
         router.push("/thank-you");
         
@@ -216,6 +218,7 @@ export function LeadPopup({ isOpen, onClose, selectedPlan }: LeadPopupProps) {
                     <option value="Mobile App Development">Mobile App Development</option>
                     <option value="Software Development">Software Development</option>
                     <option value="AI & Machine Learning">AI & Machine Learning</option>
+                    <option value="AI Automation">AI Automation</option>
                     <option value="Digital Marketing">Digital Marketing</option>
                     <option value="E-Commerce Solutions">E-Commerce Solutions</option>
                     <option value="UI/UX Design">UI/UX Design</option>
