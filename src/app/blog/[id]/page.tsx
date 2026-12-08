@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import { blogPosts } from "@/app/data/blogData";
 import BlogDetailContent from "./BlogDetailContent";
 import { createArticleSchema, createBreadcrumbSchema } from "@/app/config/schema";
@@ -84,6 +85,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogDetailPage({ params }: Props) {
   const { id } = await params;
   const post = await resolveBlogPost(id);
+
+  if (post?.slug && decodeURIComponent(id).trim() !== post.slug) {
+    permanentRedirect(`/blog/${post.slug}`);
+  }
 
   const initialPost = post || {
     id: id,

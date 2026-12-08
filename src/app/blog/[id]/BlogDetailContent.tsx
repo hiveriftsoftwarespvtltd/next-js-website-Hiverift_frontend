@@ -163,24 +163,46 @@ export default function BlogDetailContent({ post }: BlogDetailContentProps) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setShareUrl(window.location.href);
+      const slugOrId = currentPost.slug || currentPost.id;
+      setShareUrl(
+        slugOrId
+          ? `${window.location.origin}/blog/${slugOrId}`
+          : window.location.href
+      );
     }
-  }, []);
+  }, [currentPost.slug, currentPost.id]);
 
-  // Sync post with API data if dynamic ObjectId
+  // Sync post with API data
   useEffect(() => {
-    getBlogByIdFromApi(String(post.id)).then((data) => {
+    const activeIdentifier = String(post.slug || post.id);
+    getBlogByIdFromApi(activeIdentifier).then((data) => {
       if (data) setCurrentPost(data);
     });
 
     getBlogsFromApi().then((data) => {
       if (data && data.length > 0) {
-        setRecentPosts(data.filter((p) => String(p.id) !== String(post.id)).slice(0, 4));
+        setRecentPosts(
+          data
+            .filter(
+              (p) =>
+                String(p.slug || p.id) !== activeIdentifier &&
+                String(p.id) !== String(post.id)
+            )
+            .slice(0, 4)
+        );
       } else {
-        setRecentPosts(blogPosts.filter((p) => String(p.id) !== String(post.id)).slice(0, 4));
+        setRecentPosts(
+          blogPosts
+            .filter(
+              (p) =>
+                String(p.slug || p.id) !== activeIdentifier &&
+                String(p.id) !== String(post.id)
+            )
+            .slice(0, 4)
+        );
       }
     });
-  }, [post.id]);
+  }, [post.id, post.slug]);
 
   // Reading progress tracker
   useEffect(() => {
