@@ -12,3 +12,20 @@ export function trackLeadConversion(formSource: string, serviceCategory?: string
     });
   }
 }
+
+/**
+ * Dispatches a non-PII GA4 click event for Phone or WhatsApp CTAs.
+ */
+export function trackContactClick(
+  channel: "phone" | "whatsapp",
+  linkLocation: string
+): void {
+  if (typeof window === "undefined") return;
+  const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtagFn === "function") {
+    gtagFn("event", "contact_click", {
+      contact_channel: channel,
+      link_location: linkLocation.slice(0, 80),
+    });
+  }
+}

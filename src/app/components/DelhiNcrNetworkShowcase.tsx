@@ -251,6 +251,15 @@ export function DelhiNcrNetworkShowcase() {
             </button>
 
             <Link
+              href="/website-development-company-in-dwarka"
+              className="px-5 py-3.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 font-bold text-xs border border-emerald-700/80 transition-all flex items-center gap-1.5"
+            >
+              <MapPin size={13} />
+              <span>Dwarka Sector 8 Studio</span>
+              <ArrowRight size={13} />
+            </Link>
+
+            <Link
               href="/locations"
               className="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition-all flex items-center gap-1.5"
             >

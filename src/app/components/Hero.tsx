@@ -185,12 +185,18 @@ export function Hero() {
             </div>
 
             {/* Semantic SEO H1 */}
-            <h1 className="text-[1.85rem] sm:text-4xl md:text-5xl lg:text-[3.35rem] font-black leading-[1.18] sm:leading-[1.14] tracking-tight text-slate-900">
-              Need a Website That <br className="hidden sm:inline" />
+            <h1 className="text-[1.75rem] sm:text-4xl md:text-[2.65rem] lg:text-[3.1rem] font-black leading-[1.16] sm:leading-[1.12] tracking-tight text-slate-900">
+              Software &amp; Website Development Company in{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#059669] via-[#10b981] to-[#0d9488]">
-                Actually Brings You Customers?
+                Dwarka, Delhi NCR
               </span>
             </h1>
+
+            {/* Preserved CRO Subheadline */}
+            <h2 className="text-base sm:text-xl md:text-2xl font-extrabold leading-snug tracking-tight text-slate-800">
+              Need a Website That{" "}
+              <span className="text-[#059669]">Actually Brings You Customers?</span>
+            </h2>
 
             {/* Supporting Copy (Concise on mobile, comprehensive on desktop) */}
             <p className="text-sm sm:text-base lg:text-lg text-slate-700 font-normal leading-relaxed max-w-2xl">

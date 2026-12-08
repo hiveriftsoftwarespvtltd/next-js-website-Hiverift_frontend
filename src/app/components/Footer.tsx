@@ -53,6 +53,7 @@ const SOCIAL_LINKS = [
 ];
 
 const SEO_PILLS = [
+  { name: "Website Development Company in Dwarka", href: "/website-development-company-in-dwarka" },
   { name: "Website Development Company in Delhi", href: "/locations/web-development-company-in-delhi" },
   { name: "Website Development Services", href: "/services/web-development" },
   { name: "Website Design Company in Delhi NCR", href: "/locations/website-design-company-in-delhi" },
@@ -154,7 +155,7 @@ export function Footer() {
             </h3>
 
             <p className="text-xs text-slate-300/80 leading-relaxed max-w-sm">
-              HiveRift Softwares Pvt Ltd is a premier software engineering & digital agency in New Delhi, India. Empowering startups, local businesses, and enterprise brands across India with high-performance custom software, web platforms, mobile apps, and AI solutions.
+              HIVERIFT SOFTWARES PRIVATE LIMITED (HiveRift) is a premier software engineering &amp; digital agency in Sector 8, Dwarka, New Delhi, India. Empowering startups, local businesses, and enterprise brands across India with high-performance custom software, web platforms, mobile apps, and AI solutions.
             </p>
 
             {/* Social Pills */}
@@ -256,7 +257,7 @@ export function Footer() {
             {/* Address */}
             <div className="flex items-start gap-2 text-xs text-slate-300">
               <MapPin size={14} className="text-[#00e599] shrink-0 mt-0.5" />
-              <span> 4th Floor, A-49, CRPF Rd, Block A, Sector 8 Dwarka, Dwarka, New Delhi, Delhi, 110077</span>
+              <span>A49, 4th Floor, Block A, CRPF Road, Sector 8, Dwarka, New Delhi, Delhi 110077</span>
             </div>
 
             {/* Emails */}
@@ -397,7 +398,7 @@ export function Footer() {
         {/* ========================================================================= */}
 
         <div className="pt-6 border-t border-emerald-950/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 HiveRift Softwares Pvt Ltd. All Rights Reserved.</p>
+          <p>© 2026 HIVERIFT SOFTWARES PRIVATE LIMITED. All Rights Reserved.</p>
           <div className="flex items-center gap-3 text-slate-400">
             <Link href="/privacy" className="hover:text-[#00e599] transition-colors">
               Privacy Policy

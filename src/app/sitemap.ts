@@ -69,6 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/about",
+    "/website-development-company-in-dwarka",
     "/services",
     "/services/web-development",
     "/services/mobile-development",
@@ -94,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
     changeFrequency: route === "" ? "daily" : "weekly",
     priority: route === "" ? 1.0 : [
+      "/website-development-company-in-dwarka",
       "/services",
       "/industries",
       "/industries/real-estate",

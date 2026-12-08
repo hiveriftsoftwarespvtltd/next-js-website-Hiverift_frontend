@@ -96,7 +96,7 @@ export default function ContactPageContent() {
             <div className="mt-8 grid gap-4 border-y border-slate-200 py-6 text-sm sm:grid-cols-2">
               <a href={`tel:${phoneHref}`} className="flex min-w-0 items-start gap-3 text-slate-800 hover:text-emerald-700">
                 <Phone size={18} className="mt-0.5 shrink-0 text-emerald-700" />
-                <span><span className="block text-xs text-slate-500">Phone</span><span className="font-bold">88149 30229</span></span>
+                <span><span className="block text-xs text-slate-500">Phone</span><span className="font-bold">+91 88149 30229</span></span>
               </a>
               <a href={`mailto:${siteConfig.email}`} className="flex min-w-0 items-start gap-3 text-slate-800 hover:text-emerald-700">
                 <Mail size={18} className="mt-0.5 shrink-0 text-emerald-700" />

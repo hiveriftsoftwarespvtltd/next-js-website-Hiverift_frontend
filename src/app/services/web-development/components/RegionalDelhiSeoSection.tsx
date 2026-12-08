@@ -234,6 +234,7 @@ const LOCAL_COVERAGE_HUBS = [
 
 const getKeywordHref = (keyword: string) => {
   const slug = keyword.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  if (slug === "website-development-company-in-dwarka") return "/website-development-company-in-dwarka";
   const locMatch = LOCATIONS_DATA.find((l) => l.slug === slug);
   if (locMatch) return `/locations/${locMatch.slug}`;
   if (slug.includes("ecommerce") || slug.includes("online-store")) return "/services/ecommerce";
@@ -280,6 +281,17 @@ export function RegionalDelhiSeoSection() {
           <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto">
             HiveRift is recognized as a top-rated <strong className="text-white">website development agency in Delhi</strong> and premier <strong className="text-white">web development company in Noida</strong>. We build custom web applications, responsive corporate websites, high-converting eCommerce stores, and enterprise platforms with clear milestone scoping and guaranteed performance.
           </p>
+
+          <div className="mt-4">
+            <Link
+              href="/website-development-company-in-dwarka"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-300 hover:text-emerald-200 underline underline-offset-4 transition-colors"
+            >
+              <MapPin size={14} />
+              <span>Sector 8, Dwarka, New Delhi Studio &amp; Local Services</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
 
           {/* Interactive Navigation Filter Tabs */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">

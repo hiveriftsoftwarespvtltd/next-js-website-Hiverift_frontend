@@ -2,15 +2,14 @@
 
 export const siteConfig = {
   name: "HiveRift",
-  legalName: "HiveRift Softwares Pvt Ltd",
+  legalName: "HIVERIFT SOFTWARES PRIVATE LIMITED",
   url: "https://hiverift.com",
   logo: "https://hiverift.com/logo.png",
-  phone: "+91-8814930229",
+  phone: "+91-88149-30229",
   email: "info@hiverift.com",
   supportEmail: "support@hiverift.com",
   address: {
-    streetAddress:
-      "4th Floor, A-49, CRPF Rd, Block A, Sector 8 Dwarka, Dwarka, New Delhi, Delhi, 110077",
+    streetAddress: "A49, 4th Floor, Block A, CRPF Road, Sector 8, Dwarka",
     addressLocality: "New Delhi",
     addressRegion: "Delhi",
     postalCode: "110077",
@@ -21,7 +20,6 @@ export const siteConfig = {
     longitude: "77.1906",
   },
   socialLinks: [
-    "https://hiverift.us/",
     "https://www.linkedin.com/company/hiverift-softwares",
     "https://www.facebook.com/profile.php?id=61576054306888",
     "https://www.instagram.com/hiverift.global/",
@@ -31,24 +29,53 @@ export const siteConfig = {
 
 export const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["ProfessionalService", "LocalBusiness"],
   "@id": "https://hiverift.com/#organization",
-  name: siteConfig.name,
-  legalName: siteConfig.legalName,
-  url: siteConfig.url,
-  logo: {
-    "@type": "ImageObject",
-    "@id": "https://hiverift.com/#logo",
-    url: siteConfig.logo,
-  },
-  image: { "@id": "https://hiverift.com/#logo" },
+  name: siteConfig.legalName,
+  alternateName: siteConfig.name,
+  url: "https://hiverift.com/",
+  logo: siteConfig.logo,
+  image: siteConfig.logo,
+  telephone: siteConfig.phone,
+  email: siteConfig.email,
+  priceRange: "$$",
   description:
-    "HiveRift is a premier software engineering agency in New Delhi, India. We deliver custom web apps, mobile apps, AI/ML, and digital growth solutions.",
-  sameAs: siteConfig.socialLinks,
-  subOrganization: [
-    { "@id": "https://hiverift.com/#org-india" },
-    { "@id": "https://hiverift.com/#org-canada" },
+    "HIVERIFT SOFTWARES PRIVATE LIMITED (HiveRift) is a software engineering, web development, e-commerce, and digital marketing company in Sector 8, Dwarka, New Delhi.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.streetAddress,
+    addressLocality: siteConfig.address.addressLocality,
+    addressRegion: siteConfig.address.addressRegion,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.addressCountry,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: siteConfig.geo.latitude,
+    longitude: siteConfig.geo.longitude,
+  },
+  areaServed: [
+    { "@type": "Place", name: "Dwarka, New Delhi" },
+    { "@type": "City", name: "New Delhi" },
+    { "@type": "AdministrativeArea", name: "Delhi NCR" },
   ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ],
+  sameAs: siteConfig.socialLinks,
+  subOrganization: [{ "@id": "https://hiverift.com/#org-canada" }],
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -67,6 +94,60 @@ export const organizationSchema = {
       email: siteConfig.supportEmail,
     },
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Software, Web Development & Digital Marketing Services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom Web Application Development (React & Next.js)",
+          url: "https://hiverift.com/services/web-development",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "E-Commerce Storefront Development",
+          url: "https://hiverift.com/services/ecommerce",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom CRM & ERP Software Solutions",
+          url: "https://hiverift.com/services/software-development",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Mobile App Development (iOS & Android)",
+          url: "https://hiverift.com/services/mobile-development",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "UI/UX Prototyping & Website Redesign",
+          url: "https://hiverift.com/services/ui-ux",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Digital Marketing & SEO Services",
+          url: "https://hiverift.com/services/digital-marketing",
+        },
+      },
+    ],
+  },
 };
 
 export const indiaOperatingEntitySchema = {
@@ -122,7 +203,7 @@ export const canadaOperatingEntitySchema = {
   areaServed: { "@type": "Country", name: "Canada" },
 };
 
-export const localBusinessSchema = indiaOperatingEntitySchema;
+export const localBusinessSchema = organizationSchema;
 
 export const websiteSchema = {
   "@context": "https://schema.org",
@@ -288,19 +369,15 @@ export const createArticleSchema = (article: {
 
 // Clean non-context version of each schema for @graph array
 const { "@context": _c1, ...orgSchemaClean } = organizationSchema;
-const { "@context": _c2, ...indiaSchemaClean } = indiaOperatingEntitySchema;
 const { "@context": _c3, ...canadaSchemaClean } = canadaOperatingEntitySchema;
 const { "@context": _c4, ...wsSchemaClean } = websiteSchema;
-const { "@context": _c5, ...srvSchemaClean } = servicesSchema;
 
 export const combinedJsonLdSchema = {
   "@context": "https://schema.org",
   "@graph": [
     orgSchemaClean,
-    indiaSchemaClean,
     canadaSchemaClean,
     wsSchemaClean,
-    srvSchemaClean,
   ],
 };
 
