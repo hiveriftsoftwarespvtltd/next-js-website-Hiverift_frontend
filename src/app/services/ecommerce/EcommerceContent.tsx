@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
+import dynamic from "next/dynamic";
 import {
   ShoppingCart,
   Shield,
@@ -37,15 +37,26 @@ import { Footer } from "@/app/components/Footer";
 import { FAQ } from "@/app/components/FAQ";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import Link from "next/link";
-import Swal from "sweetalert2";
 import { submitContactForm } from "@/app/actions/contactActions";
 import { trackLeadConversion } from "@/app/utils/analytics";
-import { EcommerceTechCanvas } from "./components/EcommerceTechCanvas";
 import { EcommerceHeroShowcase } from "./components/EcommerceHeroShowcase";
-import { EcommerceArchitectureComparison } from "./components/EcommerceArchitectureComparison";
-import { EcommerceProcessTimeline } from "./components/EcommerceProcessTimeline";
-import { EcommerceLiveTerminal } from "./components/EcommerceLiveTerminal";
-import { EcommerceScopeEstimator } from "./components/EcommerceScopeEstimator";
+
+const EcommerceTechCanvas = dynamic(
+  () => import("./components/EcommerceTechCanvas").then((m) => m.EcommerceTechCanvas),
+  { ssr: false }
+);
+const EcommerceArchitectureComparison = dynamic(
+  () => import("./components/EcommerceArchitectureComparison").then((m) => m.EcommerceArchitectureComparison)
+);
+const EcommerceProcessTimeline = dynamic(
+  () => import("./components/EcommerceProcessTimeline").then((m) => m.EcommerceProcessTimeline)
+);
+const EcommerceLiveTerminal = dynamic(
+  () => import("./components/EcommerceLiveTerminal").then((m) => m.EcommerceLiveTerminal)
+);
+const EcommerceScopeEstimator = dynamic(
+  () => import("./components/EcommerceScopeEstimator").then((m) => m.EcommerceScopeEstimator)
+);
 
 // --- Data Constants ---
 
@@ -213,6 +224,7 @@ export default function EcommerceContent() {
     setIsSubmitting(true);
 
     if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
+      const { default: Swal } = await import("sweetalert2");
       Swal.fire({
         icon: "warning",
         title: "Required Information Missing",
@@ -235,6 +247,7 @@ export default function EcommerceContent() {
       );
 
       const res = await submitContactForm(data);
+      const { default: Swal } = await import("sweetalert2");
       if (res.success) {
         trackLeadConversion("ecommerce_service_form", `eCommerce: ${formData.storeType}`);
         Swal.fire({
@@ -255,6 +268,7 @@ export default function EcommerceContent() {
         throw new Error(res.message || "Failed to submit eCommerce requirements.");
       }
     } catch (err: any) {
+      const { default: Swal } = await import("sweetalert2");
       Swal.fire({
         icon: "error",
         title: "Submission Error",
@@ -283,12 +297,7 @@ export default function EcommerceContent() {
 
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 text-center">
           <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-white/90 backdrop-blur-md border border-emerald-300 rounded-full shadow-xs max-w-full"
-            >
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-white/90 backdrop-blur-md border border-emerald-300 rounded-full shadow-xs max-w-full">
               <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#10b981]" />
@@ -299,49 +308,29 @@ export default function EcommerceContent() {
               <span className="hidden sm:inline-block text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">
                 SHOPIFY PLUS • HEADLESS NEXT.JS • WOOCOMMERCE
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]"
-            >
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
               Storefronts Engineered to{" "}
               <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 bg-clip-text text-transparent block sm:inline">
                 Maximize Online Revenue
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-sm sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl mx-auto"
-            >
+            <p className="text-sm sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl mx-auto">
               We build custom Shopify Plus, WooCommerce, and headless Next.js commerce platforms designed for sub-second page loads, frictionless 1-click checkouts, and maximum average order value.
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed max-w-3xl mx-auto hidden sm:block"
-            >
+            <p className="text-xs sm:text-sm lg:text-base text-slate-500 leading-relaxed max-w-3xl mx-auto hidden sm:block">
               From ambitious direct-to-consumer (D2C) brands to complex B2B wholesale marketplaces, our commerce architects eliminate cart drop-off and ensure seamless ERP, payment, and 3PL logistics synchronization.
-            </motion.p>
+            </p>
 
             <div className="pt-1 font-bold text-xs sm:text-sm tracking-wider uppercase text-emerald-700">
               Build Your Store. Scale Your Revenue.
             </div>
 
             {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
-            >
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <button
                 onClick={() => openEnquiryModal("eCommerce Hero Consultation")}
                 className="w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-600/25 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -356,7 +345,7 @@ export default function EcommerceContent() {
               >
                 Configure Store Scope
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* Interactive eCommerce Showcase Centerpiece */}
@@ -405,12 +394,8 @@ export default function EcommerceContent() {
             {features.map((feat, idx) => {
               const Icon = feat.icon;
               return (
-                <motion.div
+                <div
                   key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                   className="group p-6 rounded-3xl bg-[#fafcfb] border border-slate-200/90 hover:border-emerald-500 hover:bg-white transition-all duration-300 shadow-xs hover:shadow-xl hover:shadow-emerald-900/10 hover:-translate-y-1.5 flex flex-col justify-between relative overflow-hidden"
                 >
                   <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/0 group-hover:bg-emerald-500/5 rounded-full blur-xl transition-all pointer-events-none" />
@@ -440,7 +425,7 @@ export default function EcommerceContent() {
                     </span>
                     <ArrowRight size={14} className="text-emerald-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>

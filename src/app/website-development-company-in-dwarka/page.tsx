@@ -119,7 +119,13 @@ export default function DwarkaWebsiteDevelopmentPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([localBusinessSchema, breadcrumbSchema, faqSchema]),
+          __html: JSON.stringify([localBusinessSchema, breadcrumbSchema]),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
         }}
       />
       <DwarkaLandingContent faqs={DWARKA_FAQS} />

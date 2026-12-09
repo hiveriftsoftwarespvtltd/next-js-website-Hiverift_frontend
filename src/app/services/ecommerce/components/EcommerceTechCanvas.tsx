@@ -26,10 +26,18 @@ export function EcommerceTechCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.innerWidth < 768) return;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
+    let isDisposed = false;
     let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
     let height = (canvas.height = canvas.parentElement?.clientHeight || 600);
 
@@ -40,10 +48,6 @@ export function EcommerceTechCanvas() {
     };
 
     window.addEventListener("resize", handleResize);
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     // Create commerce network nodes
     const nodeCount = Math.min(42, Math.floor((width * height) / 23000));
@@ -133,11 +137,8 @@ export function EcommerceTechCanvas() {
 
         ctx.beginPath();
         ctx.fillStyle = "#10b981";
-        ctx.shadowColor = "#34d399";
-        ctx.shadowBlur = 8;
         ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
 
       // Draw nodes
@@ -169,14 +170,22 @@ export function EcommerceTechCanvas() {
         ctx.fill();
       }
 
+      if (isDisposed) return;
       animationFrameId = requestAnimationFrame(render);
     };
 
-    animationFrameId = requestAnimationFrame(render);
+    // Defer canvas animation loop slightly so first paint and LCP complete unblocked
+    startTimer = setTimeout(() => {
+      if (!isDisposed) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    }, 500);
 
     return () => {
+      isDisposed = true;
+      if (startTimer) clearTimeout(startTimer);
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

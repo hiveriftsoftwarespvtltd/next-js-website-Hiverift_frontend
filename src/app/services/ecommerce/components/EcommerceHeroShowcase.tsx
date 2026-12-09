@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   ShoppingCart,
   Lock,
@@ -288,12 +287,7 @@ export async function POST(req: Request) {
 
                 {/* Instant Order Confirmation Notification */}
                 {showOrderSuccess && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="mt-3 p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs flex items-center justify-between"
-                  >
+                  <div className="mt-3 p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs flex items-center justify-between transition-opacity duration-200">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
                       <span><strong>Order #84920 Confirmed!</strong> Zero checkout friction in 0.32s.</span>
@@ -301,7 +295,7 @@ export async function POST(req: Request) {
                     <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/20 px-2 py-0.5 rounded">
                       PAID $289.00
                     </span>
-                  </motion.div>
+                  </div>
                 )}
               </div>
 

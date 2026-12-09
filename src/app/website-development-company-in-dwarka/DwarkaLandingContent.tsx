@@ -444,11 +444,13 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                        {faq.answer}
-                      </div>
-                    )}
+                    <div
+                      className={`px-5 sm:px-6 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 ${
+                        isOpen ? "block" : "hidden"
+                      }`}
+                    >
+                      {faq.answer}
+                    </div>
                   </div>
                 );
               })}
