@@ -79,7 +79,14 @@ export function CaseStudyHighlight() {
               </div>
               <div className="flex items-center gap-4 relative z-10">
                 <div className="w-12 h-12 rounded-full overflow-hidden ring-2 ring-emerald-50">
-                  <img src="https://i.pravatar.cc/100?img=12" alt="Rohit Sharma" />
+                  <img
+                    src="https://i.pravatar.cc/100?img=12"
+                    alt="Rohit Sharma"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div>
                   <div className="text-sm font-black text-gray-900">Rohit Sharma</div>

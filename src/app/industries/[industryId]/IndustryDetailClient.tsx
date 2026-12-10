@@ -8,6 +8,7 @@ import { Footer } from "@/app/components/Footer";
 import { motion, AnimatePresence } from "motion/react";
 import { EnquiryModal, openEnquiryModal } from "@/app/components/EnquiryModal";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import Swal from "sweetalert2";
 import {
   ArrowRight,
@@ -111,6 +112,7 @@ export default function IndustryDetailClient() {
 
       const res = await submitContactForm(formPayload);
       if (res.success) {
+        trackLeadConversion("industry_detail_form", data.title);
         Swal.fire({
           icon: "success",
           title: "Proposal Request Received!",

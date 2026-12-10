@@ -7,6 +7,7 @@ import { Header } from "@/app/components/Header";
 import { Footer } from "@/app/components/Footer";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import Swal from "sweetalert2";
 import {
   ArrowRight,
@@ -105,6 +106,7 @@ Notes: ${formData.message || "Direct keyword page consultation request."}`
 
       const res = await submitContactForm(formPayload);
       if (res.success) {
+        trackLeadConversion("industry_keyword_form", `${data.industryTitle}: ${data.keyword}`);
         Swal.fire({
           icon: "success",
           title: "Proposal Request Received!",
@@ -460,7 +462,7 @@ Notes: ${formData.message || "Direct keyword page consultation request."}`
               <div className="grid sm:grid-cols-3 gap-6">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Full Name
+                    Full Name
                   </label>
                   <div className="relative">
                     <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
@@ -478,7 +480,7 @@ Notes: ${formData.message || "Direct keyword page consultation request."}`
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Work Email
+                    Work Email
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
@@ -496,7 +498,7 @@ Notes: ${formData.message || "Direct keyword page consultation request."}`
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Phone / WhatsApp
+                    Phone / WhatsApp
                   </label>
                   <div className="relative">
                     <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} />

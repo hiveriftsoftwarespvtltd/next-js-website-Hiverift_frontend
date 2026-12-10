@@ -34,6 +34,7 @@ import { EnquiryModal, openEnquiryModal } from "@/app/components/EnquiryModal";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import {
   RealEstateKeywordData,
   REAL_ESTATE_KEYWORDS_LIST,
@@ -93,6 +94,7 @@ export default function RealEstateKeywordDetail({ data }: Props) {
 
       const res = await submitContactForm(formPayload);
       if (res.success) {
+        trackLeadConversion("real_estate_keyword_form", data.keyword);
         Swal.fire({
           icon: "success",
           title: "Proposal Request Received!",
@@ -291,7 +293,7 @@ export default function RealEstateKeywordDetail({ data }: Props) {
       <section className="py-16 lg:py-20 bg-[#f8fdfa] border-b border-emerald-100/60">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
-            
+
             {/* Left: Technology Specifications */}
             <div className="lg:col-span-5 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-100 border border-emerald-300 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">

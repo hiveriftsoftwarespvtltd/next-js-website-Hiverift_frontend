@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { FloatingActions } from "./components/FloatingActions";
+import { AnalyticsAndUtmTracker } from "./components/AnalyticsAndUtmTracker";
 import ScrollToTop from "./components/ScrollToTop";
 import "./globals.css";
 
@@ -102,10 +103,48 @@ export default function RootLayout({
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head suppressHydrationWarning>
-        <link rel="preload" as="image" href="/logo.png" />
-        {/* Facebook Pixel */}
-        <Script id="fb-pixel" strategy="afterInteractive">
+        {/* Lightweight inline gtag stub ensures early events queue safely before lazyOnload scripts initialize */}
+        <Script id="ga4-config" strategy="afterInteractive">
           {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-FL7L7KBZRR');
+          `}
+        </Script>
+
+        {/* Google Analytics 4 */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-FL7L7KBZRR"
+          strategy="lazyOnload"
+        />
+
+        {/* Google Tag Manager */}
+        <Script id="gtm-script" strategy="lazyOnload">
+          {`
+            (function(w,d,s,l,i){
+              w[l]=w[l]||[];
+              w[l].push({
+                'gtm.start': new Date().getTime(),
+                event:'gtm.js'
+              });
+
+              var f=d.getElementsByTagName(s)[0],
+                  j=d.createElement(s),
+                  dl=l!='dataLayer' ? '&l='+l : '';
+
+              j.async=true;
+              j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+
+              f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GT-PLHSKGK5');
+          `}
+        </Script>
+
+        {/* Facebook Pixel */}
+          <Script id="fb-pixel" strategy="lazyOnload">
+            {`
             !function(f,b,e,v,n,t,s)
             {
               if(f.fbq)return;
@@ -134,54 +173,17 @@ export default function RootLayout({
             fbq('init', '2034288817486971');
             fbq('track', 'PageView');
           `}
-        </Script>
+          </Script>
 
-        {/* Google Analytics 4 */}
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-FL7L7KBZRR"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4-config" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-FL7L7KBZRR');
-          `}
-        </Script>
-
-        {/* Google Tag Manager */}
-        <Script id="gtm-script" strategy="afterInteractive">
-          {`
-            (function(w,d,s,l,i){
-              w[l]=w[l]||[];
-              w[l].push({
-                'gtm.start': new Date().getTime(),
-                event:'gtm.js'
-              });
-
-              var f=d.getElementsByTagName(s)[0],
-                  j=d.createElement(s),
-                  dl=l!='dataLayer' ? '&l='+l : '';
-
-              j.async=true;
-              j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-
-              f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GT-PLHSKGK5');
-          `}
-        </Script>
-
-        {/* Schema.org Structured Data (JSON-LD) - Unified Graph */}
-        <script
-          id="hiverift-schema-graph"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(combinedJsonLdSchema),
-          }}
-          suppressHydrationWarning
-        />
+          {/* Schema.org Structured Data (JSON-LD) - Unified Graph */}
+          <script
+            id="hiverift-schema-graph"
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(combinedJsonLdSchema),
+            }}
+            suppressHydrationWarning
+          />
       </head>
 
       <body className={`antialiased font-sans ${plusJakartaSans.variable} ${plusJakartaSans.className}`} suppressHydrationWarning>
@@ -209,6 +211,7 @@ export default function RootLayout({
           />
         </noscript>
 
+        <AnalyticsAndUtmTracker />
         <ScrollToTop />
         {children}
         <FloatingActions />

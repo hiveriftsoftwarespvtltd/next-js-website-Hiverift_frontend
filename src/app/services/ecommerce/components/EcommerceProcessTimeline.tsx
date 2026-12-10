@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   Search,
   Layout,
@@ -109,17 +108,15 @@ export function EcommerceProcessTimeline() {
               <button
                 key={idx}
                 onClick={() => setActiveStepIndex(idx)}
-                className={`p-2.5 sm:p-3 rounded-2xl border text-left transition-all duration-300 flex flex-col justify-between cursor-pointer ${
-                  isActive
+                className={`p-2.5 sm:p-3 rounded-2xl border text-left transition-all duration-300 flex flex-col justify-between cursor-pointer ${isActive
                     ? "bg-slate-950 text-white border-slate-900 shadow-lg shadow-emerald-950/15 scale-[1.02]"
                     : "bg-[#fafcfb] hover:bg-slate-100 border-slate-200/90 text-slate-700"
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                   <span
-                    className={`text-[10px] sm:text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                      isActive ? "bg-emerald-500 text-slate-950" : "bg-slate-200 text-slate-700"
-                    }`}
+                    className={`text-[10px] sm:text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${isActive ? "bg-emerald-500 text-slate-950" : "bg-slate-200 text-slate-700"
+                      }`}
                   >
                     {step.step}
                   </span>
@@ -134,92 +131,86 @@ export function EcommerceProcessTimeline() {
         </div>
 
         {/* Detailed Spotlight Card */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeStepIndex}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-            className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-white border border-slate-800 shadow-2xl relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div
+              key={activeStepIndex}
+              className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-white border border-slate-800 shadow-2xl relative overflow-hidden animate-in fade-in duration-200"
+            >
+              <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
-              <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] sm:text-xs font-mono font-bold">
-                    PHASE {activeStep.step}
-                  </span>
-                  <span className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-400 font-semibold">
-                    <Clock size={12} className="text-emerald-400" />
-                    <span>{activeStep.timeline}</span>
-                  </span>
+              <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+                <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] sm:text-xs font-mono font-bold">
+                      PHASE {activeStep.step}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-400 font-semibold">
+                      <Clock size={12} className="text-emerald-400" />
+                      <span>{activeStep.timeline}</span>
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
+                    {activeStep.title}
+                  </h3>
+
+                  <p className="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed">
+                    {activeStep.desc}
+                  </p>
+
+                  <div className="pt-1 sm:pt-2">
+                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
+                      Key Phase Deliverables
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {activeStep.deliverables.map((item, i) => (
+                        <div
+                          key={i}
+                          className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] sm:text-xs font-semibold text-slate-200 flex items-center gap-2"
+                        >
+                          <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
+                          <span className="truncate">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                <h3 className="text-lg sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
-                  {activeStep.title}
-                </h3>
-
-                <p className="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed">
-                  {activeStep.desc}
-                </p>
-
-                <div className="pt-1 sm:pt-2">
-                  <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
-                    Key Phase Deliverables
+                <div className="lg:col-span-5 bg-slate-950/80 p-4 sm:p-6 rounded-2xl border border-slate-800/90 space-y-4 sm:space-y-5">
+                  <div>
+                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                      Industry Tools & APIs
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {activeStep.tools.map((tool, i) => (
+                        <span
+                          key={i}
+                          className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-slate-900 text-emerald-300 text-[10px] sm:text-xs font-mono rounded-lg border border-slate-800"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {activeStep.deliverables.map((item, i) => (
+
+                  <div className="pt-3 sm:pt-4 border-t border-slate-800">
+                    <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 mb-1.5 sm:mb-2">
+                      <span>Quality Signoff Gate</span>
+                      <span className="text-emerald-400 font-bold">100% Verified</span>
+                    </div>
+                    <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
                       <div
-                        key={i}
-                        className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] sm:text-xs font-semibold text-slate-200 flex items-center gap-2"
-                      >
-                        <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
-                        <span className="truncate">{item}</span>
-                      </div>
-                    ))}
+                        className="bg-emerald-500 h-full rounded-full transition-all duration-500"
+                        style={{ width: `${((activeStepIndex + 1) / stepsData.length) * 100}%` }}
+                      />
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-500 mt-1.5 sm:mt-2">
+                      Stage {activeStepIndex + 1} of 6 in our automated commerce deployment pipeline.
+                    </div>
                   </div>
                 </div>
               </div>
-
-              <div className="lg:col-span-5 bg-slate-950/80 p-4 sm:p-6 rounded-2xl border border-slate-800/90 space-y-4 sm:space-y-5">
-                <div>
-                  <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Industry Tools & APIs
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {activeStep.tools.map((tool, i) => (
-                      <span
-                        key={i}
-                        className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-slate-900 text-emerald-300 text-[10px] sm:text-xs font-mono rounded-lg border border-slate-800"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-3 sm:pt-4 border-t border-slate-800">
-                  <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 mb-1.5 sm:mb-2">
-                    <span>Quality Signoff Gate</span>
-                    <span className="text-emerald-400 font-bold">100% Verified</span>
-                  </div>
-                  <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-emerald-500 h-full rounded-full transition-all duration-500"
-                      style={{ width: `${((activeStepIndex + 1) / stepsData.length) * 100}%` }}
-                    />
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-slate-500 mt-1.5 sm:mt-2">
-                    Stage {activeStepIndex + 1} of 6 in our automated commerce deployment pipeline.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
       </div>
-    </section>
+    </div>
+    </section >
   );
 }

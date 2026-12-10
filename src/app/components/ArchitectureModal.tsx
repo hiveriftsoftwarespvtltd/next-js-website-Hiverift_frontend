@@ -18,6 +18,7 @@ import {
   Cloud
 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contactActions";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import Swal from "sweetalert2";
 
 export const openArchitectureModal = () => {
@@ -154,7 +155,7 @@ export function ArchitectureModal({ isOpen: controlledIsOpen, onClose: controlle
       data.append("phone", formData.phone.trim());
       data.append("company", formData.company.trim() || "Not Specified");
       data.append("service", `Architecture Review: ${formData.architectureFocus}`);
-      
+
       const structuredMessage = [
         `[Architecture Consultation Request]`,
         `Focus: ${formData.architectureFocus}`,
@@ -167,6 +168,7 @@ export function ArchitectureModal({ isOpen: controlledIsOpen, onClose: controlle
 
       const res = await submitContactForm(data);
       if (res.success) {
+        trackLeadConversion("architecture_modal", formData.architectureFocus);
         handleClose();
         Swal.fire({
           icon: "success",
@@ -214,7 +216,7 @@ export function ArchitectureModal({ isOpen: controlledIsOpen, onClose: controlle
 
       {/* Modal Dialog Card */}
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="architecture-modal-title" aria-describedby="architecture-modal-description" tabIndex={-1} className="relative z-10 w-full max-w-[560px] bg-white rounded-3xl p-4 sm:p-7 border-2 border-emerald-400/80 shadow-2xl text-left overflow-hidden max-h-[calc(100dvh-1rem)] flex flex-col font-sans">
-        
+
         {/* Close Button */}
         <button
           onClick={handleClose}
@@ -247,7 +249,7 @@ export function ArchitectureModal({ isOpen: controlledIsOpen, onClose: controlle
 
         {/* Scrollable Form Body */}
         <form onSubmit={handleFormSubmit} className="flex-1 overflow-y-auto pr-1 sm:pr-2 pt-4 space-y-4 custom-marketing-scroll">
-          
+
           {/* Row 1: Name & Company */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">

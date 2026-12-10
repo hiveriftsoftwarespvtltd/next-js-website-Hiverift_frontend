@@ -6,6 +6,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import Swal from "sweetalert2";
 import { Header } from "@/app/components/Header";
 import { Footer } from "@/app/components/Footer";
+import { DwarkaOfficeMap } from "@/app/components/DwarkaOfficeMap";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import { submitContactForm } from "@/app/actions/contactActions";
 import { siteConfig } from "@/app/config/schema";
@@ -114,6 +115,8 @@ export default function ContactPageContent() {
               </button>
               <span className="text-xs text-slate-500">Choose a date and time in the form.</span>
             </div>
+
+            <DwarkaOfficeMap variant="light" className="mt-6" />
           </section>
 
           <section aria-labelledby="proposal-form-title" className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 lg:p-8">

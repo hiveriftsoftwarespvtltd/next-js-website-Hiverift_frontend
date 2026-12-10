@@ -1,7 +1,21 @@
 import { apiClient, ENDPOINTS, API_BASE_URL } from "@/app/config/api.config";
+import { getStoredUtmAttribution } from "@/app/utils/utm";
+
+function readFieldOrAttribution(
+  formData: FormData,
+  key: keyof ReturnType<typeof getStoredUtmAttribution>,
+  fallback: string
+): string {
+  const val = formData.get(key);
+  if (typeof val === "string" && val.trim()) {
+    return val.trim();
+  }
+  return fallback;
+}
 
 export async function submitContactForm(formData: FormData) {
   try {
+    const attribution = getStoredUtmAttribution();
     const payload = {
       name: formData.get("name") || "",
       email: formData.get("email") || "",
@@ -9,6 +23,12 @@ export async function submitContactForm(formData: FormData) {
       company: formData.get("company") || "",
       service: formData.get("service") || "",
       message: formData.get("message") || "",
+      utm_source: readFieldOrAttribution(formData, "utm_source", attribution.utm_source),
+      utm_medium: readFieldOrAttribution(formData, "utm_medium", attribution.utm_medium),
+      utm_campaign: readFieldOrAttribution(formData, "utm_campaign", attribution.utm_campaign),
+      utm_content: readFieldOrAttribution(formData, "utm_content", attribution.utm_content),
+      landing_page: readFieldOrAttribution(formData, "landing_page", attribution.landing_page),
+      sourcePage: readFieldOrAttribution(formData, "sourcePage", attribution.sourcePage),
     };
 
     const response = await apiClient.post(`${ENDPOINTS.SUBMIT_FORM}/contact`, payload);
@@ -25,11 +45,33 @@ export async function submitContactForm(formData: FormData) {
 export async function submitJobApplication(formData: FormData) {
   try {
     const isFormData = typeof FormData !== "undefined" && formData instanceof FormData;
+    const attribution = getStoredUtmAttribution();
+
     if (isFormData) {
+      const entries: [string, string][] = [
+        ["utm_source", attribution.utm_source],
+        ["utm_medium", attribution.utm_medium],
+        ["utm_campaign", attribution.utm_campaign],
+        ["utm_content", attribution.utm_content],
+        ["landing_page", attribution.landing_page],
+        ["sourcePage", attribution.sourcePage],
+      ];
+      for (const [k, fallback] of entries) {
+        if (!formData.get(k) && fallback) {
+          formData.set(k, fallback);
+        }
+      }
+
       const baseUrl = API_BASE_URL.replace(/\/$/, "");
       const url = `${baseUrl}${ENDPOINTS.SUBMIT_FORM}`;
       const res = await fetch(url, { method: "POST", body: formData });
       const json = await res.json();
+      if (!res.ok) {
+        const errMsg = Array.isArray(json?.message)
+          ? json.message.join(", ")
+          : json?.message || `Application failed with status ${res.status}`;
+        throw new Error(errMsg);
+      }
       return { success: true, data: json };
     }
     const response = await apiClient.post(ENDPOINTS.SUBMIT_FORM, formData);

@@ -66,6 +66,12 @@ interface QueryItem {
   followUpDate?: string;
   internalNotes?: QueryNote[];
   source?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  landing_page?: string;
+  sourcePage?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -343,35 +349,49 @@ export default function AdminInquiriesPage() {
       "Priority",
       "Assigned To",
       "Follow-up Date",
+      "UTM Source",
+      "UTM Medium",
+      "UTM Campaign",
+      "UTM Content",
+      "Landing Page",
+      "Submitted Page",
       "Received Date",
       "Message",
     ];
 
+    const escapeCsvCell = (value: unknown) =>
+      `"${String(value ?? "").replace(/"/g, '""')}"`;
+
     const rows = inquiries.map((q) => [
-      `"${q.name || q.fullName || "N/A"}"`,
-      `"${q.email || "N/A"}"`,
-      `"${q.phone || "N/A"}"`,
-      `"${q.company || "N/A"}"`,
-      `"${q.service || q.position || "N/A"}"`,
-      `"${q.status || "New"}"`,
-      `"${q.priority || "Medium"}"`,
-      `"${q.assignedTo || "Unassigned"}"`,
-      `"${q.followUpDate || "None"}"`,
-      `"${q.createdAt ? new Date(q.createdAt).toLocaleDateString() : "N/A"}"`,
-      `"${(q.message || q.coverLetter || "").replace(/"/g, '""')}"`,
+      escapeCsvCell(q.name || q.fullName || "N/A"),
+      escapeCsvCell(q.email || "N/A"),
+      escapeCsvCell(q.phone || "N/A"),
+      escapeCsvCell(q.company || "N/A"),
+      escapeCsvCell(q.service || q.position || "N/A"),
+      escapeCsvCell(q.status || "New"),
+      escapeCsvCell(q.priority || "Medium"),
+      escapeCsvCell(q.assignedTo || "Unassigned"),
+      escapeCsvCell(q.followUpDate || "None"),
+      escapeCsvCell(q.utm_source || ""),
+      escapeCsvCell(q.utm_medium || ""),
+      escapeCsvCell(q.utm_campaign || ""),
+      escapeCsvCell(q.utm_content || ""),
+      escapeCsvCell(q.landing_page || ""),
+      escapeCsvCell(q.sourcePage || ""),
+      escapeCsvCell(q.createdAt ? new Date(q.createdAt).toLocaleDateString() : "N/A"),
+      escapeCsvCell(q.message || q.coverLetter || ""),
     ]);
 
-    const csvContent =
-      "data:text/csv;charset=utf-8," +
-      [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-
-    const encodedUri = encodeURI(csvContent);
+    const csvText = [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+    const objectUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
+    link.setAttribute("href", objectUrl);
     link.setAttribute("download", `HiveRift_Inquiries_Export_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(objectUrl);
   };
 
   // Filtered & Searched Inquiries
@@ -591,11 +611,10 @@ export default function AdminInquiriesPage() {
                         setStatusFilter(status);
                         setCurrentPage(1);
                       }}
-                      className={`px-3 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all cursor-pointer ${
-                        isActive
+                      className={`px-3 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all cursor-pointer ${isActive
                           ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/50"
                           : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
-                      }`}
+                        }`}
                     >
                       {status === "all" ? "All" : status}
                     </button>
@@ -871,6 +890,57 @@ export default function AdminInquiriesPage() {
                   {selectedQuery.message || selectedQuery.coverLetter || "No specific requirement message provided."}
                 </div>
               </div>
+
+              {(selectedQuery.utm_source ||
+                selectedQuery.utm_medium ||
+                selectedQuery.utm_campaign ||
+                selectedQuery.utm_content ||
+                selectedQuery.landing_page ||
+                selectedQuery.sourcePage) && (
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+                      Campaign &amp; UTM Attribution
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px]">
+                      {selectedQuery.utm_source && (
+                        <div>
+                          <span className="text-[10px] text-slate-500 uppercase font-mono block">utm_source</span>
+                          <span className="font-mono font-bold text-emerald-400">{selectedQuery.utm_source}</span>
+                        </div>
+                      )}
+                      {selectedQuery.utm_medium && (
+                        <div>
+                          <span className="text-[10px] text-slate-500 uppercase font-mono block">utm_medium</span>
+                          <span className="font-mono font-bold text-slate-200">{selectedQuery.utm_medium}</span>
+                        </div>
+                      )}
+                      {selectedQuery.utm_campaign && (
+                        <div>
+                          <span className="text-[10px] text-slate-500 uppercase font-mono block">utm_campaign</span>
+                          <span className="font-mono font-bold text-slate-200">{selectedQuery.utm_campaign}</span>
+                        </div>
+                      )}
+                      {selectedQuery.utm_content && (
+                        <div>
+                          <span className="text-[10px] text-slate-500 uppercase font-mono block">utm_content</span>
+                          <span className="font-mono font-bold text-slate-200">{selectedQuery.utm_content}</span>
+                        </div>
+                      )}
+                      {selectedQuery.landing_page && (
+                        <div>
+                          <span className="text-[10px] text-slate-500 uppercase font-mono block">landing_page</span>
+                          <span className="font-mono text-slate-300 truncate block">{selectedQuery.landing_page}</span>
+                        </div>
+                      )}
+                      {selectedQuery.sourcePage && (
+                        <div>
+                          <span className="text-[10px] text-slate-500 uppercase font-mono block">submitted_on</span>
+                          <span className="font-mono text-slate-300 truncate block">{selectedQuery.sourcePage}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
               {/* Status, Priority, Assignment & Follow-Up Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">

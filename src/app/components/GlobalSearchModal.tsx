@@ -34,10 +34,18 @@ export function closeGlobalSearch() {
   }
 }
 
-export function GlobalSearchModal() {
+interface GlobalSearchModalProps {
+  initialOpen?: boolean;
+  initialQuery?: string;
+}
+
+export function GlobalSearchModal({
+  initialOpen = false,
+  initialQuery = "",
+}: GlobalSearchModalProps = {}) {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [isOpen, setIsOpen] = useState(initialOpen);
+  const [query, setQuery] = useState(initialQuery);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);

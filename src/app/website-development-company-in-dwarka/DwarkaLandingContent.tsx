@@ -26,8 +26,9 @@ import Swal from "sweetalert2";
 import { Header } from "@/app/components/Header";
 import { Footer } from "@/app/components/Footer";
 import { MobileStickyBar } from "@/app/components/MobileStickyBar";
+import { DwarkaOfficeMap } from "@/app/components/DwarkaOfficeMap";
 import { submitContactForm } from "@/app/actions/contactActions";
-import { trackContactClick, trackLeadConversion } from "@/app/utils/analytics";
+import { trackLeadConversion } from "@/app/utils/analytics";
 import type { DwarkaFaqItem } from "./dwarkaData";
 
 interface Props {
@@ -126,8 +127,17 @@ const DELIVERY_STEPS = [
 ];
 
 export default function DwarkaLandingContent({ faqs }: Props) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  // Keep every FAQ answer expanded and visible in initial HTML DOM for SEO/accessibility
+  const [openFaqs, setOpenFaqs] = useState<number[]>(() =>
+    faqs.map((_, idx) => idx)
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaqs((prev) =>
+      prev.includes(idx) ? prev.filter((item) => item !== idx) : [...prev, idx]
+    );
+  };
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -262,7 +272,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
 
               <a
                 href="tel:+918814930229"
-                onClick={() => trackContactClick("phone", "dwarka_hero_cta")}
+                data-track-location="dwarka_hero_cta"
                 className="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2"
               >
                 <Phone size={16} className="text-emerald-600" />
@@ -273,7 +283,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                 href="https://wa.me/918814930229?text=Hi%20HiveRift%20Dwarka%20team%2C%20I%20would%20like%20to%20discuss%20a%20website%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackContactClick("whatsapp", "dwarka_hero_cta")}
+                data-track-location="dwarka_hero_cta"
                 className="px-6 py-3.5 rounded-full bg-emerald-950 hover:bg-emerald-900 text-white font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2"
               >
                 <MessageCircle size={16} className="text-emerald-400" />
@@ -422,7 +432,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
 
             <div className="space-y-3.5">
               {faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
+                const isOpen = openFaqs.includes(idx);
                 return (
                   <div
                     key={faq.question}
@@ -431,7 +441,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                     <button
                       type="button"
                       aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      onClick={() => toggleFaq(idx)}
                       className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 transition-colors"
                     >
                       <h3 className="text-sm sm:text-base font-bold text-slate-900">
@@ -439,17 +449,30 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                       </h3>
                       <ChevronDown
                         size={18}
-                        className={`text-emerald-600 shrink-0 transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`text-emerald-600 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                     <div
-                      className={`px-5 sm:px-6 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 ${
-                        isOpen ? "block" : "hidden"
-                      }`}
+                      className={`grid transition-all duration-200 border-t border-slate-100 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
                     >
-                      {faq.answer}
+                      <div className="overflow-hidden">
+                        <div className="px-5 sm:px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed space-y-2.5">
+                          <p>{faq.answer}</p>
+                          {faq.relatedLink && (
+                            <div>
+                              <Link
+                                href={faq.relatedLink.href}
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-300 underline-offset-4"
+                              >
+                                <span>{faq.relatedLink.label}</span>
+                                <ArrowRight size={13} />
+                              </Link>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 );
@@ -500,7 +523,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                     <Phone size={18} className="text-emerald-400 shrink-0" />
                     <a
                       href="tel:+918814930229"
-                      onClick={() => trackContactClick("phone", "dwarka_nap_block")}
+                      data-track-location="dwarka_nap_block"
                       className="font-bold text-white hover:text-emerald-400 transition-colors"
                     >
                       +91 88149 30229
@@ -515,7 +538,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                   <div className="pt-2 flex flex-wrap gap-3">
                     <a
                       href="tel:+918814930229"
-                      onClick={() => trackContactClick("phone", "dwarka_nap_cta")}
+                      data-track-location="dwarka_nap_cta"
                       className="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center transition-colors inline-flex items-center justify-center gap-1.5"
                     >
                       <Phone size={14} />
@@ -525,7 +548,7 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                       href="https://wa.me/918814930229?text=Hi%20HiveRift%20Dwarka%2C%20I%20need%20a%20website%20quote."
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackContactClick("whatsapp", "dwarka_nap_cta")}
+                      data-track-location="dwarka_nap_cta"
                       className="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs text-center transition-colors inline-flex items-center justify-center gap-1.5"
                     >
                       <MessageCircle size={14} className="text-emerald-400" />
@@ -538,6 +561,8 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                   <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                   <span>Direct access via Sector 8 / Sector 21 Metro &amp; IGI Airport road.</span>
                 </div>
+
+                <DwarkaOfficeMap variant="dark" />
               </div>
 
               {/* Embedded Enquiry Form */}

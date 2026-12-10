@@ -46,16 +46,20 @@ const EcommerceTechCanvas = dynamic(
   { ssr: false }
 );
 const EcommerceArchitectureComparison = dynamic(
-  () => import("./components/EcommerceArchitectureComparison").then((m) => m.EcommerceArchitectureComparison)
+    () => import("./components/EcommerceArchitectureComparison").then((m) => m.EcommerceArchitectureComparison),
+      { ssr: false }
 );
 const EcommerceProcessTimeline = dynamic(
-  () => import("./components/EcommerceProcessTimeline").then((m) => m.EcommerceProcessTimeline)
+    () => import("./components/EcommerceProcessTimeline").then((m) => m.EcommerceProcessTimeline),
+      { ssr: false }
 );
 const EcommerceLiveTerminal = dynamic(
-  () => import("./components/EcommerceLiveTerminal").then((m) => m.EcommerceLiveTerminal)
+    () => import("./components/EcommerceLiveTerminal").then((m) => m.EcommerceLiveTerminal),
+      { ssr: false }
 );
 const EcommerceScopeEstimator = dynamic(
-  () => import("./components/EcommerceScopeEstimator").then((m) => m.EcommerceScopeEstimator)
+    () => import("./components/EcommerceScopeEstimator").then((m) => m.EcommerceScopeEstimator),
+      { ssr: false }
 );
 
 // --- Data Constants ---

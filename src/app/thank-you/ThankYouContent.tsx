@@ -1,11 +1,21 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { CheckCircle2, ArrowLeft, Clock, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { Header } from "@/app/components/Header";
+import { trackThankYouPageView } from "@/app/utils/analytics";
 
 export default function ThankYouContent() {
+  const hasTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (hasTrackedRef.current) return;
+    hasTrackedRef.current = true;
+    trackThankYouPageView();
+  }, []);
+
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-white">
       <Header />
@@ -22,17 +32,17 @@ export default function ThankYouContent() {
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ 
+            transition={{
               type: "spring",
               stiffness: 260,
               damping: 20,
-              delay: 0.1 
+              delay: 0.1
             }}
             className="inline-flex items-center justify-center w-16 h-16 md:w-24 md:h-24 bg-emerald-600 rounded-2xl md:rounded-3xl shadow-xl shadow-emerald-600/20 mb-6 md:mb-8 relative mx-auto"
           >
             <CheckCircle2 size={32} className="text-white md:hidden" strokeWidth={2.5} />
             <CheckCircle2 size={48} className="text-white hidden md:block" strokeWidth={2.5} />
-            <motion.div 
+            <motion.div
               animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0, 0.3] }}
               transition={{ duration: 2, repeat: Infinity }}
               className="absolute inset-0 rounded-2xl md:rounded-3xl bg-emerald-600 -z-10"
@@ -51,7 +61,7 @@ export default function ThankYouContent() {
             </div>
 
             <h1 className="text-2xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-4 md:mb-6 tracking-tight leading-tight">
-              Thank You for <br className="hidden md:block"/>
+              Thank You for <br className="hidden md:block" />
               <span className="text-emerald-600">Reaching Out!</span>
             </h1>
 
@@ -60,7 +70,7 @@ export default function ThankYouContent() {
             </p>
 
             {/* Response Time Card */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}

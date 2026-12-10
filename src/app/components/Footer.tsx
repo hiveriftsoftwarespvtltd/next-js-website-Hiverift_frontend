@@ -1,20 +1,20 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  FileText, 
-  MessageCircle, 
-  Linkedin, 
-  Facebook, 
-  Instagram, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  FileText,
+  MessageCircle,
+  Linkedin,
+  Facebook,
+  Instagram,
   Youtube,
   ArrowRight
 } from "lucide-react";
-import { motion } from "motion/react";
 import { openEnquiryModal } from "./EnquiryModal";
 
 const SERVICES_LINKS = [
@@ -73,13 +73,13 @@ const SEO_PILLS = [
 export function Footer() {
   return (
     <footer id="contact-footer" className="relative bg-[#02130e] text-slate-300 border-t border-emerald-950/80 overflow-hidden select-none">
-      
+
       {/* ========================================================================= */}
       {/* AMBIENT BACKGROUND ANIMATION & CYBER WAVES (Matching User Reference Image) */}
       {/* ========================================================================= */}
 
       {/* 1. Left Dotted Cyber-Matrix Wave */}
-      <div 
+      <div
         className="absolute -left-12 top-0 bottom-0 w-[420px] pointer-events-none opacity-25"
         style={{
           backgroundImage: "radial-gradient(#10b981 1.2px, transparent 1.2px)",
@@ -91,34 +91,20 @@ export function Footer() {
 
       {/* 2. Right Glowing Emerald Fluid Wave Ribbon */}
       <div className="absolute -right-20 top-1/4 w-[600px] h-[500px] pointer-events-none">
-        <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-            opacity: [0.15, 0.28, 0.15],
-            rotate: [0, 4, 0]
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="w-full h-full bg-gradient-to-l from-emerald-500/25 via-teal-400/10 to-transparent rounded-full blur-[90px]"
+        <div
+          className="w-full h-full bg-gradient-to-l from-emerald-500/25 via-teal-400/10 to-transparent rounded-full blur-[90px] opacity-25 animate-pulse"
         />
       </div>
 
       {/* 3. Ambient Center Pulse Glow */}
       <div className="absolute top-1/2 left-1/3 w-[500px] h-[300px] -translate-y-1/2 bg-emerald-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Animated Subtle Floating Particle Orbs */}
-      <motion.div
-        animate={{ y: [0, -15, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-16 left-[28%] w-1.5 h-1.5 rounded-full bg-emerald-400 blur-[0.5px] pointer-events-none"
+        {/* Subtle Floating Particle Orbs */}
+      <div
+        className="absolute top-16 left-[28%] w-1.5 h-1.5 rounded-full bg-emerald-400/50 blur-[0.5px] pointer-events-none animate-pulse"
       />
-      <motion.div
-        animate={{ y: [0, 20, 0], opacity: [0.2, 0.5, 0.2] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-28 right-[32%] w-2 h-2 rounded-full bg-teal-300 blur-[1px] pointer-events-none"
+      <div
+        className="absolute bottom-28 right-[32%] w-2 h-2 rounded-full bg-teal-300/40 blur-[1px] pointer-events-none animate-pulse"
       />
 
       {/* ========================================================================= */}
@@ -126,23 +112,23 @@ export function Footer() {
       {/* ========================================================================= */}
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 max-w-7xl relative z-10">
-        
+
         {/* Top 5-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-14">
-          
+
           {/* Column 1: Brand Info & Socials (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-4">
             <Link
               href="/"
               className="inline-block bg-white px-4 py-2.5 rounded-2xl shadow-xl shadow-emerald-950/60 transition-transform hover:scale-105"
             >
-              <img
+                <Image
                 src="/logo.png"
                 alt="HiveRift"
                 width={1318}
                 height={482}
+                sizes="(max-width: 640px) 120px, 160px"
                 loading="lazy"
-                decoding="async"
                 className="h-9 sm:h-11 w-auto object-contain block"
               />
             </Link>
@@ -187,8 +173,8 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-slate-400">
               {SERVICES_LINKS.map((link) => (
                 <li key={link.name}>
-                  <Link 
-                    href={link.href} 
+                  <Link
+                    href={link.href}
                     className="hover:text-[#00e599] hover:translate-x-1 transition-all inline-block"
                   >
                     {link.name}
@@ -206,8 +192,8 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-slate-400">
               {SOLUTIONS_LINKS.map((link) => (
                 <li key={link.name}>
-                  <Link 
-                    href={link.href} 
+                  <Link
+                    href={link.href}
                     className="hover:text-[#00e599] hover:translate-x-1 transition-all inline-block"
                   >
                     {link.name}
@@ -225,8 +211,8 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-slate-400">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.name}>
-                  <Link 
-                    href={link.href} 
+                  <Link
+                    href={link.href}
                     className="hover:text-[#00e599] hover:translate-x-1 transition-all inline-block"
                   >
                     {link.name}
@@ -281,7 +267,7 @@ export function Footer() {
               >
                 {/* Shimmer Light Reflection Effect */}
                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                
+
                 <span className="flex items-center gap-2 text-slate-950 font-black">
                   <FileText size={15} />
                   <span>Get Instant Proposal</span>
@@ -331,7 +317,7 @@ export function Footer() {
         {/* ========================================================================= */}
 
         <div className="relative pt-10 pb-8 border-t border-emerald-950/80">
-          
+
           {/* Laser Highlight Accent Line on Border */}
           <div className="absolute top-0 left-0 w-36 h-[2px] bg-gradient-to-r from-[#00e599] via-emerald-400 to-transparent shadow-[0_0_10px_#00e599]" />
 
