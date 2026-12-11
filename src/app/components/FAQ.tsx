@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Plus, Minus } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 import { createFAQSchema } from "@/app/config/schema";
 import { WEBSITE_CORE_FAQS, type WebsiteFaqItem } from "@/app/data/websiteFaqs";
+import { FaqAnswerContent } from "./FaqAnswerContent";
 
 interface FAQProps {
   items?: WebsiteFaqItem[];
@@ -66,19 +66,8 @@ export function FAQ({ items }: FAQProps) {
                           className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-96" : "max-h-0"
                             }`}
                         >
-                            <div className="px-6 pb-6 text-sm font-medium text-gray-600 leading-relaxed space-y-2.5">
-                              <p>{faq.answer}</p>
-                              {faq.relatedLink && (
-                                <div>
-                                  <Link
-                                    href={faq.relatedLink.href}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-300 underline-offset-4"
-                                  >
-                                    <span>{faq.relatedLink.label}</span>
-                                    <ArrowRight size={13} />
-                                  </Link>
-                                </div>
-                              )}
+                            <div className="px-6 pb-6 text-sm font-medium text-gray-600 leading-relaxed">
+                              <FaqAnswerContent faq={faq} />
                             </div>
                           </div>
                         </div>

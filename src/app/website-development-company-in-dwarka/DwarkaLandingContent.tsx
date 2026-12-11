@@ -27,6 +27,7 @@ import { Header } from "@/app/components/Header";
 import { Footer } from "@/app/components/Footer";
 import { MobileStickyBar } from "@/app/components/MobileStickyBar";
 import { DwarkaOfficeMap } from "@/app/components/DwarkaOfficeMap";
+import { FaqAnswerContent } from "@/app/components/FaqAnswerContent";
 import { submitContactForm } from "@/app/actions/contactActions";
 import { trackLeadConversion } from "@/app/utils/analytics";
 import type { DwarkaFaqItem } from "./dwarkaData";
@@ -458,19 +459,8 @@ export default function DwarkaLandingContent({ faqs }: Props) {
                         }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 sm:px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed space-y-2.5">
-                          <p>{faq.answer}</p>
-                          {faq.relatedLink && (
-                            <div>
-                              <Link
-                                href={faq.relatedLink.href}
-                                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-300 underline-offset-4"
-                              >
-                                <span>{faq.relatedLink.label}</span>
-                                <ArrowRight size={13} />
-                              </Link>
-                            </div>
-                          )}
+                        <div className="px-5 sm:px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed">
+                          <FaqAnswerContent faq={faq} />
                         </div>
                       </div>
                     </div>
