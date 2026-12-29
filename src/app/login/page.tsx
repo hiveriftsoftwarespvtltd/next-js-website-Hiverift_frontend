@@ -183,9 +183,9 @@ export default function LoginPage() {
           timer: 1500,
           showConfirmButton: false,
           timerProgressBar: true,
-          background: "#0f172a",
+          background: "#07090f",
           color: "#ffffff",
-          iconColor: "#10b981",
+          iconColor: "#3452ff",
         });
 
         if (res.user.role === "Blog") {
@@ -223,7 +223,7 @@ export default function LoginPage() {
           title: "New 6-digit OTP sent to hiverift@gmail.com",
           showConfirmButton: false,
           timer: 3000,
-          background: "#0f172a",
+          background: "#07090f",
           color: "#ffffff",
         });
       } else {
@@ -237,10 +237,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4 relative overflow-hidden font-['Roboto',sans-serif]">
+    <div className="min-h-screen bg-[#07090f] flex flex-col justify-center items-center p-4 relative overflow-hidden font-sans">
       {/* Background Ambience */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[460px] h-[460px] bg-[#3452ff]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-[#1d39db]/15 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Container */}
       <div className="w-full max-w-md relative z-10">
@@ -253,19 +253,19 @@ export default function LoginPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3 }}
-              className="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl"
+              className="bg-[#0d111d]/95 border border-white/10 rounded-[24px] p-8 shadow-[0_32px_90px_-16px_rgba(3,7,24,0.7)] backdrop-blur-xl"
             >
               {/* Header */}
               <div className="text-center mb-8">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-black text-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-900/50">
+                <div className="w-14 h-14 rounded-2xl bg-[#3452ff] text-white font-black text-2xl flex items-center justify-center mx-auto mb-4 shadow-[0_12px_32px_rgba(52,82,255,0.42)]">
                   H
                 </div>
-                <h1 className="text-2xl font-black text-white tracking-tight">HiveRift CMS</h1>
-                <p className="text-xs font-bold text-slate-400 mt-1">
+                <h1 className="text-2xl font-bold text-white tracking-tight">HiveRift CMS</h1>
+                <p className="text-xs font-medium text-slate-400 mt-1">
                   Sign in with authorized staff credentials
                 </p>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950/60 border border-emerald-800/80 rounded-full text-[11px] font-mono text-emerald-400 mt-3">
-                  <ShieldCheck size={13} />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#3452ff]/15 border border-[#6382ff]/35 rounded-full text-[11px] font-mono text-[#c7d5ff] mt-3">
+                  <ShieldCheck size={13} className="text-[#6382ff]" />
                   <span>2FA OTP Protection Enabled</span>
                 </div>
               </div>
@@ -281,7 +281,7 @@ export default function LoginPage() {
               <form onSubmit={handleCredentialsSubmit} className="space-y-4">
                 {/* Email */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-1">
                     Login ID / Email
                   </label>
                   <div className="relative flex items-center">
@@ -291,7 +291,7 @@ export default function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="hiverift@gmail.com"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all placeholder:text-slate-600"
+                      className="w-full bg-[#07090f] border border-white/12 rounded-xl py-3 pl-11 pr-4 text-xs font-semibold text-white outline-none focus:border-[#3452ff] focus:ring-2 focus:ring-[#3452ff]/20 transition-all placeholder:text-slate-600"
                     />
                     <Mail size={16} className="absolute left-4 text-slate-500" />
                   </div>
@@ -300,7 +300,7 @@ export default function LoginPage() {
                 {/* Password */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center ml-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                       Password
                     </label>
                   </div>
@@ -311,7 +311,7 @@ export default function LoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-11 pr-11 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all placeholder:text-slate-600"
+                      className="w-full bg-[#07090f] border border-white/12 rounded-xl py-3 pl-11 pr-11 text-xs font-semibold text-white outline-none focus:border-[#3452ff] focus:ring-2 focus:ring-[#3452ff]/20 transition-all placeholder:text-slate-600"
                     />
                     <Lock size={16} className="absolute left-4 text-slate-500" />
                     <button
@@ -328,7 +328,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-2 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full mt-2 py-3.5 bg-[#3452ff] hover:bg-[#2440eb] text-white font-semibold text-xs uppercase tracking-widest rounded-full transition-all shadow-[0_12px_32px_rgba(52,82,255,0.34)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loading ? (
                     <>
@@ -345,9 +345,9 @@ export default function LoginPage() {
               </form>
 
               {/* Roles Quick Preview Note */}
-              <div className="mt-6 pt-5 border-t border-slate-800/80 text-center text-[11px] text-slate-500 space-y-1">
+              <div className="mt-6 pt-5 border-t border-white/10 text-center text-[11px] text-slate-400 space-y-1">
                 <p>Role-Based Access: Admin, Sales Team & Blog Team</p>
-                <p className="text-[10px] text-slate-600">
+                <p className="text-[10px] text-slate-500">
                   Every sign-in requires OTP confirmation sent to registered mailbox.
                 </p>
               </div>
@@ -360,18 +360,18 @@ export default function LoginPage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3 }}
-              className="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl"
+              className="bg-[#0d111d]/95 border border-white/10 rounded-[24px] p-8 shadow-[0_32px_90px_-16px_rgba(3,7,24,0.7)] backdrop-blur-xl"
             >
               {/* Header */}
               <div className="text-center mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-900/30">
+                <div className="w-14 h-14 rounded-2xl bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#6382ff] flex items-center justify-center mx-auto mb-4 shadow-[0_12px_28px_rgba(52,82,255,0.22)]">
                   <KeyRound size={26} />
                 </div>
-                <h2 className="text-xl font-black text-white tracking-tight">Two-Factor Authentication</h2>
+                <h2 className="text-xl font-bold text-white tracking-tight">Two-Factor Authentication</h2>
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">
                   Enter the 6-digit verification code dispatched to:
                 </p>
-                <div className="inline-block mt-1 px-3 py-1 bg-emerald-950/80 border border-emerald-800 rounded-lg text-emerald-400 font-mono text-xs font-bold">
+                <div className="inline-block mt-1 px-3 py-1 bg-[#3452ff]/15 border border-[#6382ff]/35 rounded-lg text-[#c7d5ff] font-mono text-xs font-bold">
                   {targetEmail}
                 </div>
               </div>
@@ -398,7 +398,7 @@ export default function LoginPage() {
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                     onPaste={idx === 0 ? handleOtpPaste : undefined}
-                    className="w-11 h-13 sm:w-12 sm:h-14 bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-xl text-center text-xl font-mono font-black text-white outline-none transition-all"
+                    className="w-11 h-13 sm:w-12 sm:h-14 bg-[#07090f] border border-white/15 focus:border-[#6382ff] focus:ring-2 focus:ring-[#3452ff]/25 rounded-xl text-center text-xl font-mono font-bold text-white outline-none transition-all"
                   />
                 ))}
               </div>
@@ -408,7 +408,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => handleVerifyOtp()}
                 disabled={isVerifyingOtp || otpValues.includes("")}
-                className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 bg-[#3452ff] hover:bg-[#2440eb] text-white font-semibold text-xs uppercase tracking-widest rounded-full transition-all shadow-[0_12px_32px_rgba(52,82,255,0.34)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isVerifyingOtp ? (
                   <>
@@ -424,14 +424,14 @@ export default function LoginPage() {
               </button>
 
               {/* Resend OTP & Back */}
-              <div className="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     setStep("credentials");
                     setError("");
                   }}
-                  className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors cursor-pointer font-bold"
+                  className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors cursor-pointer font-semibold"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to Login</span>
@@ -443,7 +443,7 @@ export default function LoginPage() {
                       type="button"
                       onClick={handleResendOtp}
                       disabled={isResendingOtp}
-                      className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer"
+                      className="text-[#6382ff] hover:text-[#93b4ff] font-semibold transition-colors cursor-pointer"
                     >
                       {isResendingOtp ? "Sending..." : "Resend Code"}
                     </button>

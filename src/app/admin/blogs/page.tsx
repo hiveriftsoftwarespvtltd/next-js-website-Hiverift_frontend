@@ -122,7 +122,7 @@ export default function AdminBlogsPage() {
 
   return (
     <AdminGuard allowedRoles={["SuperAdmin", "Admin", "Blog"]} permission="blogs">
-      <div suppressHydrationWarning className="min-h-screen bg-slate-100 flex font-['Roboto',sans-serif]">
+      <div suppressHydrationWarning className="min-h-screen bg-slate-100 flex font-sans">
         {/* Sidebar */}
         <AdminSidebar
           isOpen={isMobileSidebarOpen}
@@ -143,7 +143,7 @@ export default function AdminBlogsPage() {
             {/* Action Header & Quick Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
               <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 font-black flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#eef2ff] text-[#3452ff] font-black flex items-center justify-center shrink-0">
                   <FileText size={24} />
                 </div>
                 <div>
@@ -179,7 +179,7 @@ export default function AdminBlogsPage() {
                     setEditingBlog(null);
                     setIsModalOpen(true);
                   }}
-                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-emerald-200 transition-all"
+                  className="w-full py-3 bg-[#3452ff] hover:bg-[#2440eb] text-white rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-[#3452ff]/25 transition-all"
                 >
                   <Plus size={16} /> Add New Article
                 </button>
@@ -214,7 +214,7 @@ export default function AdminBlogsPage() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search articles, authors..."
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-10 pr-4 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-10 pr-4 text-xs font-bold text-slate-800 outline-none focus:border-[#3452ff] transition-all"
                     />
                     <Search size={16} className="absolute left-3.5 top-3 text-slate-400 pointer-events-none" />
                   </div>
@@ -224,7 +224,7 @@ export default function AdminBlogsPage() {
                     className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors shrink-0"
                     title="Refresh List"
                   >
-                    <RefreshCw size={16} className={loading ? "animate-spin text-emerald-600" : ""} />
+                    <RefreshCw size={16} className={loading ? "animate-spin text-[#3452ff]" : ""} />
                   </button>
                 </div>
               </div>
@@ -247,7 +247,7 @@ export default function AdminBlogsPage() {
                     {loading ? (
                       <tr>
                         <td colSpan={5} className="py-12 text-center text-slate-400">
-                          <RefreshCw size={24} className="animate-spin text-emerald-500 mx-auto mb-2" />
+                          <RefreshCw size={24} className="animate-spin text-[#3452ff] mx-auto mb-2" />
                           Fetching articles from NestJS Backend...
                         </td>
                       </tr>
@@ -283,7 +283,7 @@ export default function AdminBlogsPage() {
                                 />
                               </div>
                               <div className="min-w-0 max-w-md">
-                                <h3 className="font-black text-slate-900 text-sm line-clamp-1 hover:text-emerald-600 transition-colors">
+                                <h3 className="font-black text-slate-900 text-sm line-clamp-1 hover:text-[#3452ff] transition-colors">
                                   {blog.title}
                                 </h3>
                                 <p className="text-[11px] text-slate-400 line-clamp-1 font-medium">
@@ -295,7 +295,7 @@ export default function AdminBlogsPage() {
 
                           {/* Category */}
                           <td className="py-4 px-4">
-                            <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-black uppercase tracking-wider rounded-lg border border-emerald-200/60 inline-block">
+                            <span className="px-3 py-1 bg-[#eef2ff] text-[#3452ff] text-[10px] font-black uppercase tracking-wider rounded-lg border border-[#3452ff]/25 inline-block">
                               {blog.category}
                             </span>
                           </td>
@@ -324,7 +324,7 @@ export default function AdminBlogsPage() {
 
                             <button
                               onClick={() => handleOpenEdit(blog)}
-                              className="p-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg inline-flex items-center transition-colors"
+                              className="p-2 bg-[#eef2ff] hover:bg-[#3452ff]/18 text-[#3452ff] rounded-lg inline-flex items-center transition-colors"
                               title="Edit"
                             >
                               <Edit3 size={14} />

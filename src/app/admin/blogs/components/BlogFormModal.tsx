@@ -545,7 +545,7 @@ export function BlogFormModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/80 backdrop-blur-md transition-all"
+            className="fixed inset-0 bg-[#07090f]/80 backdrop-blur-md transition-all"
           />
 
           {/* Modal Container */}
@@ -558,7 +558,7 @@ export function BlogFormModal({
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-md shadow-emerald-500/20">
+                <div className="w-10 h-10 rounded-xl bg-[#3452ff] text-white flex items-center justify-center font-black shadow-md shadow-[#3452ff]/20">
                   <FileText size={20} />
                 </div>
                 <div>
@@ -586,7 +586,7 @@ export function BlogFormModal({
                 onClick={() => setActiveTab("general")}
                 className={`flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-wider border-b-2 transition-all ${
                   activeTab === "general"
-                    ? "border-emerald-600 text-emerald-700 bg-emerald-50/50 rounded-t-xl"
+                    ? "border-[#3452ff] text-[#3452ff] bg-[#3452ff]/8 rounded-t-xl"
                     : "border-transparent text-slate-500 hover:text-slate-900"
                 }`}
               >
@@ -599,7 +599,7 @@ export function BlogFormModal({
                 onClick={() => setActiveTab("content")}
                 className={`flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-wider border-b-2 transition-all ${
                   activeTab === "content"
-                    ? "border-emerald-600 text-emerald-700 bg-emerald-50/50 rounded-t-xl"
+                    ? "border-[#3452ff] text-[#3452ff] bg-[#3452ff]/8 rounded-t-xl"
                     : "border-transparent text-slate-500 hover:text-slate-900"
                 }`}
               >
@@ -615,14 +615,14 @@ export function BlogFormModal({
                 onClick={() => setActiveTab("faqs")}
                 className={`flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-wider border-b-2 transition-all ${
                   activeTab === "faqs"
-                    ? "border-emerald-600 text-emerald-700 bg-emerald-50/50 rounded-t-xl"
+                    ? "border-[#3452ff] text-[#3452ff] bg-[#3452ff]/8 rounded-t-xl"
                     : "border-transparent text-slate-500 hover:text-slate-900"
                 }`}
               >
                 <HelpCircle size={14} />
                 <span>3. FAQs</span>
                 {formData.faqs.length > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-[10px] text-emerald-800">
+                  <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#dbe4ff] text-[10px] text-[#2440eb]">
                     {formData.faqs.length}
                   </span>
                 )}
@@ -633,7 +633,7 @@ export function BlogFormModal({
                 onClick={() => setActiveTab("seo")}
                 className={`flex items-center gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-wider border-b-2 transition-all ${
                   activeTab === "seo"
-                    ? "border-emerald-600 text-emerald-700 bg-emerald-50/50 rounded-t-xl"
+                    ? "border-[#3452ff] text-[#3452ff] bg-[#3452ff]/8 rounded-t-xl"
                     : "border-transparent text-slate-500 hover:text-slate-900"
                 }`}
               >
@@ -670,7 +670,7 @@ export function BlogFormModal({
                       placeholder="e.g. Website Design & Development Process for Growing Businesses"
                       value={formData.title}
                       onChange={(e) => handleTitleChange(e.target.value)}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none transition-all"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] focus:ring-1 focus:ring-[#3452ff] outline-none transition-all"
                     />
                   </div>
 
@@ -681,12 +681,12 @@ export function BlogFormModal({
                       <button
                         type="button"
                         onClick={() => setFormData({ ...formData, slug: generateSlug(formData.title) })}
-                        className="text-[11px] text-emerald-600 hover:underline font-bold flex items-center gap-1"
+                        className="text-[11px] text-[#3452ff] hover:underline font-bold flex items-center gap-1"
                       >
                         <Sparkles size={11} /> Auto-generate from title
                       </button>
                     </label>
-                    <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden focus-within:border-emerald-600 focus-within:ring-1 focus-within:ring-emerald-600">
+                    <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden focus-within:border-[#3452ff] focus-within:ring-1 focus-within:ring-[#3452ff]">
                       <span className="px-3.5 py-3 text-xs font-bold text-slate-400 bg-slate-100/80 border-r border-slate-200 select-none">
                         hiverift.com/blog/
                       </span>
@@ -707,7 +707,7 @@ export function BlogFormModal({
                       <select
                         value={formData.category}
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-emerald-600 outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] outline-none transition-all"
                       >
                         {categories.map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -722,7 +722,7 @@ export function BlogFormModal({
                         placeholder="e.g. 5 min read"
                         value={formData.readTime}
                         onChange={(e) => setFormData({ ...formData, readTime: e.target.value })}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-emerald-600 outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -736,7 +736,7 @@ export function BlogFormModal({
                         placeholder="HiveRift Team"
                         value={formData.author}
                         onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-emerald-600 outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] outline-none transition-all"
                       />
                     </div>
 
@@ -747,7 +747,7 @@ export function BlogFormModal({
                         placeholder="Tech & Product Strategy"
                         value={formData.authorRole}
                         onChange={(e) => setFormData({ ...formData, authorRole: e.target.value })}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-emerald-600 outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -764,14 +764,14 @@ export function BlogFormModal({
                       placeholder="Concise overview displayed on cards and blog listings..."
                       value={formData.desc}
                       onChange={(e) => setFormData({ ...formData, desc: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm focus:bg-white focus:border-emerald-600 outline-none transition-all leading-relaxed"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] outline-none transition-all leading-relaxed"
                     />
                   </div>
 
                   {/* Cover Image & Image SEO Card */}
                   <div className="p-6 bg-slate-50/80 border border-slate-200 rounded-2xl space-y-5">
                     <div className="flex items-center gap-2 text-sm font-black text-slate-900">
-                      <ImageIcon size={18} className="text-emerald-600" />
+                      <ImageIcon size={18} className="text-[#3452ff]" />
                       <span>Cover Image & Image SEO Controls</span>
                     </div>
 
@@ -779,7 +779,7 @@ export function BlogFormModal({
                       {/* Upload */}
                       <div className="space-y-2">
                         <label className="text-xs font-bold text-slate-600">Upload Image File</label>
-                        <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 rounded-xl hover:border-emerald-500 cursor-pointer transition-all bg-white">
+                        <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 rounded-xl hover:border-[#3452ff] cursor-pointer transition-all bg-white">
                           <Upload size={22} className="text-slate-400 mb-1" />
                           <span className="text-xs font-bold text-slate-700">Choose PNG, JPG, or WebP</span>
                           <input
@@ -806,7 +806,7 @@ export function BlogFormModal({
                           placeholder="https://images.unsplash.com/..."
                           value={imageUrlInput}
                           onChange={(e) => setImageUrlInput(e.target.value)}
-                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 text-xs focus:border-emerald-600 outline-none"
+                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 text-xs focus:border-[#3452ff] outline-none"
                         />
                       </div>
                     </div>
@@ -820,7 +820,7 @@ export function BlogFormModal({
                           placeholder="Descriptive alt text for Google..."
                           value={formData.imageAlt}
                           onChange={(e) => setFormData({ ...formData, imageAlt: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-emerald-600"
+                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-[#3452ff]"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -830,7 +830,7 @@ export function BlogFormModal({
                           placeholder="Hover tooltip title..."
                           value={formData.imageTitle}
                           onChange={(e) => setFormData({ ...formData, imageTitle: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-emerald-600"
+                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-[#3452ff]"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -840,7 +840,7 @@ export function BlogFormModal({
                           placeholder="Optional caption under image..."
                           value={formData.imageCaption}
                           onChange={(e) => setFormData({ ...formData, imageCaption: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-emerald-600"
+                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-900 outline-none focus:border-[#3452ff]"
                         />
                       </div>
                     </div>
@@ -880,7 +880,7 @@ export function BlogFormModal({
                   {/* Executive Summary / Intro */}
                   <div className="space-y-2">
                     <label className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                      <Sparkles size={13} className="text-emerald-600" />
+                      <Sparkles size={13} className="text-[#3452ff]" />
                       <span>Executive Summary / Introduction *</span>
                     </label>
                     <textarea
@@ -889,21 +889,21 @@ export function BlogFormModal({
                       placeholder="In-depth introduction paragraph setting up the article context..."
                       value={formData.intro}
                       onChange={(e) => setFormData({ ...formData, intro: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm focus:bg-white focus:border-emerald-600 outline-none leading-relaxed"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm focus:bg-white focus:border-[#3452ff] outline-none leading-relaxed"
                     />
                   </div>
 
                   {/* Key Takeaways */}
-                  <div className="p-6 bg-emerald-50/50 border border-emerald-100 rounded-2xl space-y-4">
+                  <div className="p-6 bg-[#3452ff]/8 border border-[#3452ff]/15 rounded-2xl space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-sm font-black text-emerald-900">
-                        <CheckCircle2 size={18} className="text-emerald-600" />
+                      <div className="flex items-center gap-2 text-sm font-black text-[#1e2e8a]">
+                        <CheckCircle2 size={18} className="text-[#3452ff]" />
                         <span>Key Takeaways (Executive Highlights)</span>
                       </div>
                       <button
                         type="button"
                         onClick={addTakeaway}
-                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-lg transition-colors flex items-center gap-1 shadow-xs"
+                        className="px-3 py-1.5 bg-[#3452ff] hover:bg-[#2440eb] text-white font-black text-xs rounded-lg transition-colors flex items-center gap-1 shadow-xs"
                       >
                         <Plus size={13} /> Add Takeaway
                       </button>
@@ -912,14 +912,14 @@ export function BlogFormModal({
                     <div className="space-y-2.5">
                       {formData.keyTakeaways.map((item, idx) => (
                         <div key={idx} className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded-full bg-[#dbe4ff] text-[#2440eb] text-[10px] font-black flex items-center justify-center shrink-0">
                             {idx + 1}
                           </span>
                           <input
                             type="text"
                             value={item}
                             onChange={(e) => handleTakeawayChange(idx, e.target.value)}
-                            className="w-full px-3.5 py-2 bg-white border border-emerald-200/80 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-600"
+                            className="w-full px-3.5 py-2 bg-white border border-[#3452ff]/25 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-[#3452ff]"
                           />
                           {formData.keyTakeaways.length > 1 && (
                             <button
@@ -947,7 +947,7 @@ export function BlogFormModal({
                       <button
                         type="button"
                         onClick={addSection}
-                        className="px-4 py-2 bg-slate-900 hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shadow-sm"
+                        className="px-4 py-2 bg-slate-900 hover:bg-[#3452ff] text-white font-black text-xs uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shadow-sm"
                       >
                         <Plus size={14} /> Add Section
                       </button>
@@ -960,7 +960,7 @@ export function BlogFormModal({
                           className="p-6 bg-slate-50/80 border border-slate-200 rounded-2xl space-y-5 transition-all hover:border-slate-300"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-black uppercase tracking-wider rounded-lg">
+                            <span className="px-3 py-1 bg-[#dbe4ff] text-[#2440eb] text-xs font-black uppercase tracking-wider rounded-lg">
                               Section {sIdx + 1}
                             </span>
                             {formData.sections.length > 1 && (
@@ -982,7 +982,7 @@ export function BlogFormModal({
                               required
                               value={sec.heading}
                               onChange={(e) => handleSectionChange(sIdx, "heading", e.target.value)}
-                              className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl font-black text-slate-900 text-sm outline-none focus:border-emerald-600"
+                              className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl font-black text-slate-900 text-sm outline-none focus:border-[#3452ff]"
                             />
                           </div>
 
@@ -996,7 +996,7 @@ export function BlogFormModal({
                               rows={5}
                               value={sec.text}
                               onChange={(e) => handleSectionChange(sIdx, "text", e.target.value)}
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-medium text-slate-800 text-sm outline-none focus:border-emerald-600 leading-relaxed"
+                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-medium text-slate-800 text-sm outline-none focus:border-[#3452ff] leading-relaxed"
                             />
                           </div>
 
@@ -1004,13 +1004,13 @@ export function BlogFormModal({
                           <div className="p-4 bg-white border border-slate-200/80 rounded-xl space-y-3">
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                                <List size={14} className="text-emerald-600" />
+                                <List size={14} className="text-[#3452ff]" />
                                 <span>Pointers / Bullet List (Optional)</span>
                               </span>
                               <button
                                 type="button"
                                 onClick={() => addPointerToSection(sIdx)}
-                                className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                                className="text-xs font-bold text-[#3452ff] hover:underline flex items-center gap-1"
                               >
                                 <Plus size={12} /> Add Pointer
                               </button>
@@ -1022,12 +1022,12 @@ export function BlogFormModal({
                               <div className="space-y-2">
                                 {sec.pointers.map((pt, pIdx) => (
                                   <div key={pIdx} className="flex items-center gap-2">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#3452ff] shrink-0"></span>
                                     <input
                                       type="text"
                                       value={pt}
                                       onChange={(e) => updatePointer(sIdx, pIdx, e.target.value)}
-                                      className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 outline-none focus:border-emerald-600"
+                                      className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 outline-none focus:border-[#3452ff]"
                                     />
                                     <button
                                       type="button"
@@ -1046,7 +1046,7 @@ export function BlogFormModal({
                           <div className="p-4 bg-white border border-slate-200/80 rounded-xl space-y-3">
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                                <TableIcon size={14} className="text-emerald-600" />
+                                <TableIcon size={14} className="text-[#3452ff]" />
                                 <span>Comparison / Specification Table</span>
                               </span>
                               <button
@@ -1055,7 +1055,7 @@ export function BlogFormModal({
                                 className={`text-xs font-black px-3 py-1 rounded-lg transition-colors ${
                                   sec.table
                                     ? "bg-rose-50 text-rose-600 hover:bg-rose-100"
-                                    : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                                    : "bg-[#eef2ff] text-[#3452ff] hover:bg-[#3452ff]/18"
                                 }`}
                               >
                                 {sec.table ? "Remove Table" : "+ Add Comparison Table"}
@@ -1169,7 +1169,7 @@ export function BlogFormModal({
                         placeholder="Inspirational or key takeaway quote..."
                         value={formData.quote}
                         onChange={(e) => setFormData({ ...formData, quote: e.target.value })}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm outline-none focus:bg-white focus:border-emerald-600"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm outline-none focus:bg-white focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -1181,7 +1181,7 @@ export function BlogFormModal({
                         placeholder="Closing summary and recommended next action..."
                         value={formData.conclusion}
                         onChange={(e) => setFormData({ ...formData, conclusion: e.target.value })}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm outline-none focus:bg-white focus:border-emerald-600"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-sm outline-none focus:bg-white focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
@@ -1194,7 +1194,7 @@ export function BlogFormModal({
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                        <HelpCircle size={18} className="text-emerald-600" />
+                        <HelpCircle size={18} className="text-[#3452ff]" />
                         <span>Article FAQ Section (Google FAQPage Rich Snippets)</span>
                       </h3>
                       <p className="text-xs text-slate-500 font-medium">
@@ -1204,7 +1204,7 @@ export function BlogFormModal({
                     <button
                       type="button"
                       onClick={addFaq}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-2 bg-[#3452ff] hover:bg-[#2440eb] text-white font-black text-xs uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shadow-sm"
                     >
                       <Plus size={14} /> Add FAQ
                     </button>
@@ -1221,7 +1221,7 @@ export function BlogFormModal({
                       {formData.faqs.map((faq, idx) => (
                         <div key={idx} className="p-5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-black text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md">
+                            <span className="text-xs font-black text-[#2440eb] bg-[#dbe4ff] px-2.5 py-0.5 rounded-md">
                               Question {idx + 1}
                             </span>
                             <button
@@ -1238,7 +1238,7 @@ export function BlogFormModal({
                             placeholder="e.g. How much does a modern responsive website cost in India?"
                             value={faq.question}
                             onChange={(e) => updateFaq(idx, "question", e.target.value)}
-                            className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 text-sm outline-none focus:border-emerald-600"
+                            className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 text-sm outline-none focus:border-[#3452ff]"
                           />
 
                           <textarea
@@ -1246,7 +1246,7 @@ export function BlogFormModal({
                             placeholder="Write clear, informative answer..."
                             value={faq.answer}
                             onChange={(e) => updateFaq(idx, "answer", e.target.value)}
-                            className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl font-medium text-slate-800 text-xs outline-none focus:border-emerald-600 leading-relaxed"
+                            className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl font-medium text-slate-800 text-xs outline-none focus:border-[#3452ff] leading-relaxed"
                           />
                         </div>
                       ))}
@@ -1260,7 +1260,7 @@ export function BlogFormModal({
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                      <Globe size={18} className="text-emerald-600" />
+                      <Globe size={18} className="text-[#3452ff]" />
                       <span>Dedicated Search Engine Optimization (SEO)</span>
                     </h3>
                     <p className="text-xs text-slate-500 font-medium">
@@ -1273,7 +1273,7 @@ export function BlogFormModal({
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-black uppercase text-slate-700">SEO Meta Title</label>
                       <span className={`text-[11px] font-bold ${
-                        (formData.seo.metaTitle?.length || 0) > 60 ? "text-amber-600" : "text-emerald-600"
+                        (formData.seo.metaTitle?.length || 0) > 60 ? "text-amber-600" : "text-[#3452ff]"
                       }`}>
                         {formData.seo.metaTitle?.length || 0} / 60 characters recommended
                       </span>
@@ -1286,7 +1286,7 @@ export function BlogFormModal({
                         ...formData,
                         seo: { ...formData.seo, metaTitle: e.target.value }
                       })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm outline-none focus:bg-white focus:border-emerald-600"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-sm outline-none focus:bg-white focus:border-[#3452ff]"
                     />
                   </div>
 
@@ -1295,7 +1295,7 @@ export function BlogFormModal({
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-black uppercase text-slate-700">Meta Description</label>
                       <span className={`text-[11px] font-bold ${
-                        (formData.seo.metaDescription?.length || 0) > 160 ? "text-amber-600" : "text-emerald-600"
+                        (formData.seo.metaDescription?.length || 0) > 160 ? "text-amber-600" : "text-[#3452ff]"
                       }`}>
                         {formData.seo.metaDescription?.length || 0} / 160 characters recommended
                       </span>
@@ -1308,7 +1308,7 @@ export function BlogFormModal({
                         ...formData,
                         seo: { ...formData.seo, metaDescription: e.target.value }
                       })}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 text-xs outline-none focus:bg-white focus:border-emerald-600 leading-relaxed"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 text-xs outline-none focus:bg-white focus:border-[#3452ff] leading-relaxed"
                     />
                   </div>
 
@@ -1324,7 +1324,7 @@ export function BlogFormModal({
                           ...formData,
                           seo: { ...formData.seo, focusKeyword: e.target.value }
                         })}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-xs outline-none focus:bg-white focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -1338,7 +1338,7 @@ export function BlogFormModal({
                           ...formData,
                           seo: { ...formData.seo, canonicalUrl: e.target.value }
                         })}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 text-xs outline-none focus:bg-white focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
@@ -1346,7 +1346,7 @@ export function BlogFormModal({
                   {/* Social Sharing (OpenGraph) Preview Card */}
                   <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
                     <div className="flex items-center gap-2 text-sm font-black text-slate-900">
-                      <LinkIcon size={16} className="text-emerald-600" />
+                      <LinkIcon size={16} className="text-[#3452ff]" />
                       <span>Social Sharing Card (WhatsApp, LinkedIn, Twitter, Facebook)</span>
                     </div>
 
@@ -1420,7 +1420,7 @@ export function BlogFormModal({
                       type="button"
                       key="next-btn"
                       onClick={handleNextStep}
-                      className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all"
+                      className="px-6 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#3452ff]/20 transition-all"
                     >
                       <span>
                         {activeTab === "general" && "Next: Content & Tables"}
@@ -1434,7 +1434,7 @@ export function BlogFormModal({
                       type="submit"
                       key="submit-btn"
                       disabled={isSubmitting || !submitReady}
-                      className="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-600/25 transition-all disabled:opacity-50"
+                      className="px-7 py-3 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#3452ff]/25 transition-all disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <span>Saving Article...</span>

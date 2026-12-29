@@ -246,7 +246,7 @@ export default function AdminPricingCalculatorPage() {
       allowedRoles={["SuperAdmin", "Admin", "Sales"]}
       permission="pricing-calculator"
     >
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex">
+      <div className="min-h-screen bg-[#07090f] text-slate-100 flex">
         <AdminSidebar
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -264,7 +264,7 @@ export default function AdminPricingCalculatorPage() {
               <div
                 className={`px-4 py-3 rounded-xl text-xs font-bold border ${
                   toast.type === "ok"
-                    ? "bg-emerald-950/70 border-emerald-700 text-emerald-300"
+                    ? "bg-[#3452ff]/15 border-[#6382ff]/40 text-[#c7d5ff]"
                     : "bg-rose-950/70 border-rose-700 text-rose-300"
                 }`}
               >
@@ -284,7 +284,7 @@ export default function AdminPricingCalculatorPage() {
                       onClick={() => setActiveTab(t.id)}
                       className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         active
-                          ? "bg-emerald-600 text-white shadow-lg shadow-emerald-900/40"
+                          ? "bg-[#3452ff] text-white shadow-lg shadow-[#3452ff]/30"
                           : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
                       }`}
                     >
@@ -363,7 +363,7 @@ export default function AdminPricingCalculatorPage() {
                           <div className="text-[11px] font-bold text-slate-400 uppercase">
                             {k.label}
                           </div>
-                          <div className="text-2xl font-black text-emerald-400 mt-1">
+                          <div className="text-2xl font-black text-[#6382ff] mt-1">
                             {k.val}
                           </div>
                         </div>
@@ -395,7 +395,7 @@ export default function AdminPricingCalculatorPage() {
                               />
                               <Bar
                                 dataKey="count"
-                                fill="#10b981"
+                                fill="#3452ff"
                                 radius={[6, 6, 0, 0]}
                               />
                             </BarChart>
@@ -458,7 +458,7 @@ export default function AdminPricingCalculatorPage() {
                         value={searchLead}
                         onChange={(e) => setSearchLead(e.target.value)}
                         placeholder="Search leads by name, email, business, market..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:border-[#3452ff] focus:outline-none"
                       />
                     </div>
 
@@ -499,13 +499,13 @@ export default function AdminPricingCalculatorPage() {
                                     {sub.businessName} • {sub.businessEmail}
                                   </div>
                                 </td>
-                                <td className="p-3 font-mono text-emerald-400">
+                                <td className="p-3 font-mono text-[#6382ff]">
                                   {sub.marketCode}
                                 </td>
                                 <td className="p-3 text-slate-300">
                                   {(sub.selectedServices || []).join(", ")}
                                 </td>
-                                <td className="p-3 font-bold text-emerald-400">
+                                <td className="p-3 font-bold text-[#6382ff]">
                                   {formatMoney(
                                     sub.calculation?.hiveriftTotals
                                       ?.yearOneTotalWithTax || 0,
@@ -514,7 +514,7 @@ export default function AdminPricingCalculatorPage() {
                                   )}
                                 </td>
                                 <td className="p-3">
-                                  <span className="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px]">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/35 text-[10px]">
                                     {sub.crmSyncStatus}
                                   </span>
                                 </td>
@@ -528,7 +528,7 @@ export default function AdminPricingCalculatorPage() {
                                 <td className="p-3">
                                   <button
                                     onClick={() => setSelectedSubmission(sub)}
-                                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+                                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-[#3452ff] text-white text-[11px] font-bold cursor-pointer"
                                   >
                                     Inspect
                                   </button>
@@ -551,9 +551,9 @@ export default function AdminPricingCalculatorPage() {
                     </div>
 
                     {selectedSubmission && (
-                      <div className="bg-slate-900 border border-emerald-700/50 rounded-2xl p-5 space-y-3">
+                      <div className="bg-slate-900 border border-[#6382ff]/35 rounded-2xl p-5 space-y-3">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-extrabold text-emerald-400">
+                          <h3 className="text-sm font-extrabold text-[#6382ff]">
                             Submission Snapshot — {selectedSubmission.businessName}
                           </h3>
                           <button
@@ -563,7 +563,7 @@ export default function AdminPricingCalculatorPage() {
                             Close
                           </button>
                         </div>
-                        <pre className="text-[11px] bg-slate-950 p-4 rounded-xl overflow-auto max-h-80 text-slate-300">
+                        <pre className="text-[11px] bg-[#07090f] p-4 rounded-xl overflow-auto max-h-80 text-slate-300">
                           {JSON.stringify(selectedSubmission, null, 2)}
                         </pre>
                       </div>
@@ -592,7 +592,7 @@ export default function AdminPricingCalculatorPage() {
                                 <div className="font-bold text-white">
                                   {b.serviceSlug}
                                 </div>
-                                <span className="text-[10px] font-mono text-emerald-400">
+                                <span className="text-[10px] font-mono text-[#6382ff]">
                                   {b.marketCode} • {b.confidenceLevel}
                                 </span>
                               </td>
@@ -634,7 +634,7 @@ export default function AdminPricingCalculatorPage() {
                                                 .slice(0, 10),
                                         })
                                       }
-                                      className="px-2 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+                                      className="px-2 py-1 rounded bg-slate-800 hover:bg-[#3452ff] text-white text-[11px] font-bold cursor-pointer"
                                     >
                                       Edit
                                     </button>
@@ -659,7 +659,7 @@ export default function AdminPricingCalculatorPage() {
                         className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3"
                       >
                         <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                          <Plus size={15} className="text-emerald-400" />
+                          <Plus size={15} className="text-[#6382ff]" />
                           Upsert Market Benchmark
                         </h3>
                         <div className="grid grid-cols-2 gap-2">
@@ -673,7 +673,7 @@ export default function AdminPricingCalculatorPage() {
                                 serviceSlug: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             required
@@ -685,7 +685,7 @@ export default function AdminPricingCalculatorPage() {
                                 marketCode: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <div className="grid grid-cols-3 gap-2">
@@ -700,7 +700,7 @@ export default function AdminPricingCalculatorPage() {
                                 oneTimeLowUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -713,7 +713,7 @@ export default function AdminPricingCalculatorPage() {
                                 oneTimeMidUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -726,7 +726,7 @@ export default function AdminPricingCalculatorPage() {
                                 oneTimeHighUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <div className="grid grid-cols-3 gap-2">
@@ -741,7 +741,7 @@ export default function AdminPricingCalculatorPage() {
                                 recurringMonthlyLowUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -754,7 +754,7 @@ export default function AdminPricingCalculatorPage() {
                                 recurringMonthlyMidUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -767,7 +767,7 @@ export default function AdminPricingCalculatorPage() {
                                 recurringMonthlyHighUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <input
@@ -780,7 +780,7 @@ export default function AdminPricingCalculatorPage() {
                               sourceName: e.target.value,
                             })
                           }
-                          className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                          className="w-full px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                         />
                         <input
                           placeholder="Source URL (Optional)"
@@ -791,7 +791,7 @@ export default function AdminPricingCalculatorPage() {
                               sourceUrl: e.target.value,
                             })
                           }
-                          className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                          className="w-full px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                         />
                         <div className="grid grid-cols-2 gap-2">
                           <input
@@ -804,7 +804,7 @@ export default function AdminPricingCalculatorPage() {
                                 effectiveDate: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <select
                             value={benchmarkForm.confidenceLevel}
@@ -814,7 +814,7 @@ export default function AdminPricingCalculatorPage() {
                                 confidenceLevel: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           >
                             <option value="high">Confidence: High</option>
                             <option value="medium">Confidence: Medium</option>
@@ -831,7 +831,7 @@ export default function AdminPricingCalculatorPage() {
                               geographicScope: e.target.value,
                             })
                           }
-                          className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                          className="w-full px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                         />
                         <textarea
                           required
@@ -844,12 +844,12 @@ export default function AdminPricingCalculatorPage() {
                               methodologyNotes: e.target.value,
                             })
                           }
-                          className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                          className="w-full px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                         />
                         <button
                           type="submit"
                           disabled={saving}
-                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold cursor-pointer"
                         >
                           <Save size={14} />
                           Save Market Benchmark
@@ -881,14 +881,14 @@ export default function AdminPricingCalculatorPage() {
                                 <div className="font-bold text-white">
                                   {r.serviceSlug}
                                 </div>
-                                <span className="text-[10px] font-mono text-emerald-400">
+                                <span className="text-[10px] font-mono text-[#6382ff]">
                                   {r.marketCode}
                                 </span>
                               </td>
-                              <td className="p-3 font-mono text-emerald-300">
+                              <td className="p-3 font-mono text-[#c7d5ff]">
                                 ${r.oneTimeBaseUsd} (min ${r.oneTimeMinUsd})
                               </td>
-                              <td className="p-3 font-mono text-emerald-300">
+                              <td className="p-3 font-mono text-[#c7d5ff]">
                                 ${r.recurringMonthlyBaseUsd}/mo
                               </td>
                               <td className="p-3 text-slate-300">
@@ -902,7 +902,7 @@ export default function AdminPricingCalculatorPage() {
                                 {canEditPricing && (
                                   <button
                                     onClick={() => setRuleForm({ ...r })}
-                                    className="px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+                                    className="px-2.5 py-1 rounded bg-slate-800 hover:bg-[#3452ff] text-white text-[11px] font-bold cursor-pointer"
                                   >
                                     Edit
                                   </button>
@@ -920,7 +920,7 @@ export default function AdminPricingCalculatorPage() {
                         className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3"
                       >
                         <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                          <Calculator size={15} className="text-emerald-400" />
+                          <Calculator size={15} className="text-[#6382ff]" />
                           Upsert HiveRift Pricing Rule
                         </h3>
                         <div className="grid grid-cols-2 gap-2">
@@ -934,7 +934,7 @@ export default function AdminPricingCalculatorPage() {
                                 serviceSlug: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             required
@@ -946,7 +946,7 @@ export default function AdminPricingCalculatorPage() {
                                 marketCode: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <div className="grid grid-cols-3 gap-2">
@@ -961,7 +961,7 @@ export default function AdminPricingCalculatorPage() {
                                 oneTimeBaseUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -974,7 +974,7 @@ export default function AdminPricingCalculatorPage() {
                                 oneTimeMinUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -987,7 +987,7 @@ export default function AdminPricingCalculatorPage() {
                                 oneTimeMaxUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <div className="grid grid-cols-3 gap-2">
@@ -1002,7 +1002,7 @@ export default function AdminPricingCalculatorPage() {
                                 recurringMonthlyBaseUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -1015,7 +1015,7 @@ export default function AdminPricingCalculatorPage() {
                                 recurringMonthlyMinUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -1028,7 +1028,7 @@ export default function AdminPricingCalculatorPage() {
                                 recurringMonthlyMaxUsd: e.target.value,
                               })
                             }
-                            className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-2">
@@ -1043,7 +1043,7 @@ export default function AdminPricingCalculatorPage() {
                                 twoServiceDiscountPercent: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                           <input
                             type="number"
@@ -1056,13 +1056,13 @@ export default function AdminPricingCalculatorPage() {
                                 threePlusServiceDiscountPercent: e.target.value,
                               })
                             }
-                            className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                            className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                           />
                         </div>
                         <button
                           type="submit"
                           disabled={saving}
-                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold cursor-pointer"
                         >
                           <Save size={14} />
                           Save HiveRift Rule
@@ -1092,7 +1092,7 @@ export default function AdminPricingCalculatorPage() {
                               <tr key={m._id} className="hover:bg-slate-800/40">
                                 <td className="p-3 font-bold text-white">
                                   {m.name}{" "}
-                                  <span className="font-mono text-emerald-400">
+                                  <span className="font-mono text-[#6382ff]">
                                     ({m.code})
                                   </span>
                                 </td>
@@ -1109,7 +1109,7 @@ export default function AdminPricingCalculatorPage() {
                                   {canEditPricing && (
                                     <button
                                       onClick={() => setMarketForm({ ...m })}
-                                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+                                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-[#3452ff] text-white text-[11px] font-bold cursor-pointer"
                                     >
                                       Edit
                                     </button>
@@ -1140,7 +1140,7 @@ export default function AdminPricingCalculatorPage() {
                                   code: e.target.value,
                                 })
                               }
-                              className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                             <input
                               required
@@ -1152,7 +1152,7 @@ export default function AdminPricingCalculatorPage() {
                                   name: e.target.value,
                                 })
                               }
-                              className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                           </div>
                           <div className="grid grid-cols-3 gap-2">
@@ -1166,7 +1166,7 @@ export default function AdminPricingCalculatorPage() {
                                   currencyCode: e.target.value,
                                 })
                               }
-                              className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                             <input
                               required
@@ -1178,7 +1178,7 @@ export default function AdminPricingCalculatorPage() {
                                   currencySymbol: e.target.value,
                                 })
                               }
-                              className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                             <input
                               type="number"
@@ -1192,7 +1192,7 @@ export default function AdminPricingCalculatorPage() {
                                   exchangeRateFromUsd: e.target.value,
                                 })
                               }
-                              className="px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-2.5 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-2">
@@ -1208,7 +1208,7 @@ export default function AdminPricingCalculatorPage() {
                                   marketMultiplier: e.target.value,
                                 })
                               }
-                              className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                             <input
                               type="number"
@@ -1222,7 +1222,7 @@ export default function AdminPricingCalculatorPage() {
                                   hiveriftMultiplier: e.target.value,
                                 })
                               }
-                              className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-2">
@@ -1236,7 +1236,7 @@ export default function AdminPricingCalculatorPage() {
                                   taxLabel: e.target.value,
                                 })
                               }
-                              className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                             <input
                               type="number"
@@ -1250,13 +1250,13 @@ export default function AdminPricingCalculatorPage() {
                                   taxRatePercent: e.target.value,
                                 })
                               }
-                              className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                              className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-800 text-xs"
                             />
                           </div>
                           <button
                             type="submit"
                             disabled={saving}
-                            className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+                            className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold cursor-pointer"
                           >
                             <Save size={14} />
                             Save Market
@@ -1268,14 +1268,14 @@ export default function AdminPricingCalculatorPage() {
                     {/* Services Toggle List */}
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                       <h3 className="text-sm font-extrabold text-white mb-4 flex items-center gap-2">
-                        <Layers size={15} className="text-emerald-400" />
+                        <Layers size={15} className="text-[#6382ff]" />
                         Configured Services
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                         {(overview?.services || []).map((svc: any) => (
                           <div
                             key={svc._id}
-                            className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2"
+                            className="p-4 rounded-xl bg-[#07090f] border border-slate-800 flex items-center justify-between gap-2"
                           >
                             <div>
                               <div className="text-xs font-bold text-white">
@@ -1293,7 +1293,7 @@ export default function AdminPricingCalculatorPage() {
                                 }
                                 className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
                                   svc.isActive
-                                    ? "bg-emerald-950 text-emerald-400 border border-emerald-700"
+                                    ? "bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/40"
                                     : "bg-slate-800 text-slate-400"
                                 }`}
                               >

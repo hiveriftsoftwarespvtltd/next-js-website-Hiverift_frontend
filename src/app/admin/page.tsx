@@ -70,7 +70,7 @@ export default function AdminDashboardPage() {
 
   return (
     <AdminGuard allowedRoles={["SuperAdmin", "Admin", "Sales", "Blog"]} permission="dashboard">
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex font-['Roboto',sans-serif]">
+      <div className="min-h-screen bg-[#07090f] text-slate-100 flex font-sans">
         {/* Sidebar */}
         <AdminSidebar
           isOpen={isMobileSidebarOpen}
@@ -83,16 +83,16 @@ export default function AdminDashboardPage() {
 
           <main className="p-4 sm:p-6 lg:p-8 space-y-8 flex-1">
             {/* Top Welcome Banner */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-900 border border-emerald-900/50 p-6 sm:p-8 shadow-2xl">
-              <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#09123a] via-[#0b1020] to-[#07090f] border border-[#3452ff]/30 p-6 sm:p-8 shadow-2xl">
+              <div className="absolute top-0 right-0 w-80 h-80 bg-[#3452ff]/18 rounded-full blur-3xl pointer-events-none" />
               
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-400 text-xs font-mono font-bold mb-3">
-                    <Sparkles size={13} />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#3452ff]/20 border border-[#6382ff]/35 rounded-full text-[#c7d5ff] text-xs font-mono font-semibold mb-3">
+                    <Sparkles size={13} className="text-[#6382ff]" />
                     <span>2FA OTP Authenticated • Role: {userRole}</span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                     Welcome back, {currentUser?.name || "Staff Member"}
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
@@ -103,7 +103,7 @@ export default function AdminDashboardPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     onClick={loadDashboardData}
-                    className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+                    className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 text-slate-300 hover:text-white border border-white/12 transition-colors cursor-pointer"
                     title="Refresh Live Metrics"
                   >
                     <RefreshCw size={16} className={isLoading ? "animate-spin" : ""} />
@@ -112,7 +112,7 @@ export default function AdminDashboardPage() {
                   {(userRole === "Admin" || userRole === "Sales") && (
                     <Link
                       href="/admin/inquiries"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/50 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#3452ff] hover:bg-[#2440eb] text-white font-semibold text-xs shadow-[0_8px_24px_rgba(52,82,255,0.34)] transition-all cursor-pointer"
                     >
                       <Inbox size={15} />
                       <span>Manage Inquiries</span>
@@ -148,13 +148,13 @@ export default function AdminDashboardPage() {
               <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Total Queries</span>
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#3452ff]/15 text-[#6382ff] flex items-center justify-center">
                     <Inbox size={16} />
                   </div>
                 </div>
                 <div>
                   <div className="text-2xl sm:text-3xl font-black text-white">{totalInquiries}</div>
-                  <div className="text-[11px] text-emerald-400 font-medium mt-1 flex items-center gap-1">
+                  <div className="text-[11px] text-[#93b4ff] font-medium mt-1 flex items-center gap-1">
                     <TrendingUp size={12} />
                     <span>Real-time client submissions</span>
                   </div>
@@ -206,11 +206,11 @@ export default function AdminDashboardPage() {
 
             {/* Inquiries Snapshot & Quick Management */}
             {(userRole === "Admin" || userRole === "Sales") && (
-              <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+              <div className="bg-[#0d111d] border border-white/10 rounded-[24px] p-6 shadow-xl space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
                   <div>
-                    <h2 className="text-lg font-black text-white tracking-tight flex items-center gap-2">
-                      <Inbox size={20} className="text-emerald-400" />
+                    <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                      <Inbox size={20} className="text-[#6382ff]" />
                       <span>Recent Client Queries</span>
                     </h2>
                     <p className="text-xs text-slate-400 mt-0.5">
@@ -220,7 +220,7 @@ export default function AdminDashboardPage() {
 
                   <Link
                     href="/admin/inquiries"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#6382ff] hover:text-[#93b4ff] transition-colors"
                   >
                     <span>View All ({totalInquiries})</span>
                     <ArrowRight size={14} />
@@ -228,8 +228,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {inquiries.length === 0 ? (
-                  <div className="text-center py-12 px-4 rounded-2xl bg-slate-950/60 border border-dashed border-slate-800">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                  <div className="text-center py-12 px-4 rounded-2xl bg-[#07090f]/70 border border-dashed border-white/10">
+                    <div className="w-12 h-12 rounded-2xl bg-[#3452ff]/15 text-[#6382ff] flex items-center justify-center mx-auto mb-3">
                       <CheckCircle2 size={24} />
                     </div>
                     <h3 className="text-sm font-bold text-white mb-1">Query Log is Clean & Ready</h3>
@@ -265,7 +265,7 @@ export default function AdminDashboardPage() {
                                 {q.service || q.position || "General Web Inquiry"}
                               </td>
                               <td className="p-3.5">
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-950/80 border border-emerald-800 text-emerald-400">
+                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#c7d5ff]">
                                   {q.status || "New"}
                                 </span>
                               </td>
@@ -279,7 +279,7 @@ export default function AdminDashboardPage() {
                                       href={`https://wa.me/${clientPhone.replace(/[^0-9]/g, "")}`}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 transition-colors"
+                                      className="p-1.5 rounded-lg bg-[#3452ff]/15 text-[#6382ff] hover:bg-[#3452ff] hover:text-white transition-colors"
                                       title="Open WhatsApp Chat"
                                     >
                                       <MessageSquare size={14} />
@@ -310,13 +310,13 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Link
                 href="/admin/security"
-                className="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 transition-all group flex flex-col justify-between"
+                className="bg-[#0d111d] border border-white/10 hover:border-[#3452ff]/60 rounded-2xl p-6 transition-all group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-[#3452ff]/15 text-[#6382ff] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <ShieldCheck size={20} />
                   </div>
-                  <h3 className="text-base font-black text-white mb-1">
+                  <h3 className="text-base font-bold text-white mb-1">
                     {userRole === "Admin" ? "User Roles & Password Security" : "My Password & Account"}
                   </h3>
                   <p className="text-xs text-slate-400 leading-relaxed">
@@ -325,7 +325,7 @@ export default function AdminDashboardPage() {
                       : "Update your login email, change your password, and verify active 2FA status."}
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-slate-800/80 flex items-center text-xs font-bold text-emerald-400 gap-1.5">
+                <div className="mt-4 pt-4 border-t border-white/10 flex items-center text-xs font-semibold text-[#6382ff] gap-1.5">
                   <span>Manage Security</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -334,7 +334,7 @@ export default function AdminDashboardPage() {
               {(userRole === "Admin" || userRole === "Sales") && (
                 <Link
                   href="/admin/inquiries"
-                  className="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 transition-all group flex flex-col justify-between"
+                  className="bg-[#0d111d] border border-white/10 hover:border-[#3452ff]/60 rounded-2xl p-6 transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -355,7 +355,7 @@ export default function AdminDashboardPage() {
               {(userRole === "Admin" || userRole === "Blog") && (
                 <Link
                   href="/admin/blogs"
-                  className="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 transition-all group flex flex-col justify-between"
+                  className="bg-[#0d111d] border border-white/10 hover:border-[#3452ff]/60 rounded-2xl p-6 transition-all group flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">

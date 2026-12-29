@@ -98,7 +98,7 @@ function StatusBadge({ status }: { status: CheckStatus }) {
   switch (status) {
     case "PASS":
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#3452ff]/15 text-[#c7d5ff] border border-[#6382ff]/35">
           <CheckCircle2 size={12} /> PASS
         </span>
       );
@@ -333,7 +333,7 @@ export default function ReleaseControlPage() {
 
   return (
     <AdminGuard allowedRoles={["SuperAdmin"]}>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex">
+      <div className="min-h-screen bg-[#07090f] text-slate-100 flex">
         <AdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
         <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
@@ -349,7 +349,7 @@ export default function ReleaseControlPage() {
                 role="alert"
                 className={`rounded-xl border px-4 py-3 text-sm flex items-start justify-between gap-3 ${
                   banner.type === "ok"
-                    ? "bg-emerald-950/60 border-emerald-700 text-emerald-200"
+                    ? "bg-[#3452ff]/15 border-[#6382ff]/40 text-[#c7d5ff]"
                     : banner.type === "warn"
                       ? "bg-amber-950/60 border-amber-700 text-amber-200"
                       : "bg-rose-950/60 border-rose-700 text-rose-200"
@@ -382,7 +382,7 @@ export default function ReleaseControlPage() {
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#6382ff]">
                     Read-Only Verification Mode by Default
                   </div>
                   <div className="text-xs text-slate-400">
@@ -412,7 +412,7 @@ export default function ReleaseControlPage() {
                   <button
                     onClick={handleRunAll}
                     disabled={runningModule !== null || statusData?.activeRun}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-xs font-bold text-white cursor-pointer disabled:opacity-50"
                   >
                     {runningModule === "ALL" ? (
                       <RefreshCw size={14} className="animate-spin" />
@@ -436,7 +436,7 @@ export default function ReleaseControlPage() {
                       setTarget(next);
                       load(next);
                     }}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white"
                   >
                     <option value="local">Local Preview (localhost:3001)</option>
                     <option value="staging" disabled={!statusData?.targets?.staging}>
@@ -452,7 +452,7 @@ export default function ReleaseControlPage() {
                   <input
                     value={expectedBranch}
                     onChange={(e) => setExpectedBranch(e.target.value)}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white font-mono"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white font-mono"
                   />
                 </div>
                 <div>
@@ -462,7 +462,7 @@ export default function ReleaseControlPage() {
                   <input
                     value={expectedSha}
                     onChange={(e) => setExpectedSha(e.target.value)}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white font-mono"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white font-mono"
                   />
                 </div>
                 <div>
@@ -473,7 +473,7 @@ export default function ReleaseControlPage() {
                     type="number"
                     value={expectedSitemapCount}
                     onChange={(e) => setExpectedSitemapCount(Number(e.target.value))}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white font-mono"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white font-mono"
                   />
                 </div>
                 <div className="flex items-end pb-1.5">
@@ -494,11 +494,11 @@ export default function ReleaseControlPage() {
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="text-xs font-bold text-white flex items-center gap-2">
-                  <KeyRound size={14} className="text-emerald-400" />
+                  <KeyRound size={14} className="text-[#6382ff]" />
                   Google Search Console &amp; GA4 Connection
                 </div>
                 {statusData?.google?.connected ? (
-                  <p className="text-xs text-emerald-300">
+                  <p className="text-xs text-[#c7d5ff]">
                     Connected as <strong>{statusData.google.googleEmail || "Google account"}</strong> (read-only scopes) &middot; GSC:{" "}
                     <code className="text-slate-200">{statusData.google.gscSiteUrl || "unset"}</code> &middot; GA4:{" "}
                     <code className="text-slate-200">{statusData.google.ga4PropertyId || "unset"}</code>
@@ -548,7 +548,7 @@ export default function ReleaseControlPage() {
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-[#6382ff] shrink-0">
                             <Icon size={17} />
                           </div>
                           <div className="min-w-0">
@@ -584,7 +584,7 @@ export default function ReleaseControlPage() {
                                   setBanner({ type: "err", text: String(e?.message || e) }),
                                 )
                               }
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono text-emerald-300 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-mono text-[#c7d5ff] cursor-pointer"
                             >
                               <FileDown size={11} />
                               {f.split("/").pop()}
@@ -606,7 +606,7 @@ export default function ReleaseControlPage() {
                       {rec && (
                         <button
                           onClick={() => setLogModal(rec)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#07090f] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer"
                         >
                           <Terminal size={12} /> Logs
                         </button>
@@ -647,7 +647,7 @@ export default function ReleaseControlPage() {
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                               cl.status === "approved"
-                                ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                                ? "bg-[#3452ff]/15 text-[#c7d5ff] border border-[#6382ff]/35"
                                 : cl.status === "withheld"
                                   ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                                   : "bg-slate-800 text-slate-300 border border-slate-700"
@@ -674,11 +674,11 @@ export default function ReleaseControlPage() {
             </section>
 
             {/* Hard Founder Production Approval Gate */}
-            <section className="rounded-2xl bg-slate-900 border border-emerald-900/60 p-5 space-y-4">
+            <section className="rounded-2xl bg-slate-900 border border-[#3452ff]/35 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-bold text-white flex items-center gap-2">
-                    <Lock size={16} className="text-emerald-400" />
+                    <Lock size={16} className="text-[#6382ff]" />
                     Founder Production Approval Gate
                   </h2>
                   <p className="text-xs text-slate-400">
@@ -686,7 +686,7 @@ export default function ReleaseControlPage() {
                   </p>
                 </div>
                 {statusData?.latestApproval && (
-                  <div className="text-xs bg-emerald-950/60 border border-emerald-700 text-emerald-200 px-3 py-1.5 rounded-xl font-mono">
+                  <div className="text-xs bg-[#3452ff]/15 border border-[#6382ff]/40 text-[#c7d5ff] px-3 py-1.5 rounded-xl font-mono">
                     Last approval: {statusData.latestApproval.commitSha.slice(0, 7)} by{" "}
                     {statusData.latestApproval.approvedByEmail}
                   </div>
@@ -715,7 +715,7 @@ export default function ReleaseControlPage() {
                     value={confirmSha}
                     onChange={(e) => setConfirmSha(e.target.value)}
                     placeholder={statusData?.headSha?.slice(0, 7) || "e.g. 56e917b"}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white font-mono"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white font-mono"
                   />
                 </div>
                 <div>
@@ -726,7 +726,7 @@ export default function ReleaseControlPage() {
                     value={backupRef}
                     onChange={(e) => setBackupRef(e.target.value)}
                     placeholder="e.g. atlas-snapshot-2026-12-20"
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white"
                   />
                 </div>
               </div>
@@ -739,7 +739,7 @@ export default function ReleaseControlPage() {
                   value={approvalNotes}
                   onChange={(e) => setApprovalNotes(e.target.value)}
                   rows={2}
-                  className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-xs text-white"
                 />
               </div>
 
@@ -767,7 +767,7 @@ export default function ReleaseControlPage() {
               <button
                 onClick={handleApprove}
                 disabled={submittingApproval || (statusData?.blockers?.length ?? 0) > 0}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-xs font-bold text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ShieldCheck size={15} />
                 {submittingApproval ? "Recording Approval..." : "Approve Production Deployment"}
@@ -784,7 +784,7 @@ export default function ReleaseControlPage() {
                   statusData!.recentAudits.map((a) => (
                     <div key={a._id} className="py-2 flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className={a.allowed ? "text-emerald-400" : "text-rose-400"}>
+                        <span className={a.allowed ? "text-[#6382ff]" : "text-rose-400"}>
                           {a.allowed ? "ALLOW" : "DENY"}
                         </span>{" "}
                         <span className="text-white">{a.action}</span>{" "}
@@ -829,13 +829,13 @@ export default function ReleaseControlPage() {
                 )}
                 <div>
                   <div className="font-bold text-slate-300 mb-1">Execution Logs</div>
-                  <pre className="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap">
+                  <pre className="bg-[#07090f] border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap">
                     {(logModal.logs || []).join("\n") || "No logs."}
                   </pre>
                 </div>
                 <div>
                   <div className="font-bold text-slate-300 mb-1">Structured Evidence (Redacted)</div>
-                  <pre className="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-emerald-200/90 overflow-x-auto whitespace-pre-wrap">
+                  <pre className="bg-[#07090f] border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-[#c7d5ff] overflow-x-auto whitespace-pre-wrap">
                     {JSON.stringify(logModal.details, null, 2)}
                   </pre>
                 </div>
@@ -853,7 +853,7 @@ export default function ReleaseControlPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => downloadMarkdown(reportModal.filename, reportModal.markdown)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3452ff] hover:bg-[#2440eb] text-xs font-bold text-white cursor-pointer"
                   >
                     <FileDown size={13} /> Download Markdown
                   </button>
@@ -887,7 +887,7 @@ export default function ReleaseControlPage() {
                   <select
                     value={clStatus}
                     onChange={(e) => setClStatus(e.target.value as any)}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-white"
                   >
                     <option value="pending">Pending</option>
                     <option value="approved">Approved</option>
@@ -902,7 +902,7 @@ export default function ReleaseControlPage() {
                     value={clConfirmedBy}
                     onChange={(e) => setClConfirmedBy(e.target.value)}
                     placeholder="e.g. Client Director via WhatsApp/email"
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-white"
                   />
                 </div>
                 <div>
@@ -911,7 +911,7 @@ export default function ReleaseControlPage() {
                     value={clEvidenceRef}
                     onChange={(e) => setClEvidenceRef(e.target.value)}
                     placeholder="Email subject / ticket / doc link"
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-white"
                   />
                 </div>
                 <div>
@@ -920,7 +920,7 @@ export default function ReleaseControlPage() {
                     value={clNote}
                     onChange={(e) => setClNote(e.target.value)}
                     rows={3}
-                    className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white"
+                    className="w-full rounded-lg bg-[#07090f] border border-slate-700 px-3 py-2 text-white"
                   />
                 </div>
               </div>
@@ -934,7 +934,7 @@ export default function ReleaseControlPage() {
                 <button
                   onClick={saveClientClearance}
                   disabled={savingClient}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-xs font-bold text-white cursor-pointer disabled:opacity-50"
                 >
                   {savingClient ? "Saving..." : "Save Clearance"}
                 </button>

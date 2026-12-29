@@ -409,7 +409,7 @@ export default function AdminSecurityPage() {
 
   return (
     <AdminGuard allowedRoles={["SuperAdmin", "Admin", "Sales", "Blog"]} permission="security">
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex font-['Roboto',sans-serif]">
+      <div className="min-h-screen bg-[#07090f] text-slate-100 flex font-sans">
         <AdminSidebar
           isOpen={isMobileSidebarOpen}
           onClose={() => setIsMobileSidebarOpen(false)}
@@ -423,7 +423,7 @@ export default function AdminSecurityPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-3">
-                  <ShieldCheck size={28} className="text-emerald-400" />
+                  <ShieldCheck size={28} className="text-[#6382ff]" />
                   <span>Account & Access Security</span>
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-400 mt-1">
@@ -434,7 +434,7 @@ export default function AdminSecurityPage() {
               {isAdmin && (
                 <button
                   onClick={() => setIsAddUserModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/40 transition-all cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs shadow-lg shadow-[#3452ff]/30 transition-all cursor-pointer self-start sm:self-auto"
                 >
                   <Plus size={16} />
                   <span>Add Staff Member</span>
@@ -448,7 +448,7 @@ export default function AdminSecurityPage() {
                 onClick={() => setActiveTab("profile")}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeTab === "profile"
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/40"
+                    ? "bg-[#3452ff] text-white shadow-md shadow-[#3452ff]/30"
                     : "text-slate-400 hover:text-white hover:bg-slate-900"
                 }`}
               >
@@ -460,7 +460,7 @@ export default function AdminSecurityPage() {
                   onClick={() => setActiveTab("team")}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeTab === "team"
-                      ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/40"
+                      ? "bg-[#3452ff] text-white shadow-md shadow-[#3452ff]/30"
                       : "text-slate-400 hover:text-white hover:bg-slate-900"
                   }`}
                 >
@@ -472,7 +472,7 @@ export default function AdminSecurityPage() {
                 onClick={() => setActiveTab("2fa")}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeTab === "2fa"
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/40"
+                    ? "bg-[#3452ff] text-white shadow-md shadow-[#3452ff]/30"
                     : "text-slate-400 hover:text-white hover:bg-slate-900"
                 }`}
               >
@@ -486,7 +486,7 @@ export default function AdminSecurityPage() {
                 {/* Change Login ID / Name Form */}
                 <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
                   <h2 className="text-lg font-black text-white mb-2 flex items-center gap-2">
-                    <User size={18} className="text-emerald-400" />
+                    <User size={18} className="text-[#6382ff]" />
                     <span>Change Login ID & Name</span>
                   </h2>
                   <p className="text-xs text-slate-400 mb-6">
@@ -503,7 +503,7 @@ export default function AdminSecurityPage() {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all"
+                        className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all"
                       />
                     </div>
 
@@ -516,12 +516,12 @@ export default function AdminSecurityPage() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all font-mono"
+                        className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all font-mono"
                       />
                     </div>
 
                     <div className="space-y-1.5 pt-2 border-t border-slate-800/80">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-[#6382ff]">
                         Confirm Current Password (Required)
                       </label>
                       <input
@@ -530,14 +530,14 @@ export default function AdminSecurityPage() {
                         value={profilePass}
                         onChange={(e) => setProfilePass(e.target.value)}
                         placeholder="Enter current password to save"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all placeholder:text-slate-600"
+                        className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all placeholder:text-slate-600"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isUpdatingProfile}
-                      className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="w-full py-3 bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#3452ff]/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isUpdatingProfile ? (
                         <>
@@ -554,7 +554,7 @@ export default function AdminSecurityPage() {
                 {/* Change Password Form */}
                 <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
                   <h2 className="text-lg font-black text-white mb-2 flex items-center gap-2">
-                    <KeyRound size={18} className="text-emerald-400" />
+                    <KeyRound size={18} className="text-[#6382ff]" />
                     <span>Change Account Password</span>
                   </h2>
                   <p className="text-xs text-slate-400 mb-6">
@@ -573,7 +573,7 @@ export default function AdminSecurityPage() {
                           value={currentPassword}
                           onChange={(e) => setCurrentPassword(e.target.value)}
                           placeholder="••••••••••••"
-                          className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-4 pr-11 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all"
+                          className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 pl-4 pr-11 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all"
                         />
                         <button
                           type="button"
@@ -596,7 +596,7 @@ export default function AdminSecurityPage() {
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="••••••••••••"
-                          className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-4 pr-11 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all"
+                          className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 pl-4 pr-11 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all"
                         />
                         <button
                           type="button"
@@ -618,14 +618,14 @@ export default function AdminSecurityPage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••••••"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all"
+                        className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isChangingPass}
-                      className="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="w-full py-3 bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#3452ff]/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isChangingPass ? (
                         <>
@@ -647,7 +647,7 @@ export default function AdminSecurityPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                   <div>
                     <h2 className="text-lg font-black text-white tracking-tight flex items-center gap-2">
-                      <Users size={20} className="text-emerald-400" />
+                      <Users size={20} className="text-[#6382ff]" />
                       <span>Role-Based Access Control (RBAC) Accounts</span>
                     </h2>
                     <p className="text-xs text-slate-400 mt-0.5">
@@ -666,7 +666,7 @@ export default function AdminSecurityPage() {
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider font-mono">
+                    <thead className="bg-[#07090f] text-slate-400 uppercase text-[10px] tracking-wider font-mono">
                       <tr>
                         <th className="p-3.5 pl-4 rounded-l-xl">User Name</th>
                         <th className="p-3.5">Email / Login ID</th>
@@ -686,7 +686,7 @@ export default function AdminSecurityPage() {
                           isUserSuperAdmin
                             ? "bg-amber-950/80 border-amber-800 text-amber-400"
                             : u.role === "Admin"
-                            ? "bg-emerald-950/80 border-emerald-800 text-emerald-400"
+                            ? "bg-[#3452ff]/15 border-[#6382ff]/35 text-[#6382ff]"
                             : u.role === "Sales"
                             ? "bg-blue-950/80 border-blue-800 text-blue-400"
                             : "bg-purple-950/80 border-purple-800 text-purple-400";
@@ -720,7 +720,7 @@ export default function AdminSecurityPage() {
                                 value={u.role}
                                 disabled={isSelf || isUserSuperAdmin}
                                 onChange={(e) => handleRoleChange(u._id, e.target.value as RoleType)}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-bold border outline-none bg-slate-950 cursor-pointer ${roleColor}`}
+                                className={`px-2.5 py-1 rounded-lg text-xs font-bold border outline-none bg-[#07090f] cursor-pointer ${roleColor}`}
                               >
                                 {isUserSuperAdmin && <option value="SuperAdmin">SuperAdmin</option>}
                                 <option value="Admin">Admin</option>
@@ -747,7 +747,7 @@ export default function AdminSecurityPage() {
                                     );
                                   })}
                                   {userPerms.length > 3 && (
-                                    <span className="px-1.5 py-0.5 rounded bg-emerald-950 text-[10px] text-emerald-400 font-bold border border-emerald-800/60">
+                                    <span className="px-1.5 py-0.5 rounded bg-[#3452ff]/15 text-[10px] text-[#6382ff] font-bold border border-[#6382ff]/35">
                                       +{userPerms.length - 3} more
                                     </span>
                                   )}
@@ -763,14 +763,14 @@ export default function AdminSecurityPage() {
                                   <span>🔐 2-Step OTP</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-700/70">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#3452ff]/15 text-[#c7d5ff] border border-[#6382ff]/40">
                                   <span>🔑 Email + Password</span>
                                 </span>
                               )}
                             </td>
                             <td className="p-3.5">
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-800/60">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/35">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff] animate-pulse" />
                                 <span>Active</span>
                               </span>
                             </td>
@@ -785,7 +785,7 @@ export default function AdminSecurityPage() {
                                       setEditingUser(u);
                                       setEditUserPermissions(userPerms);
                                     }}
-                                    className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-colors cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-[#3452ff]/15 text-[#6382ff] hover:bg-[#3452ff] hover:text-white transition-colors cursor-pointer"
                                     title="Edit Sidebar Permissions"
                                   >
                                     <Sliders size={14} />
@@ -815,7 +815,7 @@ export default function AdminSecurityPage() {
             {activeTab === "2fa" && (
               <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-3xl space-y-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-900/30">
+                  <div className="w-14 h-14 rounded-2xl bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#6382ff] flex items-center justify-center shrink-0 shadow-lg shadow-[#3452ff]/25">
                     <ShieldCheck size={28} />
                   </div>
                   <div>
@@ -827,7 +827,7 @@ export default function AdminSecurityPage() {
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-slate-800">
-                  <div className="p-4 rounded-2xl bg-slate-950 border border-amber-900/50 space-y-1">
+                  <div className="p-4 rounded-2xl bg-[#07090f] border border-amber-900/50 space-y-1">
                     <span className="text-[10px] uppercase font-bold text-amber-400 tracking-wider flex items-center gap-1.5">
                       <span>👑 SuperAdmin Two-Step OTP</span>
                     </span>
@@ -839,11 +839,11 @@ export default function AdminSecurityPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-950 border border-emerald-900/50 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider flex items-center gap-1.5">
+                  <div className="p-4 rounded-2xl bg-[#07090f] border border-[#3452ff]/35 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-[#6382ff] tracking-wider flex items-center gap-1.5">
                       <span>🛡️ Admin Direct Authentication</span>
                     </span>
-                    <div className="text-sm font-bold text-emerald-300 font-mono">
+                    <div className="text-sm font-bold text-[#c7d5ff] font-mono">
                       Email + Password Login
                     </div>
                     <p className="text-[11px] text-slate-400">
@@ -852,8 +852,8 @@ export default function AdminSecurityPage() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-800/80 text-xs text-slate-300 space-y-2">
-                  <div className="font-bold text-emerald-300 flex items-center gap-2">
+                <div className="p-4 rounded-2xl bg-[#3452ff]/15 border border-[#6382ff]/35 text-xs text-slate-300 space-y-2">
+                  <div className="font-bold text-[#c7d5ff] flex items-center gap-2">
                     <CheckCircle2 size={16} />
                     <span>Security Model Summary</span>
                   </div>
@@ -868,11 +868,11 @@ export default function AdminSecurityPage() {
 
         {/* Add User Modal */}
         {isAddUserModalOpen && (
-          <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="fixed inset-0 bg-[#07090f]/80 backdrop-blur-xs flex items-center justify-center p-4 z-50">
             <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-800">
                 <h3 className="text-lg font-black text-white flex items-center gap-2">
-                  <Plus size={18} className="text-emerald-400" />
+                  <Plus size={18} className="text-[#6382ff]" />
                   <span>Provision New Staff Member</span>
                 </h3>
                 <button
@@ -894,7 +894,7 @@ export default function AdminSecurityPage() {
                     value={newUserName}
                     onChange={(e) => setNewUserName(e.target.value)}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all"
                   />
                 </div>
 
@@ -908,7 +908,7 @@ export default function AdminSecurityPage() {
                     value={newUserEmail}
                     onChange={(e) => setNewUserEmail(e.target.value)}
                     placeholder="e.g. rahul@hiverift.com"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all font-mono"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all font-mono"
                   />
                 </div>
 
@@ -922,7 +922,7 @@ export default function AdminSecurityPage() {
                     value={newUserPassword}
                     onChange={(e) => setNewUserPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all"
                   />
                 </div>
 
@@ -936,7 +936,7 @@ export default function AdminSecurityPage() {
                   <select
                     value={newUserRole}
                     onChange={(e) => applyRolePreset(e.target.value as RoleType)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all cursor-pointer"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-3 px-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all cursor-pointer"
                   >
                     <option value="Admin">Admin (Full Administrative Access - Email & Password Login)</option>
                     <option value="Sales">Sales Team (Manage & Follow-up Client Queries)</option>
@@ -950,7 +950,7 @@ export default function AdminSecurityPage() {
                 {/* Granular Sidebar Permissions with Checkboxes */}
                 <div className="space-y-2 pt-2 border-t border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-[#6382ff]">
                       Sidebar Access ({newUserPermissions.length}/{SIDEBAR_MODULES.length})
                     </label>
                     <div className="flex items-center gap-1.5">
@@ -982,15 +982,15 @@ export default function AdminSecurityPage() {
                           key={mod.id}
                           className={`flex items-start gap-2.5 p-2 rounded-xl border text-xs cursor-pointer transition-all ${
                             isChecked
-                              ? "bg-emerald-950/40 border-emerald-700/80 text-white shadow-sm"
-                              : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700"
+                              ? "bg-[#3452ff]/15 border-[#6382ff]/40 text-white shadow-sm"
+                              : "bg-[#07090f] border-slate-800 text-slate-400 hover:border-slate-700"
                           }`}
                         >
                           <input
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => handleToggleNewUserPermission(mod.id)}
-                            className="mt-0.5 rounded accent-emerald-500 cursor-pointer"
+                            className="mt-0.5 rounded accent-[#3452ff] cursor-pointer"
                           />
                           <div className="min-w-0">
                             <div className="font-bold text-xs flex items-center gap-1">
@@ -1016,7 +1016,7 @@ export default function AdminSecurityPage() {
                   <button
                     type="submit"
                     disabled={isCreatingUser}
-                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3 bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#3452ff]/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isCreatingUser ? (
                       <>
@@ -1035,12 +1035,12 @@ export default function AdminSecurityPage() {
 
         {/* Edit Permissions Modal */}
         {editingUser && (
-          <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="fixed inset-0 bg-[#07090f]/80 backdrop-blur-xs flex items-center justify-center p-4 z-50">
             <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-800">
                 <div>
                   <h3 className="text-lg font-black text-white flex items-center gap-2">
-                    <Sliders size={18} className="text-emerald-400" />
+                    <Sliders size={18} className="text-[#6382ff]" />
                     <span>Edit Sidebar Permissions</span>
                   </h3>
                   <p className="text-xs text-slate-400 mt-1">
@@ -1057,7 +1057,7 @@ export default function AdminSecurityPage() {
 
               <form onSubmit={handleSaveUserPermissions} className="space-y-4">
                 <div className="flex items-center justify-between pb-1">
-                  <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-[#6382ff] uppercase tracking-wider">
                     Assigned Modules ({editUserPermissions.length}/{SIDEBAR_MODULES.length})
                   </span>
                   <div className="flex items-center gap-2">
@@ -1086,15 +1086,15 @@ export default function AdminSecurityPage() {
                         key={mod.id}
                         className={`flex items-start gap-3 p-3 rounded-2xl border text-xs cursor-pointer transition-all ${
                           isChecked
-                            ? "bg-emerald-950/40 border-emerald-700/80 text-white shadow-sm"
-                            : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700"
+                            ? "bg-[#3452ff]/15 border-[#6382ff]/40 text-white shadow-sm"
+                            : "bg-[#07090f] border-slate-800 text-slate-400 hover:border-slate-700"
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => handleToggleEditUserPermission(mod.id)}
-                          className="mt-0.5 rounded accent-emerald-500 cursor-pointer"
+                          className="mt-0.5 rounded accent-[#3452ff] cursor-pointer"
                         />
                         <div className="min-w-0">
                           <div className="font-bold text-xs flex items-center gap-1.5">
@@ -1119,7 +1119,7 @@ export default function AdminSecurityPage() {
                   <button
                     type="submit"
                     disabled={isSavingPermissions}
-                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3 bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#3452ff]/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSavingPermissions ? (
                       <>

@@ -28,7 +28,7 @@ export function AdminHeader({
 
   const roleBadgeStyles: Record<string, string> = {
     SuperAdmin: "bg-amber-950/80 border-amber-800 text-amber-400",
-    Admin: "bg-emerald-950/80 border-emerald-800 text-emerald-400",
+    Admin: "bg-[#3452ff]/15 border-[#6382ff]/35 text-[#c7d5ff]",
     Sales: "bg-blue-950/80 border-blue-800 text-blue-400",
     Blog: "bg-purple-950/80 border-purple-800 text-purple-400",
   };
@@ -37,13 +37,13 @@ export function AdminHeader({
   const badgeStyle = roleBadgeStyles[userRole] || roleBadgeStyles.Admin;
 
   return (
-    <header className="bg-slate-900/90 border-b border-slate-800/80 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-30 backdrop-blur-md">
+    <header className="bg-[#0b0f19]/90 border-b border-white/10 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-30 backdrop-blur-md">
       <div className="flex items-center gap-3">
         {/* Mobile Menu Toggle Button */}
         {handleToggle && (
           <button
             onClick={handleToggle}
-            className="lg:hidden p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors shrink-0 cursor-pointer"
+            className="lg:hidden p-2 rounded-xl bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
             title="Toggle Navigation Menu"
           >
             <Menu size={20} />
@@ -51,7 +51,7 @@ export function AdminHeader({
         )}
 
         <div>
-          <h1 className="text-lg sm:text-xl font-black text-white tracking-tight leading-snug">
+          <h1 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
             {title}
           </h1>
           {subtitle && (
@@ -64,17 +64,17 @@ export function AdminHeader({
 
       <div className="flex items-center gap-3">
         {/* Connection Status Badge */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-emerald-950/60 border border-emerald-800/80 rounded-full text-[11px] font-mono font-bold text-emerald-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-[#3452ff]/15 border border-[#6382ff]/35 rounded-full text-[11px] font-mono font-semibold text-[#c7d5ff]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff] animate-pulse" />
           <span>API Connected (200 OK)</span>
         </div>
 
         {/* User Info Link to Security */}
         <Link
           href="/admin/security"
-          className="flex items-center gap-2.5 p-1 sm:pl-3 sm:pr-2 sm:py-1 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 transition-colors"
+          className="flex items-center gap-2.5 p-1 sm:pl-3 sm:pr-2 sm:py-1 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 transition-colors"
         >
-          <div className="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-7 h-7 rounded-lg bg-[#3452ff] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
             {user?.name ? user.name.charAt(0).toUpperCase() : "A"}
           </div>
           <div className="hidden md:block text-left">

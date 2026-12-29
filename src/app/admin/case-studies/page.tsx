@@ -338,7 +338,7 @@ export default function AdminCaseStudiesPage() {
             {/* Top Title Banner */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/60 p-6 rounded-3xl border border-slate-800 shadow-xl">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold font-mono uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3452ff]/15 border border-[#6382ff]/30 text-[#6382ff] text-xs font-bold font-mono uppercase tracking-wider mb-2">
                   <Sparkles size={13} />
                   <span>Dynamic Portfolio CMS</span>
                 </div>
@@ -360,7 +360,7 @@ export default function AdminCaseStudiesPage() {
                 </button>
                 <button
                   onClick={handleOpenCreate}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-600/25 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-[#3452ff]/25 cursor-pointer"
                 >
                   <Plus size={18} />
                   <span>Upload New Case Study</span>
@@ -374,9 +374,9 @@ export default function AdminCaseStudiesPage() {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Total</span>
                 <span className="text-2xl font-black text-white font-mono mt-1 block">{stats.total}</span>
               </div>
-              <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-800/40">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">Published</span>
-                <span className="text-2xl font-black text-emerald-300 font-mono mt-1 block">{stats.published}</span>
+              <div className="p-4 rounded-2xl bg-[#3452ff]/10 border border-[#6382ff]/30">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6382ff] block">Published</span>
+                <span className="text-2xl font-black text-[#c7d5ff] font-mono mt-1 block">{stats.published}</span>
               </div>
               <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-800/40">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">Drafts</span>
@@ -405,12 +405,12 @@ export default function AdminCaseStudiesPage() {
                   placeholder="Search by title, client, industry..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#07090f] border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-[#3452ff]"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto">
-                <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+                <div className="flex items-center gap-1.5 bg-[#07090f] p-1 rounded-xl border border-slate-800 text-xs">
                   <span className="text-slate-400 px-2 font-bold text-[11px]">Category:</span>
                   {(["all", "web", "ecommerce", "software"] as const).map((cat) => (
                     <button
@@ -418,7 +418,7 @@ export default function AdminCaseStudiesPage() {
                       onClick={() => setCategoryFilter(cat)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                         categoryFilter === cat
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-[#3452ff] text-white"
                           : "text-slate-400 hover:text-white"
                       }`}
                     >
@@ -427,7 +427,7 @@ export default function AdminCaseStudiesPage() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+                <div className="flex items-center gap-1.5 bg-[#07090f] p-1 rounded-xl border border-slate-800 text-xs">
                   <span className="text-slate-400 px-2 font-bold text-[11px]">Status:</span>
                   {(["all", "published", "draft"] as const).map((st) => (
                     <button
@@ -435,7 +435,7 @@ export default function AdminCaseStudiesPage() {
                       onClick={() => setStatusFilter(st)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                         statusFilter === st
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-[#3452ff] text-white"
                           : "text-slate-400 hover:text-white"
                       }`}
                     >
@@ -450,7 +450,7 @@ export default function AdminCaseStudiesPage() {
             <div className="bg-slate-900/60 rounded-3xl border border-slate-800 overflow-hidden shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs min-w-[700px]">
-                  <thead className="bg-slate-950/80 text-slate-400 uppercase tracking-wider font-mono text-[10px] border-b border-slate-800">
+                  <thead className="bg-[#07090f]/80 text-slate-400 uppercase tracking-wider font-mono text-[10px] border-b border-slate-800">
                     <tr>
                       <th className="py-4 px-5">Project &amp; Preview</th>
                       <th className="py-4 px-4">Category</th>
@@ -467,7 +467,7 @@ export default function AdminCaseStudiesPage() {
                         {/* Project Info & Thumbnail */}
                         <td className="py-4 px-5">
                           <div className="flex items-center gap-3.5">
-                            <div className="w-16 h-11 rounded-lg overflow-hidden bg-slate-950 border border-slate-700/80 shrink-0 relative group/thumb">
+                            <div className="w-16 h-11 rounded-lg overflow-hidden bg-[#07090f] border border-slate-700/80 shrink-0 relative group/thumb">
                               <img
                                 src={getImageUrl(item.image)}
                                 alt={item.title}
@@ -479,7 +479,7 @@ export default function AdminCaseStudiesPage() {
                               />
                             </div>
                             <div className="min-w-0">
-                              <div className="font-extrabold text-white text-sm truncate max-w-xs group-hover:text-emerald-400 transition-colors">
+                              <div className="font-extrabold text-white text-sm truncate max-w-xs group-hover:text-[#6382ff] transition-colors">
                                 {item.title}
                               </div>
                               <div className="text-[11px] font-mono text-slate-400 truncate">
@@ -525,7 +525,7 @@ export default function AdminCaseStudiesPage() {
                             onClick={() => handleToggle(item)}
                             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
                               item.isPublished
-                                ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25"
+                                ? "bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/35 hover:bg-[#3452ff]/25"
                                 : "bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
                             }`}
                           >
@@ -556,7 +556,7 @@ export default function AdminCaseStudiesPage() {
                             </Link>
                             <button
                               onClick={() => handleOpenEdit(item)}
-                              className="p-2 rounded-xl bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                              className="p-2 rounded-xl bg-slate-800 hover:bg-[#3452ff] text-slate-300 hover:text-white transition-colors cursor-pointer"
                               title="Edit Case Study"
                             >
                               <Edit size={14} />
@@ -591,7 +591,7 @@ export default function AdminCaseStudiesPage() {
 
         {/* Create / Edit Case Study Modal */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#07090f]/80 backdrop-blur-md overflow-y-auto">
             <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 my-8 max-h-[90vh] overflow-y-auto">
               
               {/* Close Button */}
@@ -603,7 +603,7 @@ export default function AdminCaseStudiesPage() {
               </button>
 
               <div className="mb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3452ff]/15 border border-[#6382ff]/30 text-[#6382ff] text-xs font-mono font-bold uppercase mb-2">
                   <Layers size={13} />
                   <span>{modalMode === "create" ? "New Portfolio Upload" : "Edit Case Study"}</span>
                 </div>
@@ -623,7 +623,7 @@ export default function AdminCaseStudiesPage() {
               )}
 
               {successMsg && (
-                <div className="mb-6 p-4 rounded-2xl bg-emerald-950/50 border border-emerald-800 text-emerald-300 text-xs flex items-center gap-2">
+                <div className="mb-6 p-4 rounded-2xl bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#c7d5ff] text-xs flex items-center gap-2">
                   <CheckCircle2 size={16} className="shrink-0" />
                   <span>{successMsg}</span>
                 </div>
@@ -632,8 +632,8 @@ export default function AdminCaseStudiesPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 
                 {/* 1. Basic Information */}
-                <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-4">
-                  <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider font-mono">
+                <div className="p-5 rounded-2xl bg-[#07090f]/60 border border-slate-800/80 space-y-4">
+                  <h3 className="text-sm font-bold text-[#6382ff] uppercase tracking-wider font-mono">
                     1. Core Project Information
                   </h3>
 
@@ -648,7 +648,7 @@ export default function AdminCaseStudiesPage() {
                         value={formTitle}
                         onChange={(e) => setFormTitle(e.target.value)}
                         placeholder="e.g. Paitrik Homes"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -661,7 +661,7 @@ export default function AdminCaseStudiesPage() {
                         value={formProjectId}
                         onChange={(e) => setFormProjectId(e.target.value)}
                         placeholder="e.g. paitrik-homes (auto-generated if empty)"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
@@ -672,7 +672,7 @@ export default function AdminCaseStudiesPage() {
                       <select
                         value={formCategory}
                         onChange={(e) => setFormCategory(e.target.value as any)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500 cursor-pointer"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff] cursor-pointer"
                       >
                         <option value="web">Websites &amp; Portals</option>
                         <option value="ecommerce">eCommerce Stores</option>
@@ -687,7 +687,7 @@ export default function AdminCaseStudiesPage() {
                         value={formCategoryLabel}
                         onChange={(e) => setFormCategoryLabel(e.target.value)}
                         placeholder="e.g. Architecture & Construction"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -698,7 +698,7 @@ export default function AdminCaseStudiesPage() {
                         value={formTimeline}
                         onChange={(e) => setFormTimeline(e.target.value)}
                         placeholder="e.g. 6 Weeks"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
@@ -711,7 +711,7 @@ export default function AdminCaseStudiesPage() {
                         value={formClient}
                         onChange={(e) => setFormClient(e.target.value)}
                         placeholder="e.g. Paitrik Homes Pvt Ltd"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -722,7 +722,7 @@ export default function AdminCaseStudiesPage() {
                         value={formIndustry}
                         onChange={(e) => setFormIndustry(e.target.value)}
                         placeholder="e.g. Real Estate & Turnkey Construction"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -733,7 +733,7 @@ export default function AdminCaseStudiesPage() {
                         value={formProjectUrl}
                         onChange={(e) => setFormProjectUrl(e.target.value)}
                         placeholder="https://clientwebsite.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
@@ -748,22 +748,22 @@ export default function AdminCaseStudiesPage() {
                       value={formDescription}
                       onChange={(e) => setFormDescription(e.target.value)}
                       placeholder="Concise overview of what was engineered and delivered for this business..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
                 </div>
 
                 {/* 2. Image Upload / Screenshot with Live Visual Preview */}
-                <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-4">
+                <div className="p-5 rounded-2xl bg-[#07090f]/60 border border-slate-800/80 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <ImageIcon size={16} className="text-emerald-400" />
-                      <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider font-mono">
+                      <ImageIcon size={16} className="text-[#6382ff]" />
+                      <h3 className="text-sm font-bold text-[#6382ff] uppercase tracking-wider font-mono">
                         2. Project Screenshot &amp; Live UI Preview
                       </h3>
                     </div>
                     {previewUrl && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#3452ff]/18 text-[#6382ff] border border-[#6382ff]/35">
                         <Check size={11} />
                         <span>{selectedFile ? "Ready to Upload" : "Active Image"}</span>
                       </span>
@@ -787,14 +787,14 @@ export default function AdminCaseStudiesPage() {
 
                   {/* Live Visual Preview Frame or Drag & Drop Box */}
                   {previewUrl ? (
-                    <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-2xl">
+                    <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-[#07090f] shadow-2xl">
                       {/* Browser Mockup Top Bar */}
                       <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
                         <div className="flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                           <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                          <div className="ml-2 px-3 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[10px] font-mono text-slate-400 truncate max-w-xs">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#3452ff]/80" />
+                          <div className="ml-2 px-3 py-0.5 rounded-md bg-[#07090f] border border-slate-800 text-[10px] font-mono text-slate-400 truncate max-w-xs">
                             {formProjectUrl && formProjectUrl !== "https://"
                               ? formProjectUrl.replace(/^https?:\/\//, "")
                               : `${formProjectId || "project"}.hiverift.com`}
@@ -805,7 +805,7 @@ export default function AdminCaseStudiesPage() {
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-[11px] font-bold transition-all shadow-xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#3452ff] hover:bg-[#2440eb] text-white text-[11px] font-bold transition-all shadow-xs cursor-pointer"
                           >
                             <Upload size={12} />
                             <span>Replace Image</span>
@@ -827,7 +827,7 @@ export default function AdminCaseStudiesPage() {
                       </div>
 
                       {/* Preview Image Viewport */}
-                      <div className="relative aspect-[16/9] w-full max-h-[300px] overflow-hidden bg-slate-950">
+                      <div className="relative aspect-[16/9] w-full max-h-[300px] overflow-hidden bg-[#07090f]">
                         <img
                           src={previewUrl}
                           alt="Case study screenshot preview"
@@ -849,7 +849,7 @@ export default function AdminCaseStudiesPage() {
                               <span>🔗 {formImageUrl || "Saved Image"}</span>
                             )}
                           </div>
-                          <span className="px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-bold font-mono uppercase text-[10px]">
+                          <span className="px-2.5 py-1 rounded-md bg-[#3452ff] text-white font-bold font-mono uppercase text-[10px]">
                             Live Preview
                           </span>
                         </div>
@@ -875,11 +875,11 @@ export default function AdminCaseStudiesPage() {
                       onClick={() => fileInputRef.current?.click()}
                       className={`relative flex flex-col items-center justify-center p-8 rounded-2xl border-2 border-dashed transition-all duration-200 cursor-pointer text-center group ${
                         isDragging
-                          ? "border-emerald-400 bg-emerald-950/30 scale-[1.01]"
-                          : "border-slate-700/80 hover:border-emerald-500/80 bg-slate-900/50 hover:bg-slate-900"
+                          ? "border-[#6382ff] bg-[#3452ff]/12 scale-[1.01]"
+                          : "border-slate-700/80 hover:border-[#3452ff]/80 bg-slate-900/50 hover:bg-slate-900"
                       }`}
                     >
-                      <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                      <div className="w-14 h-14 rounded-2xl bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#6382ff] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                         <Upload size={24} />
                       </div>
                       <h4 className="text-sm font-bold text-white mb-1">
@@ -919,7 +919,7 @@ export default function AdminCaseStudiesPage() {
                           }
                         }}
                         placeholder="e.g. /case-studies/image_01.webp or https://images.unsplash.com/..."
-                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-[#3452ff]"
                       />
                       {formImageUrl && (
                         <button
@@ -938,10 +938,10 @@ export default function AdminCaseStudiesPage() {
                 </div>
 
                 {/* 3. The Human Story & Touchpoints */}
-                <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-4">
+                <div className="p-5 rounded-2xl bg-[#07090f]/60 border border-slate-800/80 space-y-4">
                   <div className="flex items-center gap-2">
-                    <Users size={16} className="text-emerald-400" />
-                    <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider font-mono">
+                    <Users size={16} className="text-[#6382ff]" />
+                    <h3 className="text-sm font-bold text-[#6382ff] uppercase tracking-wider font-mono">
                       3. The Human Story: How We Started &amp; Intervened
                     </h3>
                   </div>
@@ -955,7 +955,7 @@ export default function AdminCaseStudiesPage() {
                       value={formHowWeStarted}
                       onChange={(e) => setFormHowWeStarted(e.target.value)}
                       placeholder="Explain how the engagement began, why the founder reached out, and how our senior team personally collaborated to understand their core operational bottlenecks..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
 
@@ -968,14 +968,14 @@ export default function AdminCaseStudiesPage() {
                         value={step1Title}
                         onChange={(e) => setStep1Title(e.target.value)}
                         placeholder="Step 1 Title"
-                        className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-700 text-xs text-white"
                       />
                       <input
                         type="text"
                         value={step1Desc}
                         onChange={(e) => setStep1Desc(e.target.value)}
                         placeholder="Step 1 Description"
-                        className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-700 text-xs text-white"
                       />
                     </div>
 
@@ -985,14 +985,14 @@ export default function AdminCaseStudiesPage() {
                         value={step2Title}
                         onChange={(e) => setStep2Title(e.target.value)}
                         placeholder="Step 2 Title"
-                        className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-700 text-xs text-white"
                       />
                       <input
                         type="text"
                         value={step2Desc}
                         onChange={(e) => setStep2Desc(e.target.value)}
                         placeholder="Step 2 Description"
-                        className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-700 text-xs text-white"
                       />
                     </div>
 
@@ -1002,22 +1002,22 @@ export default function AdminCaseStudiesPage() {
                         value={step3Title}
                         onChange={(e) => setStep3Title(e.target.value)}
                         placeholder="Step 3 Title"
-                        className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-700 text-xs text-white"
                       />
                       <input
                         type="text"
                         value={step3Desc}
                         onChange={(e) => setStep3Desc(e.target.value)}
                         placeholder="Step 3 Description"
-                        className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-3 py-2 rounded-lg bg-[#07090f] border border-slate-700 text-xs text-white"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* 4. Engineering Details: Challenge, Solution, Tech Stack */}
-                <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-4">
-                  <h3 className="text-sm font-bold text-emerald-400 uppercase tracking-wider font-mono">
+                <div className="p-5 rounded-2xl bg-[#07090f]/60 border border-slate-800/80 space-y-4">
+                  <h3 className="text-sm font-bold text-[#6382ff] uppercase tracking-wider font-mono">
                     4. Technical Execution &amp; Key Features
                   </h3>
 
@@ -1031,7 +1031,7 @@ export default function AdminCaseStudiesPage() {
                         value={formChallenge}
                         onChange={(e) => setFormChallenge(e.target.value)}
                         placeholder="The specific business friction, drop-offs, or bottlenecks..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -1044,7 +1044,7 @@ export default function AdminCaseStudiesPage() {
                         value={formSolution}
                         onChange={(e) => setFormSolution(e.target.value)}
                         placeholder="Architecture, UI/UX execution, and custom logic engineered..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
@@ -1059,7 +1059,7 @@ export default function AdminCaseStudiesPage() {
                         value={formKeyFeatures}
                         onChange={(e) => setFormKeyFeatures(e.target.value)}
                         placeholder="Interactive 3D Viewer, Automated CRM, 1-Click Checkout"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -1072,7 +1072,7 @@ export default function AdminCaseStudiesPage() {
                         value={formTechStack}
                         onChange={(e) => setFormTechStack(e.target.value)}
                         placeholder="Next.js, TypeScript, Tailwind CSS, Node.js"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
 
@@ -1085,14 +1085,14 @@ export default function AdminCaseStudiesPage() {
                         value={formServices}
                         onChange={(e) => setFormServices(e.target.value)}
                         placeholder="Custom Web Engineering, UI/UX Design, Lead Automation"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-500"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#3452ff]"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* 5. Publishing Options */}
-                <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#07090f]/60 border border-slate-800">
                   <div className="flex items-center gap-3">
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1101,7 +1101,7 @@ export default function AdminCaseStudiesPage() {
                         onChange={(e) => setFormIsPublished(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600" />
+                      <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#3452ff]" />
                     </label>
                     <span className="text-xs font-bold text-white">
                       {formIsPublished ? "Published (Visible on Website)" : "Draft (Hidden from Public)"}
@@ -1131,7 +1131,7 @@ export default function AdminCaseStudiesPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-600/25 cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold transition-all shadow-lg shadow-[#3452ff]/25 cursor-pointer disabled:opacity-50"
                   >
                     {submitting && <RefreshCw size={14} className="animate-spin" />}
                     <span>{modalMode === "create" ? "Publish to Portfolio" : "Save Changes"}</span>

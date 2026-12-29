@@ -453,7 +453,7 @@ export default function AdminInquiriesPage() {
       case "Follow-up Scheduled":
         return "bg-purple-950/80 border-purple-800 text-purple-400";
       case "Converted":
-        return "bg-emerald-950/80 border-emerald-800 text-emerald-400";
+        return "bg-[#3452ff]/15 border-[#6382ff]/35 text-[#6382ff]";
       case "Closed":
         return "bg-slate-800 border-slate-700 text-slate-400";
       default:
@@ -489,7 +489,7 @@ export default function AdminInquiriesPage() {
 
   return (
     <AdminGuard allowedRoles={["SuperAdmin", "Admin", "Sales"]} permission="inquiries">
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex font-['Roboto',sans-serif]">
+      <div className="min-h-screen bg-[#07090f] text-slate-100 flex font-sans">
         <AdminSidebar
           isOpen={isMobileSidebarOpen}
           onClose={() => setIsMobileSidebarOpen(false)}
@@ -504,10 +504,10 @@ export default function AdminInquiriesPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
-                    <Inbox size={26} className="text-emerald-400" />
+                    <Inbox size={26} className="text-[#6382ff]" />
                     <span>Dynamic Query Management</span>
                   </h1>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-400 text-xs font-mono font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#6382ff] text-xs font-mono font-bold">
                     {filteredInquiries.length} Active
                   </span>
                 </div>
@@ -561,7 +561,7 @@ export default function AdminInquiriesPage() {
                       setCurrentPage(1);
                     }}
                     placeholder="Search by client name, email, phone, company, message..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-xs font-bold text-white outline-none focus:border-emerald-500 transition-all placeholder:text-slate-600"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-xs font-bold text-white outline-none focus:border-[#3452ff] transition-all placeholder:text-slate-600"
                   />
                   <Search size={15} className="absolute left-3.5 text-slate-500" />
                 </div>
@@ -573,7 +573,7 @@ export default function AdminInquiriesPage() {
                     setPriorityFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-slate-300 outline-none focus:border-emerald-500 cursor-pointer"
+                  className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-slate-300 outline-none focus:border-[#3452ff] cursor-pointer"
                 >
                   <option value="all">All Priorities</option>
                   <option value="High">🔴 High Priority</option>
@@ -588,7 +588,7 @@ export default function AdminInquiriesPage() {
                     setSourceFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-slate-300 outline-none focus:border-emerald-500 cursor-pointer"
+                  className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-slate-300 outline-none focus:border-[#3452ff] cursor-pointer"
                 >
                   <option value="all">All Sources</option>
                   <option value="contact">Website Contact & Quotes</option>
@@ -612,8 +612,8 @@ export default function AdminInquiriesPage() {
                         setCurrentPage(1);
                       }}
                       className={`px-3 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all cursor-pointer ${isActive
-                          ? "bg-emerald-600 text-white shadow-md shadow-emerald-900/50"
-                          : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
+                          ? "bg-[#3452ff] text-white shadow-md shadow-[#3452ff]/30"
+                          : "bg-[#07090f] text-slate-400 hover:text-white border border-slate-800"
                         }`}
                     >
                       {status === "all" ? "All" : status}
@@ -626,12 +626,12 @@ export default function AdminInquiriesPage() {
             {/* Inquiries Table / Empty State */}
             {isLoading ? (
               <div className="py-20 text-center text-slate-400 space-y-3">
-                <RefreshCw size={24} className="animate-spin text-emerald-500 mx-auto" />
+                <RefreshCw size={24} className="animate-spin text-[#3452ff] mx-auto" />
                 <p className="text-xs font-bold">Loading live inquiries...</p>
               </div>
             ) : filteredInquiries.length === 0 ? (
               <div className="bg-slate-900/90 border border-dashed border-slate-800 rounded-3xl p-12 text-center space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 rounded-2xl bg-[#3452ff]/15 text-[#6382ff] flex items-center justify-center mx-auto">
                   <CheckCircle2 size={28} />
                 </div>
                 <div>
@@ -647,7 +647,7 @@ export default function AdminInquiriesPage() {
               <div className="bg-slate-900/90 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider font-mono border-b border-slate-800">
+                    <thead className="bg-[#07090f] text-slate-400 uppercase text-[10px] tracking-wider font-mono border-b border-slate-800">
                       <tr>
                         <th className="p-4 pl-6">Client / Contact</th>
                         <th className="p-4">Service Required</th>
@@ -675,7 +675,7 @@ export default function AdminInquiriesPage() {
                           >
                             {/* Client Name & Phone */}
                             <td className="p-4 pl-6">
-                              <div className="font-bold text-white group-hover:text-emerald-300 transition-colors">
+                              <div className="font-bold text-white group-hover:text-[#93b4ff] transition-colors">
                                 {clientName}
                               </div>
                               <div className="text-[11px] text-slate-400 font-mono flex items-center gap-1.5 mt-0.5">
@@ -721,7 +721,7 @@ export default function AdminInquiriesPage() {
                             {/* Assigned To */}
                             <td className="p-4 text-slate-300 text-[11px]">
                               {q.assignedTo && q.assignedTo !== "Unassigned" ? (
-                                <span className="text-emerald-400 font-medium">
+                                <span className="text-[#6382ff] font-medium">
                                   {q.assignedTo.split(" ")[0]}
                                 </span>
                               ) : (
@@ -757,7 +757,7 @@ export default function AdminInquiriesPage() {
                                     href={`https://wa.me/${clientPhone.replace(/[^0-9]/g, "")}`}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 transition-colors"
+                                    className="p-1.5 rounded-lg bg-[#3452ff]/15 text-[#6382ff] hover:bg-[#3452ff] hover:text-white transition-colors"
                                     title="Instant WhatsApp"
                                   >
                                     <MessageSquare size={14} />
@@ -813,7 +813,7 @@ export default function AdminInquiriesPage() {
                       <button
                         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                         disabled={currentPage === 1}
-                        className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 disabled:opacity-30 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#07090f] border border-slate-800 hover:border-slate-700 disabled:opacity-30 cursor-pointer"
                       >
                         Previous
                       </button>
@@ -823,7 +823,7 @@ export default function AdminInquiriesPage() {
                       <button
                         onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                         disabled={currentPage === totalPages}
-                        className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 disabled:opacity-30 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#07090f] border border-slate-800 hover:border-slate-700 disabled:opacity-30 cursor-pointer"
                       >
                         Next
                       </button>
@@ -837,12 +837,12 @@ export default function AdminInquiriesPage() {
 
         {/* ================= QUERY DETAIL & EDIT MODAL ================= */}
         {selectedQuery && (
-          <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
+          <div className="fixed inset-0 bg-[#07090f]/80 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
             <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl space-y-6 my-8">
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-800">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-400 text-[10px] font-mono font-bold uppercase mb-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#3452ff]/15 border border-[#6382ff]/35 text-[#6382ff] text-[10px] font-mono font-bold uppercase mb-1">
                     <span>Query ID: {selectedQuery._id.slice(-6)}</span>
                   </div>
                   <h3 className="text-xl font-black text-white">
@@ -858,11 +858,11 @@ export default function AdminInquiriesPage() {
               </div>
 
               {/* Client Contact Quick Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#07090f] border border-slate-800 text-xs">
                 <div>
                   <span className="text-[10px] text-slate-500 uppercase font-mono font-bold">Email</span>
                   <div className="font-mono text-slate-200 truncate">
-                    <a href={`mailto:${selectedQuery.email}`} className="hover:text-emerald-400 underline">
+                    <a href={`mailto:${selectedQuery.email}`} className="hover:text-[#6382ff] underline">
                       {selectedQuery.email}
                     </a>
                   </div>
@@ -870,7 +870,7 @@ export default function AdminInquiriesPage() {
                 <div>
                   <span className="text-[10px] text-slate-500 uppercase font-mono font-bold">Phone</span>
                   <div className="font-mono text-slate-200">
-                    <a href={`tel:${selectedQuery.phone}`} className="hover:text-emerald-400 underline">
+                    <a href={`tel:${selectedQuery.phone}`} className="hover:text-[#6382ff] underline">
                       {selectedQuery.phone}
                     </a>
                   </div>
@@ -886,7 +886,7 @@ export default function AdminInquiriesPage() {
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                   Client Requirement / Message
                 </label>
-                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-200 leading-relaxed font-mono whitespace-pre-wrap max-h-40 overflow-y-auto">
+                <div className="p-4 rounded-xl bg-[#07090f]/80 border border-slate-800 text-xs text-slate-200 leading-relaxed font-mono whitespace-pre-wrap max-h-40 overflow-y-auto">
                   {selectedQuery.message || selectedQuery.coverLetter || "No specific requirement message provided."}
                 </div>
               </div>
@@ -901,11 +901,11 @@ export default function AdminInquiriesPage() {
                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">
                       Campaign &amp; UTM Attribution
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px]">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-[#07090f]/80 border border-slate-800 text-[11px]">
                       {selectedQuery.utm_source && (
                         <div>
                           <span className="text-[10px] text-slate-500 uppercase font-mono block">utm_source</span>
-                          <span className="font-mono font-bold text-emerald-400">{selectedQuery.utm_source}</span>
+                          <span className="font-mono font-bold text-[#6382ff]">{selectedQuery.utm_source}</span>
                         </div>
                       )}
                       {selectedQuery.utm_medium && (
@@ -952,7 +952,7 @@ export default function AdminInquiriesPage() {
                   <select
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-emerald-500 cursor-pointer"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-[#3452ff] cursor-pointer"
                   >
                     {STATUS_OPTIONS.map((st) => (
                       <option key={st} value={st}>
@@ -970,7 +970,7 @@ export default function AdminInquiriesPage() {
                   <select
                     value={editPriority}
                     onChange={(e) => setEditPriority(e.target.value as any)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-emerald-500 cursor-pointer"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-[#3452ff] cursor-pointer"
                   >
                     {PRIORITY_OPTIONS.map((pr) => (
                       <option key={pr} value={pr}>
@@ -988,7 +988,7 @@ export default function AdminInquiriesPage() {
                   <select
                     value={editAssignedTo}
                     onChange={(e) => setEditAssignedTo(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-emerald-500 cursor-pointer"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-[#3452ff] cursor-pointer"
                   >
                     {SALES_REPRESENTATIVES.map((rep) => (
                       <option key={rep} value={rep}>
@@ -1007,7 +1007,7 @@ export default function AdminInquiriesPage() {
                     type="date"
                     value={editFollowUpDate}
                     onChange={(e) => setEditFollowUpDate(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-emerald-500 cursor-pointer"
+                    className="w-full bg-[#07090f] border border-slate-800 rounded-xl py-2.5 px-3 text-xs font-bold text-white outline-none focus:border-[#3452ff] cursor-pointer"
                   />
                 </div>
               </div>
@@ -1018,7 +1018,7 @@ export default function AdminInquiriesPage() {
                   type="button"
                   onClick={handleSaveDetails}
                   disabled={isSavingDetails}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/50 transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white font-bold text-xs shadow-lg shadow-[#3452ff]/30 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSavingDetails ? "Saving..." : "Save Pipeline Updates"}
                 </button>
@@ -1027,7 +1027,7 @@ export default function AdminInquiriesPage() {
               {/* Internal Notes Timeline */}
               <div className="pt-4 border-t border-slate-800 space-y-3">
                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
-                  <MessageSquare size={13} className="text-emerald-400" />
+                  <MessageSquare size={13} className="text-[#6382ff]" />
                   <span>Internal Sales Follow-Up Notes</span>
                 </label>
 
@@ -1037,10 +1037,10 @@ export default function AdminInquiriesPage() {
                     selectedQuery.internalNotes.map((noteItem, nIdx) => (
                       <div
                         key={nIdx}
-                        className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-xs space-y-1"
+                        className="p-3 rounded-xl bg-[#07090f] border border-slate-800/80 text-xs space-y-1"
                       >
                         <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
-                          <span className="font-bold text-emerald-400">{noteItem.author}</span>
+                          <span className="font-bold text-[#6382ff]">{noteItem.author}</span>
                           <span>{new Date(noteItem.createdAt).toLocaleString()}</span>
                         </div>
                         <p className="text-slate-200">{noteItem.note}</p>
@@ -1061,7 +1061,7 @@ export default function AdminInquiriesPage() {
                     value={newNoteText}
                     onChange={(e) => setNewNoteText(e.target.value)}
                     placeholder="Log a client call, quotation status, or meeting note..."
-                    className="flex-1 bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-xs text-white outline-none focus:border-emerald-500"
+                    className="flex-1 bg-[#07090f] border border-slate-800 rounded-xl py-2 px-3 text-xs text-white outline-none focus:border-[#3452ff]"
                   />
                   <button
                     type="submit"

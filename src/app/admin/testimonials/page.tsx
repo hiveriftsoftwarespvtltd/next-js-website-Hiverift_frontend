@@ -245,7 +245,7 @@ export default function AdminTestimonialsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/30">
                     Live Carousel Engine
                   </span>
                   <span className="text-xs text-slate-500">Google Business Verified</span>
@@ -273,7 +273,7 @@ export default function AdminTestimonialsPage() {
 
                 <button
                   onClick={handleOpenCreate}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs font-bold transition-all shadow-md shadow-emerald-500/20 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold transition-all shadow-md shadow-[#3452ff]/20 cursor-pointer"
                 >
                   <Plus size={15} />
                   <span>Add Real Google Review</span>
@@ -297,10 +297,10 @@ export default function AdminTestimonialsPage() {
               <div className="p-4 rounded-2xl bg-[#0c1220] border border-slate-800 shadow-sm flex items-center justify-between">
                 <div>
                   <div className="text-xs text-slate-400 font-medium">Active on Carousel</div>
-                  <div className="text-2xl font-black text-emerald-400 mt-1">{publishedCount}</div>
+                  <div className="text-2xl font-black text-[#6382ff] mt-1">{publishedCount}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">Live on homepage</div>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <div className="w-11 h-11 rounded-xl bg-[#3452ff]/15 border border-[#6382ff]/30 flex items-center justify-center text-[#6382ff]">
                   <Eye size={20} />
                 </div>
               </div>
@@ -322,7 +322,7 @@ export default function AdminTestimonialsPage() {
                   <div className="text-xs font-bold text-slate-200 mt-1 truncate max-w-[150px]">
                     share.google/...
                   </div>
-                  <div className="text-[11px] text-emerald-400 mt-0.5 flex items-center gap-1">
+                  <div className="text-[11px] text-[#6382ff] mt-0.5 flex items-center gap-1">
                     <CheckCircle2 size={11} /> Verified Listing
                   </div>
                 </div>
@@ -341,7 +341,7 @@ export default function AdminTestimonialsPage() {
                   placeholder="Search reviews by name, company, text..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#3452ff]"
                 />
               </div>
 
@@ -352,7 +352,7 @@ export default function AdminTestimonialsPage() {
                     onClick={() => setStatusFilter("all")}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                       statusFilter === "all"
-                        ? "bg-emerald-500 text-white shadow-xs"
+                        ? "bg-[#3452ff] text-white shadow-xs"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -362,7 +362,7 @@ export default function AdminTestimonialsPage() {
                     onClick={() => setStatusFilter("published")}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                       statusFilter === "published"
-                        ? "bg-emerald-500 text-white shadow-xs"
+                        ? "bg-[#3452ff] text-white shadow-xs"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -372,7 +372,7 @@ export default function AdminTestimonialsPage() {
                     onClick={() => setStatusFilter("hidden")}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                       statusFilter === "hidden"
-                        ? "bg-emerald-500 text-white shadow-xs"
+                        ? "bg-[#3452ff] text-white shadow-xs"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -386,7 +386,7 @@ export default function AdminTestimonialsPage() {
                   onChange={(e) =>
                     setRatingFilter(e.target.value === "all" ? "all" : Number(e.target.value))
                   }
-                  className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-emerald-500"
+                  className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-[#3452ff]"
                 >
                   <option value="all">All Stars</option>
                   <option value="5">5 Stars only</option>
@@ -407,7 +407,7 @@ export default function AdminTestimonialsPage() {
             {/* Reviews List / Table */}
             {loading ? (
               <div className="p-12 text-center text-slate-400 bg-[#0c1220] rounded-2xl border border-slate-800">
-                <RefreshCw size={24} className="animate-spin mx-auto mb-2 text-emerald-400" />
+                <RefreshCw size={24} className="animate-spin mx-auto mb-2 text-[#6382ff]" />
                 <p className="text-sm">Loading reviews from database...</p>
               </div>
             ) : filteredReviews.length === 0 ? (
@@ -426,7 +426,7 @@ export default function AdminTestimonialsPage() {
                 {reviews.length === 0 && (
                   <button
                     onClick={handleOpenCreate}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold transition-all shadow-md cursor-pointer"
                   >
                     <Plus size={15} />
                     <span>Add First Real Review</span>
@@ -454,7 +454,7 @@ export default function AdminTestimonialsPage() {
                             onClick={() => handleToggle(rev._id)}
                             className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
                               rev.isPublished
-                                ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                                ? "bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/30"
                                 : "bg-slate-800 text-slate-400 border border-slate-700"
                             }`}
                             title="Toggle Live Website Visibility"
@@ -468,7 +468,7 @@ export default function AdminTestimonialsPage() {
                       </div>
 
                       {/* Service Tag */}
-                      <div className="inline-block px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                      <div className="inline-block px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-bold text-[#6382ff] uppercase tracking-wider mb-2">
                         {rev.service || "Website Engineering"}
                       </div>
 
@@ -483,7 +483,7 @@ export default function AdminTestimonialsPage() {
                       <div className="flex items-center gap-2.5">
                         <div
                           className={`w-9 h-9 rounded-full ${
-                            rev.avatarBg || "bg-emerald-600"
+                            rev.avatarBg || "bg-[#3452ff]"
                           } text-white font-black text-xs flex items-center justify-center shrink-0 shadow-sm`}
                         >
                           {rev.name.charAt(0)}
@@ -491,7 +491,7 @@ export default function AdminTestimonialsPage() {
                         <div className="min-w-0">
                           <div className="font-bold text-white text-xs truncate flex items-center gap-1">
                             <span>{rev.name}</span>
-                            <CheckCircle2 size={11} className="text-emerald-400 shrink-0" />
+                            <CheckCircle2 size={11} className="text-[#6382ff] shrink-0" />
                           </div>
                           <div className="text-[10px] text-slate-400 truncate">
                             {rev.role} • {rev.company}
@@ -539,7 +539,7 @@ export default function AdminTestimonialsPage() {
               </button>
 
               <div className="mb-5">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#3452ff]/15 text-[#6382ff] border border-[#6382ff]/30">
                   {modalMode === "create" ? "Add Real Review" : "Edit Review"}
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">
@@ -560,7 +560,7 @@ export default function AdminTestimonialsPage() {
               )}
 
               {successMsg && (
-                <div className="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+                <div className="mb-4 p-3 rounded-xl bg-[#3452ff]/15 border border-[#6382ff]/30 text-[#6382ff] text-xs flex items-center gap-2">
                   <CheckCircle2 size={15} />
                   <span>{successMsg}</span>
                 </div>
@@ -579,7 +579,7 @@ export default function AdminTestimonialsPage() {
                       placeholder="e.g., Rajesh Sharma"
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
 
@@ -623,7 +623,7 @@ export default function AdminTestimonialsPage() {
                       placeholder="e.g., Managing Director / Founder"
                       value={formRole}
                       onChange={(e) => setFormRole(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
 
@@ -636,7 +636,7 @@ export default function AdminTestimonialsPage() {
                       placeholder="e.g., Apex Infra Projects"
                       value={formCompany}
                       onChange={(e) => setFormCompany(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
                 </div>
@@ -652,7 +652,7 @@ export default function AdminTestimonialsPage() {
                       placeholder="e.g., Dwarka, New Delhi"
                       value={formLocation}
                       onChange={(e) => setFormLocation(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
 
@@ -665,7 +665,7 @@ export default function AdminTestimonialsPage() {
                       placeholder="e.g., Corporate Website & SEO"
                       value={formService}
                       onChange={(e) => setFormService(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
                 </div>
@@ -681,7 +681,7 @@ export default function AdminTestimonialsPage() {
                     placeholder="Paste the exact real-time review text from Google Maps / Google Business Profile..."
                     value={formText}
                     onChange={(e) => setFormText(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                   />
                 </div>
 
@@ -696,7 +696,7 @@ export default function AdminTestimonialsPage() {
                       placeholder="e.g., 2 weeks ago / 1 month ago"
                       value={formTimeAgo}
                       onChange={(e) => setFormTimeAgo(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     />
                   </div>
 
@@ -707,7 +707,7 @@ export default function AdminTestimonialsPage() {
                     <select
                       value={formBadge}
                       onChange={(e) => setFormBadge(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-[#3452ff]"
                     >
                       <option value="Verified Client">Verified Client</option>
                       <option value="Local Guide">Local Guide</option>
@@ -724,7 +724,7 @@ export default function AdminTestimonialsPage() {
                     id="isPublished"
                     checked={formIsPublished}
                     onChange={(e) => setFormIsPublished(e.target.checked)}
-                    className="w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 cursor-pointer"
+                    className="w-4 h-4 rounded text-[#3452ff] bg-slate-800 border-slate-700 cursor-pointer"
                   />
                   <label htmlFor="isPublished" className="text-xs text-slate-300 cursor-pointer">
                     <span className="font-bold text-white">Publish to Homepage Carousel</span>
@@ -746,7 +746,7 @@ export default function AdminTestimonialsPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs font-bold transition-all shadow-md disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#3452ff] hover:bg-[#2440eb] text-white text-xs font-bold transition-all shadow-md disabled:opacity-50 cursor-pointer"
                   >
                     {submitting && <RefreshCw size={14} className="animate-spin" />}
                     <span>{modalMode === "create" ? "Add to Website" : "Save Changes"}</span>

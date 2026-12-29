@@ -149,8 +149,8 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
     },
     Admin: {
       label: "Administrator",
-      badgeClass: "bg-emerald-950/80 border-emerald-800 text-emerald-400",
-      avatarClass: "bg-emerald-500 text-slate-950",
+      badgeClass: "bg-[#3452ff]/15 border-[#6382ff]/35 text-[#c7d5ff]",
+      avatarClass: "bg-[#3452ff] text-white",
     },
     Sales: {
       label: "Sales Team",
@@ -178,7 +178,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
 
       {/* Sidebar Container */}
       <aside
-        className={`w-64 bg-slate-900 text-slate-300 h-screen flex flex-col justify-between p-4 fixed left-0 top-0 bottom-0 z-50 border-r border-slate-800 transition-transform duration-300 ease-in-out overflow-y-auto ${
+        className={`w-64 bg-[#0b0f19] text-slate-300 h-screen flex flex-col justify-between p-4 fixed left-0 top-0 bottom-0 z-50 border-r border-white/10 transition-transform duration-300 ease-in-out overflow-y-auto ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
@@ -186,11 +186,11 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
           {/* Brand Header */}
           <div className="flex items-center justify-between px-2 py-2">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-black flex items-center justify-center shadow-lg shadow-emerald-900/50">
+              <div className="w-10 h-10 rounded-xl bg-[#3452ff] text-white font-black flex items-center justify-center shadow-[0_8px_24px_rgba(52,82,255,0.35)]">
                 H
               </div>
               <div>
-                <h1 className="font-black text-white text-lg tracking-tight">HiveRift</h1>
+                <h1 className="font-bold text-white text-lg tracking-tight">HiveRift</h1>
                 <span
                   className={`text-[10px] font-bold uppercase tracking-wider border px-2 py-0.5 rounded-full ${currentRoleStyle.badgeClass}`}
                 >
@@ -203,7 +203,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
             {onClose && (
               <button
                 onClick={onClose}
-                className="lg:hidden p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                className="lg:hidden p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -212,7 +212,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
 
           {/* Navigation Links */}
           <nav className="space-y-1">
-            <div className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2">
+            <div className="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
               Management Modules
             </div>
 
@@ -226,10 +226,10 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
                   href={item.href}
                   onClick={onClose}
                   target={item.external ? "_blank" : undefined}
-                  className={`flex items-center justify-between px-3.5 py-3 rounded-xl font-bold text-xs transition-all ${
+                  className={`flex items-center justify-between px-3.5 py-3 rounded-xl font-semibold text-xs transition-all ${
                     isActive
-                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-900/40"
-                      : "hover:bg-slate-800/80 text-slate-400 hover:text-white"
+                      ? "bg-[#3452ff] text-white shadow-[0_8px_24px_rgba(52,82,255,0.32)]"
+                      : "hover:bg-white/[0.06] text-slate-400 hover:text-white"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -238,7 +238,13 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
                   </div>
                   <div className="flex items-center gap-1.5">
                     {item.badge && (
-                      <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] font-mono text-emerald-400">
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono ${
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-white/[0.06] text-[#c7d5ff]"
+                        }`}
+                      >
                         {item.badge}
                       </span>
                     )}
