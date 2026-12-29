@@ -9,6 +9,7 @@ import { LOCATIONS_DATA } from "@/app/data/locationsData";
 import { portfolioProjects } from "@/app/data/portfolioProjects";
 import { getAllRealEstateKeywordSlugs } from "@/app/data/realEstateKeywordsData";
 import { API_BASE_URL } from "@/app/config/api.config";
+import { IS_STAGING } from "@/app/utils/seo";
 
 const OBJECT_ID_OR_NUMERIC_REGEX = /^([a-f0-9]{24}|\d+)$/i;
 
@@ -59,6 +60,10 @@ async function fetchLiveBlogSitemapEntries(baseUrl: string): Promise<MetadataRou
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (IS_STAGING) {
+    return [];
+  }
+
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const baseUrl = (
     envUrl && !envUrl.includes("localhost") && !envUrl.includes("127.0.0.1")
@@ -86,14 +91,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/case-studies",
     "/careers",
     "/contact",
+    "/pricing-calculator",
     "/locations",
     "/blog",
+    "/privacy",
+    "/terms",
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "daily" : "weekly",
+    changeFrequency: route === "" ? "daily" : ["/privacy", "/terms"].includes(route) ? "yearly" : "weekly",
     priority: route === "" ? 1.0 : [
       "/website-development-company-in-dwarka",
       "/services",
@@ -106,35 +113,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/solutions",
     ].includes(route)
       ? 0.9
-      : 0.8,
+      : ["/privacy", "/terms"].includes(route)
+        ? 0.3
+        : 0.8,
   }));
 
   const industryLandingEntries: MetadataRoute.Sitemap = Object.keys(FULL_INDUSTRIES_DATA)
     .filter((industryId) => industryId !== "real-estate")
     .map((industryId) => ({
       url: `${baseUrl}/industries/${industryId}`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.85,
     }));
 
-  const locationEntries: MetadataRoute.Sitemap = LOCATIONS_DATA.map((loc) => ({
-    url: `${baseUrl}/locations/${loc.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
+  const locationEntries: MetadataRoute.Sitemap = LOCATIONS_DATA
+    .filter((loc) => loc.slug !== "website-development-company-in-dwarka")
+    .map((loc) => ({
+      url: `${baseUrl}/locations/${loc.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    }));
 
   const realEstateEntries: MetadataRoute.Sitemap = getAllRealEstateKeywordSlugs().map((slug) => ({
     url: `${baseUrl}/industries/real-estate/${slug}`,
-    lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 0.85,
   }));
 
   const industryKeywordEntries: MetadataRoute.Sitemap = getAllIndustryKeywordParams().map(({ industryId, slug }) => ({
     url: `${baseUrl}/industries/${industryId}/${slug}`,
-    lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 0.85,
   }));
@@ -143,7 +150,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const caseStudyEntries: MetadataRoute.Sitemap = portfolioProjects.map((project) => ({
     url: `${baseUrl}/case-studies/${project.id}`,
-    lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

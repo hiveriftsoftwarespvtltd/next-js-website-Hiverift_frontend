@@ -85,10 +85,10 @@ async def stream_safe_inference(prompt: str):
       
       {/* 1. Responsive Technical Authority Pill Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 px-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 shadow-sm text-xs font-bold text-white">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-[#6382ff]/40 shadow-sm text-xs font-bold text-white">
+          <span className="w-2 h-2 rounded-full bg-[#6382ff] animate-pulse shrink-0" />
           <span>Production LLMs & Fine-Tuned Models</span>
-          <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
+          <span className="text-[10px] text-[#93c5fd] font-mono bg-[#3452ff]/15 px-1.5 py-0.5 rounded border border-[#6382ff]/35">
             18ms TTFT
           </span>
         </div>
@@ -99,8 +99,8 @@ async def stream_safe_inference(prompt: str):
         </div>
 
         <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 shadow-sm text-xs font-bold text-slate-300">
-          <ShieldCheck size={13} className="text-emerald-400" />
-          <span>99.8% F1 Accuracy Guarantee</span>
+          <ShieldCheck size={13} className="text-[#93c5fd]" />
+          <span>Evaluation-Benchmarked Accuracy</span>
         </div>
       </div>
 
@@ -113,7 +113,7 @@ async def stream_safe_inference(prompt: str):
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-rose-500/80" />
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            <div className="w-3 h-3 rounded-full bg-[#6382ff]/85" />
             <span className="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline-block">
               model.engine // vLLM Tensor Parallel 2x H100
             </span>
@@ -123,7 +123,7 @@ async def stream_safe_inference(prompt: str):
             <button
               onClick={() => setActiveTab("inference")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "inference" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "inference" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Bot size={13} />
@@ -132,7 +132,7 @@ async def stream_safe_inference(prompt: str):
             <button
               onClick={() => setActiveTab("code")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "code" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "code" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Code2 size={13} />
@@ -141,7 +141,7 @@ async def stream_safe_inference(prompt: str):
             <button
               onClick={() => setActiveTab("metrics")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "metrics" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "metrics" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Activity size={13} />
@@ -149,8 +149,8 @@ async def stream_safe_inference(prompt: str):
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-2 text-[11px] font-mono text-[#93c5fd]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff] animate-pulse" />
             <span>142 tokens/sec</span>
           </div>
 
@@ -170,7 +170,7 @@ async def stream_safe_inference(prompt: str):
                     onClick={() => { setSelectedPrompt("contract"); setInferredTokens(""); }}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all ${
                       selectedPrompt === "contract"
-                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                        ? "bg-[#3452ff]/20 text-[#c7d5ff] border border-[#6382ff]/40"
                         : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
                     }`}
                   >
@@ -192,7 +192,7 @@ async def stream_safe_inference(prompt: str):
                     onClick={() => { setSelectedPrompt("churn"); setInferredTokens(""); }}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all ${
                       selectedPrompt === "churn"
-                        ? "bg-teal-500/20 text-teal-300 border border-teal-500/40"
+                        ? "bg-indigo-500/20 text-indigo-200 border border-indigo-400/40"
                         : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
                     }`}
                   >
@@ -203,7 +203,7 @@ async def stream_safe_inference(prompt: str):
                 <button
                   onClick={handleRunInference}
                   disabled={isInferring}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#3452ff] to-indigo-600 hover:from-[#2440eb] hover:to-indigo-500 text-white font-black text-xs transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                 >
                   {isInferring ? <RotateCw size={13} className="animate-spin" /> : <Play size={13} />}
                   <span>Run Model Inference</span>
@@ -218,20 +218,20 @@ async def stream_safe_inference(prompt: str):
                   <div>
                     <div className="flex items-center justify-between text-[11px] pb-2 border-b border-slate-800 text-slate-400 mb-3">
                       <span className="flex items-center gap-1.5">
-                        <Terminal size={12} className="text-emerald-400" />
+                        <Terminal size={12} className="text-[#93c5fd]" />
                         Prompt: {selectedPrompt.toUpperCase()}
                       </span>
-                      <span className="text-emerald-400 font-bold">18ms Time-To-First-Token</span>
+                      <span className="text-[#93c5fd] font-bold">18ms Time-To-First-Token</span>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-emerald-300/90 leading-relaxed min-h-[80px]">
+                    <p className="text-xs sm:text-sm text-[#c7d5ff] leading-relaxed min-h-[80px]">
                       {inferredTokens || sampleResponses[selectedPrompt]}
-                      {isInferring && <span className="inline-block w-2 h-4 bg-emerald-400 ml-1 animate-pulse" />}
+                      {isInferring && <span className="inline-block w-2 h-4 bg-[#6382ff] ml-1 animate-pulse" />}
                     </p>
                   </div>
 
                   <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                    <span>Guardrails: <strong className="text-emerald-400">PII Redacted</strong></span>
+                    <span>Guardrails: <strong className="text-[#93c5fd]">PII Redacted</strong></span>
                     <span>Hallucination Risk: <strong className="text-cyan-400">0.01%</strong></span>
                   </div>
                 </div>
@@ -245,7 +245,7 @@ async def stream_safe_inference(prompt: str):
                     <div className="space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Serving Engine</span>
-                        <span className="font-mono text-emerald-400 font-bold">vLLM PagedAttn</span>
+                        <span className="font-mono text-[#93c5fd] font-bold">vLLM PagedAttn</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Quantization</span>
@@ -253,7 +253,7 @@ async def stream_safe_inference(prompt: str):
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">F1 Accuracy</span>
-                        <span className="font-mono text-teal-400 font-bold">99.8%</span>
+                        <span className="font-mono text-indigo-300 font-bold">99.8%</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">GPU Cluster</span>
@@ -262,7 +262,7 @@ async def stream_safe_inference(prompt: str):
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-800 text-[10px] text-emerald-400 font-semibold flex items-center gap-1.5">
+                  <div className="pt-3 border-t border-slate-800 text-[10px] text-[#93c5fd] font-semibold flex items-center gap-1.5">
                     <CheckCircle2 size={13} className="shrink-0" />
                     <span>Private VPC Hosted</span>
                   </div>
@@ -277,7 +277,7 @@ async def stream_safe_inference(prompt: str):
           {activeTab === "code" && (
             <div className="w-full max-w-2xl bg-slate-950 rounded-2xl border border-slate-800 p-4 sm:p-6 font-mono text-xs text-slate-300">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-                <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className="text-[#93c5fd] font-bold flex items-center gap-1.5">
                   <Code2 size={14} />
                   serving/vllm_engine.py
                 </span>
@@ -285,7 +285,7 @@ async def stream_safe_inference(prompt: str):
                   onClick={handleCopy}
                   className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] flex items-center gap-1 transition-colors"
                 >
-                  {copiedCode ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedCode ? <Check size={12} className="text-[#93c5fd]" /> : <Copy size={12} />}
                   <span>{copiedCode ? "Copied" : "Copy Source"}</span>
                 </button>
               </div>
@@ -312,7 +312,7 @@ async def stream_safe_inference(prompt: str):
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="99.8, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -324,7 +324,7 @@ async def stream_safe_inference(prompt: str):
                     <span className="absolute font-mono font-black text-white text-base">99.8%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">F1 Precision</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Benchmark Verified</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">Benchmark Verified</span>
                 </div>
 
                 {/* 2. TTFT */}
@@ -366,7 +366,7 @@ async def stream_safe_inference(prompt: str):
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="64, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -378,7 +378,7 @@ async def stream_safe_inference(prompt: str):
                     <span className="absolute font-mono font-black text-white text-base">-64%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">GPU Cost</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">AWQ Quantization</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">AWQ Quantization</span>
                 </div>
 
                 {/* 4. Hallucination */}
@@ -393,7 +393,7 @@ async def stream_safe_inference(prompt: str):
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-teal-400"
+                        className="text-indigo-300"
                         strokeDasharray="100, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -405,7 +405,7 @@ async def stream_safe_inference(prompt: str):
                     <span className="absolute font-mono font-black text-white text-base">0.01%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Hallucinations</span>
-                  <span className="text-[10px] text-teal-400 font-mono">Strict RAG Guardrails</span>
+                  <span className="text-[10px] text-indigo-300 font-mono">Strict RAG Guardrails</span>
                 </div>
 
               </div>

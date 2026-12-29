@@ -289,7 +289,7 @@ export function Hero() {
                   <span className="text-slate-300 hidden sm:inline">|</span>
                   <span className="text-slate-700 hidden sm:inline flex items-center gap-1 font-bold">
                     <Check size={13} strokeWidth={2.5} className="text-emerald-600" />
-                    <span>1000+ Projects Delivered</span>
+                    <span>500+ Projects Delivered</span>
                   </span>
                 </div>
               </div>

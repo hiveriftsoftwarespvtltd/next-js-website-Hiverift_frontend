@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import BlogContent from "./BlogContent";
 import { createBreadcrumbSchema } from "@/app/config/schema";
 import { getBlogsFromApi } from "@/app/actions/adminActions";
+import { IS_STAGING, STAGING_ROBOTS_META } from "@/app/utils/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ searchParams }: BlogHubProps): Promise<
 
   return {
     title: currentPage > 1
-      ? `Engineering Insights & Growth Playbooks — Page ${currentPage} | HiveRift`
+      ? `Engineering Insights & Growth Playbooks - Page ${currentPage} | HiveRift`
       : "Engineering Insights, Architecture & Growth Playbooks | HiveRift",
     description:
       "Technical SEO, Next.js, eCommerce, AI, and app architecture insights from HiveRift's engineering team.",
@@ -44,9 +45,11 @@ export async function generateMetadata({ searchParams }: BlogHubProps): Promise<
     alternates: {
       canonical: canonicalUrl,
     },
-    robots: query
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+    robots: IS_STAGING
+      ? STAGING_ROBOTS_META
+      : query
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
   };
 }
 

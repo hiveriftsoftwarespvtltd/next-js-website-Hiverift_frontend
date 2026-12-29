@@ -24,7 +24,7 @@ const reasons = [
   {
     icon: Cpu,
     title: "Modern Technology",
-    desc: "We leverage fast, modern stacks—Next.js, React, Node.js, Flutter, AWS—ensuring longevity and peak performance."
+    desc: "We leverage fast, modern stacks (Next.js, React, Node.js, Flutter, AWS) for longevity and peak performance."
   },
   {
     icon: ShieldCheck,

@@ -108,7 +108,7 @@ const REAL_TIME_TESTIMONIALS: GoogleReview[] = [
     service: "Fintech Dashboard & API",
     avatarBg: "bg-indigo-600",
     badge: "Verified Client",
-    text: "Zero bloated agency layers — you speak directly to senior engineers. They built our customer verification onboarding workflow and secured AWS infrastructure. Clean documentation, 100% source code handover, and flawless execution. Outstanding team.",
+    text: "Zero bloated agency layers: you speak directly to senior engineers. They built our customer verification onboarding workflow and secured AWS infrastructure. Clean documentation, 100% source code handover, and flawless execution. Outstanding team.",
   },
 ];
 

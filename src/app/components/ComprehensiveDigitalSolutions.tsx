@@ -20,7 +20,7 @@ const solutions = [
   {
     icon: Code,
     title: "Web Development",
-    description: "Custom web applications built with cutting-edge technologies for scalability and performance.",
+    description: "Custom web applications built with modern technologies for scalability and performance.",
     features: ["React & Next.js", "Progressive Web Apps", "E-Commerce Platforms"],
     image: "https://images.unsplash.com/photo-1540397106260-e24a507a08ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWIlMjBkZXZlbG9wbWVudCUyMGNvZGluZyUyMGxhcHRvcHxlbnwxfHx8fDE3NzA4NTA2NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
   },

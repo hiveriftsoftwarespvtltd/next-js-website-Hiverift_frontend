@@ -1,34 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
   Globe,
   Smartphone,
   Code,
   Brain,
-  Database,
   TrendingUp,
   ShoppingCart,
   Palette,
   Cloud,
   CheckCircle2,
-  ShieldCheck,
-  Zap,
   Layers,
-  Cpu,
   Crosshair
 } from "lucide-react";
-import { Header } from "@/app/components/Header";
-import { Footer } from "@/app/components/Footer";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import Link from "next/link";
-import { ServiceTechCanvas } from "./components/shared/ServiceTechCanvas";
-import { ServiceArchitectureBenchmark } from "./components/shared/ServiceArchitectureBenchmark";
+import { ServiceDetailShell } from "@/app/components/service/ServiceDetailShell";
+import { ServiceReferenceHero } from "@/app/components/service/ServiceReferenceHero";
+import { ServiceProductVideoBand } from "@/app/components/service/ServiceProductVideoBand";
+import { TechLogoPill } from "@/app/components/ui/TechLogoPill";
 import { ServiceProcessTimeline } from "./components/shared/ServiceProcessTimeline";
-import { ServiceLiveTerminal } from "./components/shared/ServiceLiveTerminal";
-import { ServiceScopeEstimator } from "./components/shared/ServiceScopeEstimator";
 import { ServiceProjectBriefForm } from "./components/shared/ServiceProjectBriefForm";
 import { ServiceFaqAccordion } from "./components/shared/ServiceFaqAccordion";
 import { ServicesHeroShowcase } from "./components/ServicesHeroShowcase";
@@ -71,7 +64,7 @@ const servicesData = [
     techStack: ["Flutter 3.24", "React Native", "Swift / SwiftUI", "Kotlin"],
     deliverables: [
       "Single codebase for native iOS & Android release",
-      "100% first-pass App Store & Google Play approval",
+      "App Store & Google Play release readiness and QA",
       "Offline-first encrypted SQLite database synchronization"
     ],
     href: "/services/mobile-development"
@@ -174,7 +167,7 @@ const comparisons = [
     },
     hiverift: {
       score: "Unified Engineering Partner",
-      status: "Seamless Cross-Discipline Team",
+      status: "Smooth Cross-Discipline Team",
       desc: "Designers, software architects, DevOps engineers, and growth marketers collaborate within a single agile team with unified accountability."
     }
   },
@@ -264,7 +257,7 @@ const processSteps = [
     step: "06",
     title: "Production Cutover & Growth Retainer",
     timeline: "Week 12+",
-    desc: "Seamless live deployment with zero downtime, complete source code repository transfer, and optional ongoing growth & 24/7 SRE support.",
+    desc: "Smooth live deployment with zero downtime, complete source code repository transfer, and optional ongoing growth & 24/7 SRE support.",
     tools: ["Production DNS", "GitHub IP Transfer", "24/7 SRE"],
     deliverables: ["100% IP & Repo Transfer", "Live Production Deployment", "Dedicated Engineering SLA"]
   }
@@ -283,7 +276,7 @@ const terminalLogs = [
 
 const terminalSpecs = [
   { label: "Engineering Scope", val: "9 Integrated Disciplines", status: "Full Lifecycle" },
-  { label: "Global Delivery", val: "100% On-Time SLA", status: "Sprint Guaranteed" },
+  { label: "Global Delivery", val: "Milestone-Based SLA", status: "Sprint Tracked" },
   { label: "Performance", val: "< 0.4s Global Edge", status: "Sub-Second" },
   { label: "IP Ownership", val: "100% Source Code", status: "Zero Lock-In" }
 ];
@@ -331,7 +324,7 @@ const estimatorAddons = [
 const faqs = [
   {
     question: "Why should we work with a full-spectrum digital partner instead of multiple agencies?",
-    answer: "Managing separate agencies for design, frontend development, backend APIs, DevOps, and marketing creates massive finger-pointing, slow iteration velocity, and broken technical handoffs. HiveRift operates as a unified engineering partner where software architects, designers, cloud engineers, and growth marketers work together from day one, guaranteeing cohesion and speed."
+    answer: "Managing separate agencies for design, frontend development, backend APIs, DevOps, and marketing creates finger-pointing, slow iteration velocity, and broken technical handoffs. HiveRift operates as a unified engineering partner where software architects, designers, cloud engineers, and growth marketers work together from day one for stronger cohesion and faster delivery."
   },
   {
     question: "How do you ensure projects are delivered on time and within budget?",
@@ -359,98 +352,69 @@ export default function ServicesContent() {
     : servicesData.filter((s) => s.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-emerald-500 selection:text-white">
-      <Header />
-
+    <ServiceDetailShell>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-[#f4fcf7] via-white to-white border-b border-emerald-100">
-        <ServiceTechCanvas mode="services" />
-
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 text-center">
-          
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-100/90 border border-emerald-300 rounded-full mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]" />
-            </span>
-            <span className="text-xs font-bold text-[#15803d] uppercase tracking-wider">
-              Full-Spectrum Enterprise Digital Capabilities
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.12] max-w-5xl mx-auto">
-            Digital Engineering Services Built for{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-indigo-600">
-              Velocity, Resilience & Scale
-            </span>
-          </h1>
-
-          <p className="mt-6 text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal">
-            From sub-second Next.js web applications and 60fps native mobile apps to private fine-tuned AI models and Kubernetes cloud infrastructure, we engineer mission-critical digital systems that scale businesses.
-          </p>
-
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => {
-                const el = document.getElementById("project-brief-form");
-                el?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5"
-            >
-              <span>Explore Custom Engagement</span>
-              <ArrowRight size={18} />
-            </button>
-
-            <button
-              onClick={() => openEnquiryModal()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 transition-all shadow-sm"
-            >
-              <ShieldCheck size={18} className="text-emerald-600" />
-              <span>Schedule Architecture Consultation</span>
-            </button>
-          </div>
-
-          {/* Live Services Showcase */}
-          <div className="mt-14 lg:mt-20">
-            <ServicesHeroShowcase />
-          </div>
-
-        </div>
-      </section>
+      <ServiceReferenceHero
+        badge="Full-Spectrum Enterprise Digital Capabilities"
+        breadcrumbLabel="All Services"
+        backHref="/"
+        backLabel="Home"
+        titleLeading="Digital Engineering Services Built for"
+        titleHighlight="Velocity, Resilience & Scale"
+        description="From sub-second Next.js web applications and 60fps native mobile apps to private fine-tuned AI models and Kubernetes cloud infrastructure, we engineer mission-critical digital systems that scale businesses."
+        primaryCtaLabel="Explore Custom Engagement"
+        onPrimaryCtaClick={() => {
+          const el = document.getElementById("project-brief-form");
+          el?.scrollIntoView({ behavior: "smooth" });
+        }}
+        secondaryCtaLabel="Schedule Architecture Consultation"
+        onSecondaryCtaClick={() => openEnquiryModal("Services Consultation")}
+        trustBadges={[
+          "9 Integrated Engineering Disciplines",
+          "Sub-Second Performance Standard",
+          "100% Intellectual Property Ownership",
+        ]}
+        metrics={[
+          { val: "9", label: "Core Disciplines" },
+          { val: "150+", label: "Clients Served" },
+          { val: "500+", label: "Projects Delivered" },
+          { val: "100%", label: "IP & Code Ownership" },
+        ]}
+        showcase={<ServicesHeroShowcase />}
+      />
 
       {/* Services Catalog with Category Filters */}
-      <section className="py-24 lg:py-32 bg-white">
+      <section className="hr-srv-section-white border-b border-black/10">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
-              <Layers size={14} className="text-emerald-600" />
+          <div className="max-w-3xl mx-auto text-center mb-12" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">
+              <Layers size={13} />
               <span>Engineering Disciplines</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+            <h2 className="hr-srv-h2 text-slate-950">
               Comprehensive Technology Capabilities for{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">
+              <span className="hr-srv-h2-cobalt">
                 Modern Digital Enterprises
               </span>
             </h2>
 
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="hr-srv-lead mt-4 text-slate-600 leading-relaxed">
               Filter by capability or explore our dedicated service centers to see detailed architectural specifications and case studies.
             </p>
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-14" data-srv-reveal="">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-slate-900 text-white shadow-md shadow-slate-900/10"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-[#07090f] text-white shadow-md shadow-black/10"
+                    : "bg-[#f6f7fa] text-[#475569] border border-black/10 hover:border-[#3452ff]/40 hover:text-[#07090f]"
                 }`}
               >
                 {cat}
@@ -459,23 +423,24 @@ export default function ServicesContent() {
           </div>
 
           {/* Services Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7" data-srv-stagger="">
             {filteredServices.map((service, idx) => (
               <div
                 key={service.id}
-                className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 hover:border-emerald-500/50 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+                data-srv-card=""
+                className="hr-srv-card p-7 sm:p-8 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300 shadow-sm">
-                      <service.icon size={26} />
+                    <div className="hr-srv-icon-box !w-13 !h-13 group-hover:bg-[#3452ff] group-hover:text-white group-hover:border-[#3452ff] transition-colors duration-300">
+                      <service.icon size={24} />
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md">
+                    <span className="text-[11px] font-mono font-bold text-[#475569] bg-[#f6f7fa] border border-black/10 px-2.5 py-1 rounded-md">
                       0{idx + 1}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-black text-slate-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-slate-950 mb-3 group-hover:text-[#3452ff] transition-colors">
                     {service.title}
                   </h3>
 
@@ -485,36 +450,31 @@ export default function ServicesContent() {
 
                   {/* Tech Stack Chips */}
                   <div className="mb-6">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-2.5">
                       Core Stack
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {service.techStack.map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] font-mono text-slate-700 font-semibold"
-                        >
-                          {tech}
-                        </span>
+                        <TechLogoPill key={tIdx} label={tech} variant="cool" />
                       ))}
                     </div>
                   </div>
 
                   {/* Deliverables */}
-                  <div className="space-y-2.5 mb-6 pt-4 border-t border-slate-100">
+                  <div className="space-y-2.5 mb-6 pt-4 border-t border-black/10">
                     {service.deliverables.map((item, dIdx) => (
                       <div key={dIdx} className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
-                        <CheckCircle2 size={14} className="text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={14} className="text-[#3452ff] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-5 border-t border-black/10 flex items-center justify-between">
                   <Link
                     href={service.href}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700 group-hover:translate-x-1 transition-transform"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#3452ff] hover:text-[#2440eb] group-hover:translate-x-1 transition-transform"
                   >
                     <span>View Dedicated Architecture</span>
                     <ArrowRight size={15} />
@@ -523,62 +483,99 @@ export default function ServicesContent() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* Architecture Benchmark */}
-      <ServiceArchitectureBenchmark
-        badgeText="Partnership Benchmark"
-        heading="Why Fragmented Multi-Agency Chaos Fails vs."
-        highlightHeading="HiveRift Unified Engineering Partner"
-        subheading="Compare fragmented vendors who point fingers with HiveRift's unified, multidisciplinary full-spectrum digital engineering standard."
-        legacyLabel="Multiple Fragmented Agencies"
-        hiveriftLabel="HiveRift Unified Engineering Partner"
-        comparisons={comparisons}
-        summaryBadges={[
-          "100% On-Time Delivery Guarantee",
-          "Sub-Second Performance Standard",
-          "100% Intellectual Property Ownership"
+      {/* Studio Product Motion Band */}
+      <ServiceProductVideoBand
+        eyebrow="Integrated Delivery"
+        heading="Design, code, cloud, and growth built as one system"
+        description="Instead of splitting design, backend engineering, DevOps, and SEO across disconnected vendors, one dedicated HiveRift team ships every layer with full source-code ownership."
+        videoSrc="/ref-home/hiverift/hr-bento-responsive.mp4"
+        posterSrc="/case-studies/image_13.webp"
+        highlights={[
+          "Unified Next.js, ERP, mobile & cloud engineering",
+          "Weekly staging previews with milestone sign-off",
+          "Deployed directly into your own cloud accounts",
+          "100% GitHub repository & IP handover at launch",
         ]}
       />
+
+      {/* Editorial Bento: Why One Engineering Partner */}
+      <section className="hr-srv-section-cool">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <div className="max-w-3xl mb-12" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">
+              <span>Partnership Standard</span>
+            </div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Why Businesses Choose{" "}
+              <span className="hr-srv-h2-cobalt">HiveRift Unified Engineering</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" data-srv-stagger="">
+            {comparisons.map((item, idx) => {
+              const cardTheme =
+                idx === 1
+                  ? "bg-[#3452ff] text-white"
+                  : idx === 2
+                    ? "bg-[#ffc444] text-black"
+                    : idx === 3
+                      ? "bg-[#07090f] text-white"
+                      : "bg-white text-slate-950 border border-black/8";
+              const mutedText =
+                idx === 1
+                  ? "text-white/80"
+                  : idx === 2
+                    ? "text-black/75"
+                    : idx === 3
+                      ? "text-white/75"
+                      : "text-slate-600";
+              const pillTheme =
+                idx === 1
+                  ? "bg-white/15 text-white"
+                  : idx === 2
+                    ? "bg-black/10 text-black"
+                    : idx === 3
+                      ? "bg-white/10 text-white/90"
+                      : "bg-[#f0f2f6] text-[#3452ff]";
+              return (
+                <div
+                  key={item.title}
+                  data-srv-card=""
+                  className={`rounded-[22px] p-8 sm:p-10 flex flex-col justify-between gap-6 ${cardTheme}`}
+                >
+                  <div>
+                    <span
+                      className={`inline-block px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.1em] mb-4 ${pillTheme}`}
+                    >
+                      {item.hiverift.score}
+                    </span>
+                    <h3 className="text-2xl font-medium tracking-[-0.025em] leading-snug mb-3">
+                      {item.title}
+                    </h3>
+                    <p className={`text-[15px] leading-relaxed m-0 ${mutedText}`}>
+                      {item.hiverift.desc}
+                    </p>
+                  </div>
+                  <p className={`text-xs font-medium pt-4 border-t border-current/15 m-0 ${mutedText}`}>
+                    Replaces: {item.legacy.score} ({item.legacy.status})
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Execution Roadmap */}
       <ServiceProcessTimeline
         badgeText="Enterprise Delivery Lifecycle"
         heading="From Technical Discovery to"
         highlightHeading="Global Production Cutover"
-        subheading="Our structured 6-phase engineering lifecycle ensures transparent sprint demos, continuous automated QA, and zero-downtime production cutovers."
+        subheading="Our structured 6-phase engineering lifecycle ensures transparent sprint demos, continuous automated QA, and smooth production launches."
         steps={processSteps}
-      />
-
-      {/* Live Terminal */}
-      <ServiceLiveTerminal
-        badgeText="Automated System Stream"
-        heading="Real-Time Full-Spectrum"
-        highlightHeading="Health & Telemetry Audit Stream"
-        subheading="Watch our automated inspection engine audit 9 core disciplines, run synthetic transaction tests, verify sub-second response times, and confirm 100% SOC2 security standards."
-        terminalTitle="hiverift-nexus-engine ~ full-spectrum"
-        branchInfo="main: enterprise-mesh-v4"
-        logs={terminalLogs}
-        specs={terminalSpecs}
-      />
-
-      {/* Scope Estimator */}
-      <ServiceScopeEstimator
-        badgeText="Engagement Estimator"
-        heading="Calculate Timeline & Investment for Your"
-        highlightHeading="Custom Digital Transformation"
-        subheading="Select your desired engineering disciplines, engagement scale, and infrastructure specifications to project sprint timelines and delivery scope."
-        tierLabel="Engagement Architecture Tier"
-        tierOptions={estimatorTiers}
-        scaleLabel="Project Scope & Team Scale"
-        scaleOptions={estimatorScales}
-        addonsLabel="Enterprise Security & Support Add-ons"
-        addonOptions={estimatorAddons}
-        baseWeeks={4}
-        basePriceUsd={3000}
-        recommendedStack={["Next.js 15", "Flutter", "Go / NestJS", "PostgreSQL", "Kubernetes", "Llama 3 / vLLM"]}
       />
 
       {/* Project Brief Form */}
@@ -603,8 +600,6 @@ export default function ServicesContent() {
         subheading="Authoritative clarity on agency coordination, IP ownership, legacy code refactoring, and post-launch SLAs."
         faqs={faqs}
       />
-
-      <Footer />
-    </div>
+    </ServiceDetailShell>
   );
 }

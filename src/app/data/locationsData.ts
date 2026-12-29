@@ -39,13 +39,13 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     localHighlights: [
       "In-person office consultations for teams across Connaught Place, Nehru Place & Okhla",
       "Tailored for Delhi's high-velocity corporate and enterprise ecosystems",
-      "Core Web Vitals 99+ guarantee with zero bloated templates or plugins",
+      "Core Web Vitals optimized architecture with zero bloated templates or plugins",
       "Full IP code transfer and binding non-disclosure agreement (NDA)"
     ],
     deliverables: [
       { title: "Custom Next.js App Router", desc: "Production-ready server-side rendered (SSR) architecture engineered for enterprise scale." },
       { title: "Headless CMS Integration", desc: "Intuitive content publishing via Strapi, Sanity, or custom admin control panels." },
-      { title: "API & CRM Connectivity", desc: "Seamless bidirectional sync with Salesforce, HubSpot, Zoho, and Indian payment gateways." },
+      { title: "API & CRM Connectivity", desc: "Reliable bidirectional sync with Salesforce, HubSpot, Zoho, and Indian payment gateways." },
       { title: "Sub-Second Global CDN", desc: "Edge caching deployed across regional cloud points of presence for instant load speeds." },
       { title: "Enterprise Security Audit", desc: "Bank-grade SSL, CSRF prevention, rate limiting, and automated vulnerability scanning." },
       { title: "Complete Codebase Ownership", desc: "100% transfer of git repositories, design system tokens, and server credentials." }
@@ -88,7 +88,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Responsive Multi-Device Layouts", desc: "Pixel-perfect rendering across mobile phones, tablets, high-DPI displays, and ultra-wide screens." },
       { title: "Conversion Pathway Optimization", desc: "Strategically placed CTAs, friction-free forms, and high-converting visual hierarchy." },
       { title: "Brand Asset Packaging", desc: "SVGs, custom vector iconography, animated loading states, and graphic guidelines." },
-      { title: "Developer Handoff Tokens", desc: "Clean CSS/Tailwind specs ensuring seamless translation from Figma to Next.js production code." }
+      { title: "Developer Handoff Tokens", desc: "Clean CSS/Tailwind specs ensuring smooth translation from Figma to Next.js production code." }
     ],
     faqs: [
       { q: "How many design revisions do you provide?", a: "We provide structured iterative review cycles during wireframing and high-fidelity prototyping until you are 100% satisfied with the direction." },
@@ -110,7 +110,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     metaTitle: "Website Developer in Delhi | Hire Senior Full-Stack Engineers | HiveRift",
     metaDescription: "Hire dedicated senior website developers in Delhi. Expert full-stack engineers in Next.js, React, Node.js, and TypeScript available for immediate on-demand deployment.",
     heroBadge: "SENIOR DEVELOPERS • OFFICE CONSULTATIONS BY APPOINTMENT",
-    heroDescription: "Deploy senior full-stack developers directly into your product roadmap. Zero junior delegation—you collaborate directly with technical architects based in Delhi NCR.",
+    heroDescription: "Deploy senior full-stack developers directly into your product roadmap. Zero junior delegation: you collaborate directly with technical architects based in Delhi NCR.",
     techStack: ["Next.js", "React 19", "Node.js", "TypeScript", "Python", "GraphQL", "Docker"],
     pricingRange: "₹45,000/mo or Fixed Milestone",
     turnaround: "Immediate Start",
@@ -147,7 +147,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     serviceType: "Full-Service Web Design Agency",
     h1: "Web Design Agency in Delhi",
     metaTitle: "Web Design Agency in Delhi | High-Converting Digital Experiences | HiveRift",
-    metaDescription: "HiveRift is an elite web design agency in Delhi. We combine strategic UX design, cutting-edge Next.js engineering, and SEO foundations to drive measurable business growth.",
+    metaDescription: "HiveRift is an elite web design agency in Delhi. We combine strategic UX design, modern Next.js engineering, and SEO foundations to drive measurable business growth.",
     heroBadge: "STRATEGY + DESIGN + CODE • CAPITAL REGION",
     heroDescription: "A modern web design agency engineered for ROI. We turn static corporate brochures into dynamic digital lead engines tailored for Delhi's competitive commercial landscape.",
     techStack: ["Next.js", "Figma", "Tailwind CSS", "React", "Sanity CMS", "Google Analytics 4"],
@@ -157,7 +157,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       "End-to-end strategy: Discovery, UX wireframes, modern UI, frontend engineering & SEO",
       "Designed specifically for Delhi B2B services, retail brands, and industrial manufacturers",
       "Integrated lead pipelines with instant email notifications and CRM synchronization",
-      "Dedicated account architect and guaranteed delivery milestones"
+      "Dedicated account architect and clear milestone-based delivery"
     ],
     deliverables: [
       { title: "Competitive Market UX Audit", desc: "In-depth review of your top Delhi competitors to identify conversion and design gaps." },
@@ -168,7 +168,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Launch & Post-Go-Live Support", desc: "30 days of comprehensive hyper-care, security patches, and performance tuning." }
     ],
     faqs: [
-      { q: "What makes HiveRift different from other Delhi agencies?", a: "We don't use fragile WordPress templates or outsource work. We are a technical engineering agency building bespoke Next.js web applications with guaranteed 99+ Web Vitals." },
+      { q: "What makes HiveRift different from other Delhi agencies?", a: "We don't use fragile WordPress templates or outsource work. We are a technical engineering agency building bespoke Next.js web applications tuned for strong Core Web Vitals." },
       { q: "Will our team be able to update content easily?", a: "Yes. We configure user-friendly headless CMS solutions like Sanity, Strapi, or tailored WordPress admin panels so your marketing team can publish without touching code." }
     ],
     nearbySlugs: [
@@ -193,7 +193,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     turnaround: "4–6 Weeks",
     localHighlights: [
       "Bespoke database schemas and business logic engineered to your operational workflows",
-      "Zero plugin bloat—lightweight, highly secure, and optimized for sub-second execution",
+      "Zero plugin bloat: lightweight, secure, and tuned for fast page execution",
       "Integrated with Indian banking APIs, Razorpay, PayU, Stripe, and ERP backends",
       "Enterprise SLA with 24/7 SRE monitoring and automated disaster recovery"
     ],
@@ -240,7 +240,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Mobile-First Design", desc: "Flawless mobile user experience ensuring high conversions on WhatsApp and phone inquiries." },
       { title: "Instant Lead Notification", desc: "Real-time email and WhatsApp alerts sent directly to your sales team upon form submission." },
       { title: "Google Search Console & Maps Setup", desc: "Local SEO optimization, Google business listing sync, and XML sitemap submission." },
-      { title: "Fast-Load Speed Benchmark", desc: "Google PageSpeed score guaranteed 90+ on both mobile and desktop." },
+      { title: "Fast-Load Speed Benchmark", desc: "Built and tuned for fast load times across both mobile and desktop viewports." },
       { title: "Zero Ongoing License Costs", desc: "Built with open-source technologies so you never pay costly annual software subscriptions." }
     ],
     faqs: [
@@ -268,10 +268,10 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     pricingRange: "₹35,000 – ₹1,80,000+",
     turnaround: "2–3 Weeks",
     localHighlights: [
-      "Custom Gutenberg blocks engineered bespoke for your brand—no slow Elementor or Divi bloat",
+      "Custom Gutenberg blocks engineered for your brand with no slow Elementor or Divi bloat",
       "Hardened security protocols protecting against brute-force, SQL injection, and XSS attacks",
       "Sub-second page loads backed by Redis object caching and Cloudflare Enterprise CDN",
-      "Seamless WooCommerce stores with automated Razorpay and Shiprocket logistics sync"
+      "Fast WooCommerce stores with automated Razorpay and Shiprocket logistics sync"
     ],
     deliverables: [
       { title: "Bespoke WordPress Theme", desc: "Handcrafted theme tailored specifically to your visual brand guidelines." },
@@ -282,7 +282,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "SEO Plugin Configuration", desc: "Advanced schema, OpenGraph tags, and canonical URL handling configured out of the box." }
     ],
     faqs: [
-      { q: "Why should we avoid pre-made ThemeForest templates?", a: "Pre-made templates bundle hundreds of unused scripts, leading to slow 5+ second load times and frequent security breaches. Our bespoke builds guarantee sub-second speeds and zero bloat." },
+      { q: "Why should we avoid pre-made ThemeForest templates?", a: "Pre-made templates bundle hundreds of unused scripts, leading to slow 5+ second load times and frequent security breaches. Our custom builds prioritize clean code, fast load times, and zero bloat." },
       { q: "Can you migrate our old WordPress site without losing Google rankings?", a: "Yes. We maintain strict 1-to-1 301 URL redirect maps and metadata schemas to preserve 100% of your existing SEO authority." }
     ],
     nearbySlugs: [
@@ -316,7 +316,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Interactive Case Studies", desc: "Dynamic proof-of-work layouts showcasing verified ROI, benchmarks, and testimonials." },
       { title: "Corporate Governance & Compliance", desc: "Dedicated Investor Relations, ESG, Careers, and press release portal modules." },
       { title: "Lead Routing Automation", desc: "Instant routing of inbound RFP inquiries to designated department heads." },
-      { title: "High-Performance Next.js Stack", desc: "Blazing fast page loads guaranteeing visitors never bounce due to lag." },
+      { title: "High-Performance Next.js Stack", desc: "Fast server-rendered page loads designed to keep visitors engaged without lag." },
       { title: "SSL & Security Hardening", desc: "A+ grade SSL encryption, enterprise firewalls, and spam protection." }
     ],
     faqs: [
@@ -347,7 +347,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       "In-person office consultations for teams across Saket, Greater Kailash, Hauz Khas & Vasant Vihar",
       "Specialized in luxury aesthetic typography, bespoke product catalogs, and editorial layouts",
       "High-speed omnichannel checkout with instant UPI, Credit Card, and international billing",
-      "Core Web Vitals 99+ guarantee with zero layout shifts or visual stutters"
+      "Core Web Vitals optimized layouts with minimal layout shift and clean rendering"
     ],
     deliverables: [
       { title: "Luxury Digital Flagship", desc: "Bespoke digital design conveying exclusivity, elegance, and premium positioning." },
@@ -377,7 +377,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     metaTitle: "Website Development Company in Dwarka | Fast-Growth Web Stacks | HiveRift",
     metaDescription: "Top website development company in Dwarka (Sectors 1 to 24). Custom website design, Next.js web portals, and local SEO services for fast-growing businesses.",
     heroBadge: "DWARKA SUB-CITY • FAST TURNAROUND & LOCAL SEO",
-    heroDescription: "Empowering businesses across Dwarka Sectors 1 to 24 with high-speed digital infrastructure. We engineer custom web platforms that rank #1 locally and convert visitors into loyal clients.",
+    heroDescription: "Helping businesses across Dwarka Sectors 1 to 24 with high-speed digital infrastructure. We engineer custom web platforms that rank #1 locally and convert visitors into loyal clients.",
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
     pricingRange: "₹35,000 – ₹1,80,000+",
     turnaround: "2–4 Weeks",
@@ -392,7 +392,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Hyper-Local Dwarka SEO", desc: "Targeted geographic schema to dominate local Google search and Maps rankings." },
       { title: "Instant WhatsApp & Call CTAs", desc: "Frictionless mobile contact triggers that drive 3x more direct customer inquiries." },
       { title: "Interactive Service Calculators", desc: "Allow potential clients to estimate project pricing and submit qualified leads." },
-      { title: "Fast Cloud Hosting Setup", desc: "Automated deployment on global CDN edge nodes with 99.99% uptime guarantee." },
+      { title: "Fast Cloud Hosting Setup", desc: "Automated deployment on global CDN edge nodes with high-availability monitoring." },
       { title: "Full Code Ownership & NDA", desc: "Complete transfer of intellectual property rights and git repository access." }
     ],
     faqs: [
@@ -426,7 +426,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     localHighlights: [
       "In-person office consultations for teams along the Noida-Greater Noida Expressway and Sector 62",
       "Engineered for Noida's high-tech SaaS, software services, and digital media brands",
-      "Core Web Vitals 99+ guarantee with zero reliance on heavy third-party plugins",
+      "Core Web Vitals optimized engineering with zero reliance on heavy third-party plugins",
       "100% intellectual property code transfer with binding non-disclosure agreements"
     ],
     deliverables: [
@@ -502,7 +502,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     localHighlights: [
       "In-person technical scoping across Sector 62, Sector 125, and Noida Expressway",
       "Full-stack TypeScript engineering eliminating runtime bugs and technical debt",
-      "Sub-second page speeds guaranteed with automated edge caching and image pipelines",
+      "Fast page delivery using automated edge caching and optimized image pipelines",
       "Transparent milestone-based contracts with zero scope-creep billing"
     ],
     deliverables: [
@@ -548,7 +548,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Daily Standups & Reports", desc: "Transparent sprint velocity tracking, live PR reviews, and weekly demos." },
       { title: "Clean TypeScript Codebase", desc: "Strict type safety eliminating common runtime errors and maintenance headaches." },
       { title: "Database & Performance Tuning", desc: "Optimization of slow database queries, bundle sizes, and caching headers." },
-      { title: "Third-Party API Integrations", desc: "Seamless implementation of payment gateways, CRMs, and analytics tools." },
+      { title: "Third-Party API Integrations", desc: "Reliable implementation of payment gateways, CRMs, and analytics tools." },
       { title: "Complete IP Ownership", desc: "All code committed directly to your enterprise GitHub/GitLab repositories." }
     ],
     faqs: [
@@ -617,7 +617,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       "Custom business logic, automated workflows, and complex database relationships",
       "High-security architecture compliant with enterprise standards and data privacy",
       "Native integrations with Indian payment gateways (Razorpay, Cashfree) and global providers",
-      "Enterprise SLA with 24/7 monitoring, automated backups, and guaranteed uptime"
+      "Enterprise SLA with 24/7 monitoring, automated backups, and structured uptime targets"
     ],
     deliverables: [
       { title: "Custom Relational Schema", desc: "PostgreSQL database architecture normalized for high-throughput write/read cycles." },
@@ -646,7 +646,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     h1: "Affordable Website Development in Noida",
     metaTitle: "Affordable Website Development in Noida | Fixed-Price Packages | HiveRift",
     metaDescription: "Affordable website development in Noida for startups and SMEs. High-performance Next.js websites at transparent, fixed prices with zero hidden fees.",
-    heroBadge: "FIXED-PRICE GUARANTEE • ZERO HIDDEN FEES",
+    heroBadge: "FIXED-PRICE SCOPE • ZERO HIDDEN FEES",
     heroDescription: "Premium engineering made accessible for growing businesses. We deliver high-speed, modern Next.js websites that outperform template agencies at transparent, budget-friendly prices.",
     techStack: ["Next.js", "Tailwind CSS", "React", "Vercel", "Resend API"],
     pricingRange: "₹25,000 – ₹60,000",
@@ -662,11 +662,11 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Mobile-First Conversion Layout", desc: "Optimized user flows designed to drive direct phone calls and WhatsApp inquiries." },
       { title: "Instant Lead Notification", desc: "Automated real-time email alerts sent to your team whenever a form is submitted." },
       { title: "Google Search Console & Maps Sync", desc: "Local business schema and sitemap submission for fast search engine indexing." },
-      { title: "90+ PageSpeed Score", desc: "Guaranteed fast load times ensuring visitors never bounce due to slow performance." },
+      { title: "Performance-First Engineering", desc: "Clean code and asset optimization built for fast load times across devices." },
       { title: "Complete Source Code Ownership", desc: "100% transfer of code and hosting credentials with zero vendor lock-in." }
     ],
     faqs: [
-      { q: "Is the price really fixed with no hidden fees?", a: "Yes. You receive a detailed scope document with a guaranteed fixed price. There are no surprise hourly charges or hidden licensing fees." },
+      { q: "Is the price really fixed with no hidden fees?", a: "Yes. You receive a detailed scope document with a fixed agreed price before development starts. There are no surprise hourly charges or hidden licensing fees." },
       { q: "How long does it take to launch our website?", a: "Most affordable corporate websites are fully designed, developed, and launched within 2 to 3 weeks." }
     ],
     nearbySlugs: [
@@ -700,7 +700,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Bespoke Gutenberg Block Suite", desc: "Modular drag-and-drop editorial components making page creation effortless." },
       { title: "WooCommerce Integration (Optional)", desc: "High-converting catalog, faceted filtering, and streamlined checkout." },
       { title: "Redis Caching & Cloudflare CDN", desc: "Enterprise server caching delivering instant sub-second page loads." },
-      { title: "Automated Daily Cloud Backups", desc: "Encrypted off-site backups guaranteeing zero data loss under any circumstance." },
+      { title: "Automated Daily Cloud Backups", desc: "Encrypted off-site backups configured for dependable recovery and data protection." },
       { title: "Advanced Technical SEO Setup", desc: "Custom schema, canonical tags, and OpenGraph metadata configured out of the box." }
     ],
     faqs: [
@@ -730,7 +730,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     localHighlights: [
       "In-person office consultations for teams across Sector 62 software parks and towers",
       "Engineered for IT service companies, EdTech platforms, and enterprise software firms",
-      "Core Web Vitals 99+ guarantee with automated edge caching and image optimization",
+      "Core Web Vitals tuned delivery with automated edge caching and image optimization",
       "Complete intellectual property code transfer with binding non-disclosure agreements"
     ],
     deliverables: [
@@ -776,7 +776,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Instant WhatsApp & Call Funnels", desc: "Frictionless mobile triggers driving direct phone calls and inquiries to your staff." },
       { title: "Sector 18 Local SEO Dominance", desc: "Structured local business schema ensuring high visibility across Noida search queries." },
       { title: "Interactive Product / Service Catalog", desc: "Fast-loading showcase with dynamic category filtering and instant quote requests." },
-      { title: "Sub-Second Mobile Load Times", desc: "Optimized Next.js frontend guaranteeing seamless browsing on mobile networks." },
+      { title: "Fast Mobile Load Times", desc: "Optimized Next.js frontend built for smooth browsing on mobile networks." },
       { title: "Full Code Ownership & Warranty", desc: "Complete transfer of intellectual property and 6 months of free technical support." }
     ],
     faqs: [
@@ -803,14 +803,14 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     metaTitle: "Website Development Company in Gurgaon | Enterprise Next.js | HiveRift",
     metaDescription: "HiveRift is a premier website development company in Gurgaon. We build bespoke Next.js web applications, SaaS platforms, and enterprise digital solutions.",
     heroBadge: "GURGAON ENTERPRISE HUB • OFFICE CONSULTATIONS BY APPOINTMENT",
-    heroDescription: "Engineering digital dominance for Gurgaon's leading enterprises, fintech leaders, and VC-backed startups. We combine cutting-edge Next.js architecture with dedicated SRE leadership.",
+    heroDescription: "Engineering digital dominance for Gurgaon's leading enterprises, fintech leaders, and VC-backed startups. We combine modern Next.js architecture with dedicated SRE leadership.",
     techStack: ["Next.js 15", "React 19", "TypeScript", "Node.js", "Tailwind CSS", "AWS", "PostgreSQL"],
     pricingRange: "₹50,000 – ₹5,00,000+",
     turnaround: "3–5 Weeks",
     localHighlights: [
       "In-person office consultations for teams across DLF Cyber City and Golf Course Road",
       "Engineered for Gurgaon's fast-growth tech startups, fintech unicorns, and global enterprises",
-      "Core Web Vitals 99+ guarantee with zero reliance on slow, bloated templates",
+      "Core Web Vitals tuned engineering with zero reliance on slow, bloated templates",
       "Complete IP code transfer with binding non-disclosure agreements and enterprise SLAs"
     ],
     deliverables: [
@@ -886,7 +886,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     localHighlights: [
       "In-person technical scoping across Sector 29, Sector 44, and DLF Cyber City",
       "Full-stack TypeScript engineering eliminating runtime bugs and technical debt",
-      "Sub-second page speeds guaranteed with automated edge caching and image pipelines",
+      "Fast page delivery using automated edge caching and optimized image pipelines",
       "Transparent milestone-based contracts with zero scope-creep billing"
     ],
     deliverables: [
@@ -932,7 +932,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Daily Standups & Reports", desc: "Transparent sprint velocity tracking, live PR reviews, and weekly demos." },
       { title: "Clean TypeScript Codebase", desc: "Strict type safety eliminating common runtime errors and maintenance headaches." },
       { title: "Database & Performance Tuning", desc: "Optimization of slow database queries, bundle sizes, and caching headers." },
-      { title: "Third-Party API Integrations", desc: "Seamless implementation of payment gateways, CRMs, and analytics tools." },
+      { title: "Third-Party API Integrations", desc: "Reliable implementation of payment gateways, CRMs, and analytics tools." },
       { title: "Complete IP Ownership", desc: "All code committed directly to your enterprise GitHub/GitLab repositories." }
     ],
     faqs: [
@@ -1001,7 +1001,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       "Custom business logic, automated workflows, and complex database relationships",
       "High-security architecture compliant with enterprise standards and data privacy",
       "Native integrations with Indian payment gateways (Razorpay, Cashfree) and global providers",
-      "Enterprise SLA with 24/7 monitoring, automated backups, and guaranteed uptime"
+      "Enterprise SLA with 24/7 monitoring, automated backups, and structured uptime targets"
     ],
     deliverables: [
       { title: "Custom Relational Schema", desc: "PostgreSQL database architecture normalized for high-throughput write/read cycles." },
@@ -1030,7 +1030,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     h1: "Affordable Website Development in Gurgaon",
     metaTitle: "Affordable Website Development in Gurgaon | Fixed-Price Packages | HiveRift",
     metaDescription: "Affordable website development in Gurgaon for startups and SMEs. High-performance Next.js websites at transparent, fixed prices with zero hidden fees.",
-    heroBadge: "FIXED-PRICE GUARANTEE • ZERO HIDDEN FEES",
+    heroBadge: "FIXED-PRICE SCOPE • ZERO HIDDEN FEES",
     heroDescription: "Premium engineering made accessible for growing businesses. We deliver high-speed, modern Next.js websites that outperform template agencies at transparent, budget-friendly prices.",
     techStack: ["Next.js", "Tailwind CSS", "React", "Vercel", "Resend API"],
     pricingRange: "₹30,000 – ₹65,000",
@@ -1046,11 +1046,11 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Mobile-First Conversion Layout", desc: "Optimized user flows designed to drive direct phone calls and WhatsApp inquiries." },
       { title: "Instant Lead Notification", desc: "Automated real-time email alerts sent to your team whenever a form is submitted." },
       { title: "Google Search Console & Maps Sync", desc: "Local business schema and sitemap submission for fast search engine indexing." },
-      { title: "90+ PageSpeed Score", desc: "Guaranteed fast load times ensuring visitors never bounce due to slow performance." },
+      { title: "Performance-First Engineering", desc: "Clean code and asset optimization built for fast load times across devices." },
       { title: "Complete Source Code Ownership", desc: "100% transfer of code and hosting credentials with zero vendor lock-in." }
     ],
     faqs: [
-      { q: "Is the price really fixed with no hidden fees?", a: "Yes. You receive a detailed scope document with a guaranteed fixed price. There are no surprise hourly charges or hidden licensing fees." },
+      { q: "Is the price really fixed with no hidden fees?", a: "Yes. You receive a detailed scope document with a fixed agreed price before development starts. There are no surprise hourly charges or hidden licensing fees." },
       { q: "How long does it take to launch our website?", a: "Most affordable corporate websites are fully designed, developed, and launched within 2 to 3 weeks." }
     ],
     nearbySlugs: [
@@ -1084,7 +1084,7 @@ export const LOCATIONS_DATA: LocationDetail[] = [
       { title: "Bespoke Gutenberg Block Suite", desc: "Modular drag-and-drop editorial components making page creation effortless." },
       { title: "WooCommerce Integration (Optional)", desc: "High-converting catalog, faceted filtering, and streamlined checkout." },
       { title: "Redis Caching & Cloudflare CDN", desc: "Enterprise server caching delivering instant sub-second page loads." },
-      { title: "Automated Daily Cloud Backups", desc: "Encrypted off-site backups guaranteeing zero data loss under any circumstance." },
+      { title: "Automated Daily Cloud Backups", desc: "Encrypted off-site backups configured for dependable recovery and data protection." },
       { title: "Advanced Technical SEO Setup", desc: "Custom schema, canonical tags, and OpenGraph metadata configured out of the box." }
     ],
     faqs: [
@@ -1145,14 +1145,14 @@ export const LOCATIONS_DATA: LocationDetail[] = [
     metaTitle: "Website Development Company in Udyog Vihar Gurgaon | B2B & Export | HiveRift",
     metaDescription: "Leading website development company in Udyog Vihar Gurgaon (Phase 1 to 5). Custom B2B catalog websites, manufacturing portals, and export lead systems.",
     heroBadge: "UDYOG VIHAR PHASE 1–5 • B2B & EXPORT ENGINES",
-    heroDescription: "Empowering Udyog Vihar's manufacturing, export, logistics, and corporate services with robust digital platforms engineered to capture international and domestic B2B contracts.",
+    heroDescription: "Supporting Udyog Vihar's manufacturing, export, logistics, and corporate services with robust digital platforms engineered to capture international and domestic B2B contracts.",
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
     pricingRange: "₹45,000 – ₹2,80,000+",
     turnaround: "3–4 Weeks",
     localHighlights: [
       "In-person office consultations for teams across Udyog Vihar Phase 1, Phase 2, Phase 3, Phase 4, and Phase 5",
       "Specialized in multi-currency product catalogs, B2B quote request engines, and RFQ workflows",
-      "High-speed global performance ensuring seamless browsing for US and European buyers",
+      "High-speed global performance built for smooth browsing by US and European buyers",
       "Full source code ownership, enterprise warranty, and ongoing technical maintenance"
     ],
     deliverables: [

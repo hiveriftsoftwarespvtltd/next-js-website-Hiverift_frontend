@@ -74,7 +74,7 @@ const services = [
     id: "data-annotation",
     icon: Database,
     title: "Data Annotation",
-    description: "High-precision training data with 99%+ label accuracy image & video tagging, QA validation, and structured datasets for next-gen AI.",
+    description: "High-precision training data with 99%+ label accuracy image & video tagging, QA validation, and structured datasets for modern AI.",
     features: [
       "99%+ Label Accuracy",
       "Image & Video Tagging",

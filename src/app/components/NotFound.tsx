@@ -3,54 +3,53 @@
 import { motion } from "motion/react";
 import { Home, ArrowLeft, AlertCircle } from "lucide-react";
 import Link from "next/link";
-import { Header } from "./Header";
-import { Footer } from "./Footer";
-
+import { HomeRefHeader } from "./home/HomeRefHeader";
+import { HomeObsidianFooter } from "./home/HomeObsidianFooter";
+import "./home/home-reference.css";
 
 export function NotFound() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <Header
-       />
-      
-      <main className="flex-grow flex items-center justify-center py-20 px-4 mt-20">
+      <HomeRefHeader />
+
+      <main className="flex-grow flex items-center justify-center py-24 px-4 mt-16">
         <div className="max-w-2xl w-full text-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
           >
-            {/* Error Icon with Theme Glow */}
-            <div className="inline-flex p-6 rounded-full bg-emerald-50 mb-8 relative">
-               <AlertCircle size={80} className="text-emerald-500 relative z-10" strokeWidth={1.5} />
-               <div className="absolute inset-0 bg-emerald-200 blur-2xl opacity-30 rounded-full animate-pulse"></div>
+            <div className="inline-flex p-5 rounded-full bg-blue-50 mb-8">
+              <AlertCircle size={64} className="text-[#3452ff]" strokeWidth={1.5} />
             </div>
 
-            <h1 className="text-8xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 mb-4">
+            <h1 className="text-7xl md:text-9xl font-semibold tracking-tight text-slate-900 mb-4">
               404
             </h1>
-            
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Oops! Page Not Found
+
+            <h2 className="text-2xl md:text-4xl font-semibold text-slate-900 mb-5">
+              Page Not Found
             </h2>
-            
-            <p className="text-lg text-gray-600 mb-10 max-w-md mx-auto leading-relaxed">
-              The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+
+            <p className="text-base md:text-lg text-slate-600 mb-10 max-w-md mx-auto leading-relaxed">
+              The page you are looking for might have been moved, renamed, or is temporarily unavailable.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/">
-                <button className="px-8 py-4 bg-emerald-600 text-white rounded-xl font-bold flex items-center gap-2 hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-200 transition-all active:scale-95 group">
-                  <Home size={20} />
-                  Back to Home
-                </button>
-              </Link>
-              
-              <button 
-                onClick={() => window.history.back()}
-                className="px-8 py-4 bg-white border-2 border-emerald-100 text-emerald-700 rounded-xl font-bold flex items-center gap-2 hover:bg-emerald-50 hover:border-emerald-200 transition-all active:scale-95"
+              <Link
+                href="/"
+                className="px-7 py-3.5 bg-[#3452ff] text-white rounded-full font-medium inline-flex items-center gap-2 hover:bg-[#2440e8] transition-colors"
               >
-                <ArrowLeft size={20} />
+                <Home size={18} />
+                Back to Home
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => window.history.back()}
+                className="px-7 py-3.5 bg-white border border-slate-300 text-slate-900 rounded-full font-medium inline-flex items-center gap-2 hover:border-slate-900 transition-colors"
+              >
+                <ArrowLeft size={18} />
                 Go Back
               </button>
             </div>
@@ -58,7 +57,7 @@ export function NotFound() {
         </div>
       </main>
 
-      <Footer />
+      <HomeObsidianFooter />
     </div>
   );
 }

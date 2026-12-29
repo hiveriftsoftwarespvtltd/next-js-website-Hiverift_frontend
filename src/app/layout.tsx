@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { FloatingActions } from "./components/FloatingActions";
 import { AnalyticsAndUtmTracker } from "./components/AnalyticsAndUtmTracker";
 import ScrollToTop from "./components/ScrollToTop";
 import "./globals.css";
 
 import { combinedJsonLdSchema } from "./config/schema";
+import { IS_STAGING, STAGING_ROBOTS_META } from "./utils/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -15,44 +16,18 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hiverift.com"),
   title: "Website Development Company in Delhi NCR, Noida & Gurgaon | HiveRift",
   description:
     "Web development company in Delhi NCR, Noida & Gurgaon. Custom websites, eCommerce, SaaS, and AI solutions for growth-focused businesses.",
-  keywords: [
-    "Web Development Company in Delhi",
-    "Website Design Company in Delhi",
-    "Website Developer in Delhi",
-    "Web Design Agency in Delhi",
-    "Custom Website Development in Delhi",
-    "Affordable Website Development in Delhi",
-    "WordPress Website Development Company in Delhi",
-    "Business Website Development in Delhi",
-    "Website Development Company in South Delhi",
-    "Website Development Company in Dwarka",
-    "Website Development Company in Noida",
-    "Website Design Company in Noida",
-    "Web Development Company in Noida",
-    "Website Developer in Noida",
-    "Web Design Agency in Noida",
-    "Custom Website Development in Noida",
-    "Affordable Website Development in Noida",
-    "WordPress Website Development Company in Noida",
-    "Website Development Company in Sector 62 Noida",
-    "Website Development Company in Sector 18 Noida",
-    "Website Development Company in Gurgaon",
-    "Website Design Company in Gurgaon",
-    "Web Development Company in Gurgaon",
-    "Website Developer in Gurgaon",
-    "Web Design Agency in Gurgaon",
-    "Custom Website Development in Gurgaon",
-    "Affordable Website Development in Gurgaon",
-    "WordPress Website Development Company in Gurgaon",
-    "Website Development Company in Cyber City Gurgaon",
-    "Website Development Company in Udyog Vihar Gurgaon",
-    "KhatuShyam Technologies"
-  ],
   openGraph: {
     title: "HiveRift - Premier Software Engineering & Digital Agency",
     description:
@@ -77,21 +52,26 @@ export const metadata: Metadata = {
       "Custom web development, eCommerce platforms, mobile apps, and digital growth marketing.",
     images: ["https://hiverift.com/logo.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: IS_STAGING
+    ? STAGING_ROBOTS_META
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon.png?v=2", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-icon.png",
   },
 };
 
@@ -186,7 +166,7 @@ export default function RootLayout({
           />
       </head>
 
-      <body className={`antialiased font-sans ${plusJakartaSans.variable} ${plusJakartaSans.className}`} suppressHydrationWarning>
+      <body className={`antialiased font-sans ${plusJakartaSans.variable} ${inter.variable} ${plusJakartaSans.className}`} suppressHydrationWarning>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

@@ -9,8 +9,9 @@ interface Props {
 
 export function FaqAnswerContent({
   faq,
-  linkClassName = "font-semibold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-300 underline-offset-4",
-}: Props) {
+  linkClassName = "font-semibold text-[#3452ff] hover:text-[#2440eb] underline decoration-[#3452ff]/35 underline-offset-4",
+  relatedLinkClassName = "inline-flex items-center gap-1.5 text-xs font-bold text-[#3452ff] hover:text-[#2440eb] underline decoration-[#3452ff]/35 underline-offset-4",
+}: Props & { relatedLinkClassName?: string }) {
   return (
     <div className="space-y-2.5">
       <p>
@@ -37,7 +38,7 @@ export function FaqAnswerContent({
         <div>
           <Link
             href={faq.relatedLink.href}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-300 underline-offset-4"
+            className={relatedLinkClassName}
           >
             <span>{faq.relatedLink.label}</span>
             <ArrowRight size={13} />

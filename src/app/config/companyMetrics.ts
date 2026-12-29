@@ -1,6 +1,6 @@
 export const COMPANY_METRICS = [
   {
-    value: 1000,
+    value: 500,
     suffix: "+",
     label: "Projects Delivered",
     supporting: "Websites, eCommerce portals & custom applications",
@@ -12,7 +12,7 @@ export const COMPANY_METRICS = [
     supporting: "Startups, SMEs & established organizations",
   },
   {
-    value: 5,
+    value: 7,
     suffix: "+",
     label: "Years of Experience",
     supporting: "Technology, engineering & digital growth solutions",

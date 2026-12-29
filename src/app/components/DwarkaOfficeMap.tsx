@@ -18,6 +18,7 @@ export const DWARKA_OFFICE_MAP_CONFIG = {
 
 interface DwarkaOfficeMapProps {
   variant?: "light" | "dark";
+  accent?: "emerald" | "cobalt";
   className?: string;
 }
 
@@ -27,9 +28,11 @@ interface DwarkaOfficeMapProps {
  */
 export function DwarkaOfficeMap({
   variant = "light",
+  accent = "emerald",
   className = "",
 }: DwarkaOfficeMapProps) {
   const isDark = variant === "dark";
+  const isCobalt = accent === "cobalt";
 
   return (
     <div
@@ -47,7 +50,15 @@ export function DwarkaOfficeMap({
         <div className="flex min-w-0 items-center gap-2">
           <MapPin
             size={16}
-            className={`shrink-0 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}
+            className={`shrink-0 ${
+              isCobalt
+                ? isDark
+                  ? "text-[#93c5fd]"
+                  : "text-[#3452ff]"
+                : isDark
+                  ? "text-emerald-400"
+                  : "text-emerald-700"
+            }`}
           />
           <div className="min-w-0">
             <p
@@ -86,7 +97,11 @@ export function DwarkaOfficeMap({
             href={DWARKA_OFFICE_MAP_CONFIG.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-white transition-colors ${
+              isCobalt
+                ? "bg-[#3452ff] hover:bg-[#2440eb]"
+                : "bg-emerald-600 hover:bg-emerald-700"
+            }`}
           >
             <Navigation size={12} />
             <span>Get Directions</span>

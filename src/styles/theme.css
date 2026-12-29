@@ -10,16 +10,16 @@
   --popover: #ffffff;
   --popover-foreground: #1e293b;
   
-  /* Primary - Fresh High-Tech Green (From https://www.digihiverift.online/) */
-  --primary: #16a34a;
+  /* Primary - HiveRift Cobalt Blue (Aligned with brand profile) */
+  --primary: #3452ff;
   --primary-foreground: #ffffff;
-  --primary-hover: #15803d;
-  --primary-light: #22c55e;
-  --primary-subtle: #ecfdf5;
-  --primary-glow: rgba(34, 197, 94, 0.25);
+  --primary-hover: #2440eb;
+  --primary-light: #5b74ff;
+  --primary-subtle: #eef2ff;
+  --primary-glow: rgba(52, 82, 255, 0.22);
   
-  /* Secondary - Blue & Teal */
-  --secondary: #0ea5e9;
+  /* Secondary - Obsidian & Slate */
+  --secondary: #07090f;
   --secondary-foreground: #ffffff;
   --accent-emerald: #10b981;
   --whatsapp: #25D366;
@@ -27,8 +27,8 @@
   
   --muted: #f9fafb;
   --muted-foreground: #6b7280;
-  --accent: #ecfdf5;
-  --accent-foreground: #059669;
+  --accent: #eef2ff;
+  --accent-foreground: #3452ff;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: #e5e7eb;
@@ -37,24 +37,24 @@
   --switch-background: #d1d5db;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #059669;
+  --ring: #3452ff;
   
-  /* Charts - Emerald/Teal themed */
-  --chart-1: #10b981;
-  --chart-2: #14b8a6;
-  --chart-3: #06b6d4;
-  --chart-4: #22d3ee;
-  --chart-5: #6ee7b7;
+  /* Charts - Cobalt Blue / Indigo themed */
+  --chart-1: #3452ff;
+  --chart-2: #5b74ff;
+  --chart-3: #07090f;
+  --chart-4: #64748b;
+  --chart-5: #94a3b8;
   
   --radius: 0.625rem;
   --sidebar: #f9fafb;
   --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #059669;
+  --sidebar-primary: #3452ff;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ecfdf5;
-  --sidebar-accent-foreground: #059669;
+  --sidebar-accent: #eef2ff;
+  --sidebar-accent-foreground: #3452ff;
   --sidebar-border: #e5e7eb;
-  --sidebar-ring: #059669;
+  --sidebar-ring: #3452ff;
 }
 
 .dark {
@@ -265,9 +265,9 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #16a34a;
-    background-color: #ecfdf5;
-    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: #3452ff;
+    background-color: #eef2ff;
+    border: 1px solid rgba(52, 82, 255, 0.22);
     padding: 6px 16px;
     border-radius: 9999px;
     margin-bottom: 14px;
@@ -275,20 +275,20 @@
 
   .custom-marketing-scroll {
     scrollbar-width: thin;
-    scrollbar-color: #10b981 #f0fdf4;
+    scrollbar-color: #3452ff #eef2ff;
   }
   .custom-marketing-scroll::-webkit-scrollbar {
     width: 5px;
   }
   .custom-marketing-scroll::-webkit-scrollbar-track {
-    background: #f0fdf4;
+    background: #eef2ff;
     border-radius: 9999px;
   }
   .custom-marketing-scroll::-webkit-scrollbar-thumb {
-    background: #10b981;
+    background: #3452ff;
     border-radius: 9999px;
   }
   .custom-marketing-scroll::-webkit-scrollbar-thumb:hover {
-    background: #059669;
+    background: #2440eb;
   }
 }

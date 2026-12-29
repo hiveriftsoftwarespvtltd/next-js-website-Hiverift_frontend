@@ -95,7 +95,7 @@ export const industriesData: Record<string, IndustryData> = {
     id: "hospitality",
     title: "Travel & Hospitality",
     subtitle: "Make Travel Booking Simpler From Search to Confirmation",
-    description: "Create seamless digital experiences for travel agencies, tour operators, hotels, and hospitality businesses with booking platforms, API integrations, customer portals, and automated communication.",
+    description: "Build smooth digital experiences for travel agencies, tour operators, hotels, and hospitality businesses with booking platforms, API integrations, customer portals, and automated communication.",
     heroImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1920",
     challenges: [
       "Heavy reliance on OTA commissions (15-25% lost)",
@@ -182,7 +182,7 @@ export const industriesData: Record<string, IndustryData> = {
       "< 1s Core Web Vitals on Product Pages",
       "Zero Inventory Mismatch Across Channels",
       "Automated WhatsApp Abandoned Cart Recovery",
-      "Seamless Razorpay, Stripe & Cashfree Integrations"
+      "Direct Razorpay, Stripe & Cashfree Integrations"
     ],
     technologies: ["Next.js", "Shopify", "WooCommerce", "Node.js", "PostgreSQL", "Stripe"]
   },
@@ -454,7 +454,7 @@ export const industriesData: Record<string, IndustryData> = {
       },
       {
         title: "POS Integration & WhatsApp Loyalty",
-        description: "Seamless connection to Petpooja/POSist, with automated WhatsApp re-order promotions.",
+        description: "Direct connection to Petpooja/POSist, with automated WhatsApp re-order promotions.",
         icon: ShoppingBag
       }
     ],
@@ -517,7 +517,7 @@ export const industriesData: Record<string, IndustryData> = {
     benefits: [
       "Launch in Weeks, Not Months",
       "Clean, Production-Ready, VC-Diligence Codebase",
-      "Fixed Milestone Pricing Guarantee",
+      "Fixed Milestone Pricing Scope",
       "Scalable Cloud-Native Foundation on AWS/Vercel",
       "Complete Strategy, Design, Tech & GTM Support"
     ],

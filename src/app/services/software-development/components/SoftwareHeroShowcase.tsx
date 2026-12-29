@@ -73,10 +73,10 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
       
       {/* 1. Responsive Technical Authority Pill Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 px-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 shadow-sm text-xs font-bold text-white">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-[#6382ff]/40 shadow-sm text-xs font-bold text-white">
+          <span className="w-2 h-2 rounded-full bg-[#6382ff] animate-pulse shrink-0" />
           <span>Microservices & Distributed Systems</span>
-          <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
+          <span className="text-[10px] text-[#93c5fd] font-mono bg-[#3452ff]/15 px-1.5 py-0.5 rounded border border-[#6382ff]/35">
             12ms p99
           </span>
         </div>
@@ -87,7 +87,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
         </div>
 
         <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 shadow-sm text-xs font-bold text-slate-300">
-          <ShieldCheck size={13} className="text-emerald-400" />
+          <ShieldCheck size={13} className="text-[#93c5fd]" />
           <span>SOC2 & Enterprise RBAC Architecture</span>
         </div>
       </div>
@@ -101,7 +101,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-rose-500/80" />
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            <div className="w-3 h-3 rounded-full bg-[#6382ff]/85" />
             <span className="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline-block">
               gateway.internal.hiverift // Kong & Envoy Mesh
             </span>
@@ -111,7 +111,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
             <button
               onClick={() => setActiveTab("gateway")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "gateway" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "gateway" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Server size={13} />
@@ -120,7 +120,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
             <button
               onClick={() => setActiveTab("code")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "code" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "code" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Code2 size={13} />
@@ -129,7 +129,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
             <button
               onClick={() => setActiveTab("sla")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "sla" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "sla" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Activity size={13} />
@@ -137,8 +137,8 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-2 text-[11px] font-mono text-[#93c5fd]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff] animate-pulse" />
             <span>50,000 req/s Peak</span>
           </div>
 
@@ -158,11 +158,11 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     onClick={() => setSelectedEndpoint("orders")}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-1.5 ${
                       selectedEndpoint === "orders"
-                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                        ? "bg-[#3452ff]/20 text-[#c7d5ff] border border-[#6382ff]/40"
                         : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
                     }`}
                   >
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/30 text-emerald-300">POST</span>
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#3452ff]/30 text-[#c7d5ff]">POST</span>
                     <span>/api/v1/orders/dispatch</span>
                   </button>
 
@@ -182,11 +182,11 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     onClick={() => setSelectedEndpoint("stream")}
                     className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-1.5 ${
                       selectedEndpoint === "stream"
-                        ? "bg-teal-500/20 text-teal-300 border border-teal-500/40"
+                        ? "bg-indigo-500/20 text-indigo-200 border border-indigo-400/40"
                         : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
                     }`}
                   >
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-teal-500/30 text-teal-300">POST</span>
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200">POST</span>
                     <span>/api/v1/events/publish</span>
                   </button>
                 </div>
@@ -194,7 +194,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                 <button
                   onClick={handleExecute}
                   disabled={isExecuting}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#3452ff] to-indigo-600 hover:from-[#2440eb] hover:to-indigo-500 text-white font-black text-xs transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                 >
                   {isExecuting ? <RotateCw size={13} className="animate-spin" /> : <Play size={13} />}
                   <span>Simulate Live Call</span>
@@ -208,13 +208,13 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                 <div className="sm:col-span-8 bg-slate-950 rounded-2xl border border-slate-800 p-4 font-mono text-xs text-slate-300 space-y-3">
                   <div className="flex items-center justify-between text-[11px] pb-2 border-b border-slate-800 text-slate-400">
                     <span className="flex items-center gap-1.5">
-                      <Terminal size={12} className="text-emerald-400" />
+                      <Terminal size={12} className="text-[#93c5fd]" />
                       HTTP/2 Response 200 OK
                     </span>
-                    <span className="text-emerald-400 font-bold">{lastLatency}ms Latency</span>
+                    <span className="text-[#93c5fd] font-bold">{lastLatency}ms Latency</span>
                   </div>
 
-                  <pre className="text-[11px] leading-relaxed text-emerald-300/90 overflow-x-auto">
+                  <pre className="text-[11px] leading-relaxed text-[#c7d5ff] overflow-x-auto">
 {`{
   "status": "success",
   "endpoint": "/api/v1/${selectedEndpoint}/dispatch",
@@ -237,7 +237,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     <div className="space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Database Pool</span>
-                        <span className="font-mono text-emerald-400 font-bold">128 / 128 Live</span>
+                        <span className="font-mono text-[#93c5fd] font-bold">128 / 128 Live</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Redis Cache Hit</span>
@@ -245,7 +245,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Event Queue lag</span>
-                        <span className="font-mono text-teal-400 font-bold">0.02ms</span>
+                        <span className="font-mono text-indigo-300 font-bold">0.02ms</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">CPU Saturation</span>
@@ -254,9 +254,9 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-800 text-[10px] text-emerald-400 font-semibold flex items-center gap-1.5">
+                  <div className="pt-3 border-t border-slate-800 text-[10px] text-[#93c5fd] font-semibold flex items-center gap-1.5">
                     <CheckCircle2 size={13} className="shrink-0" />
-                    <span>Zero Data Loss Guaranteed</span>
+                    <span>Automated Backup &amp; Recovery</span>
                   </div>
                 </div>
 
@@ -269,7 +269,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
           {activeTab === "code" && (
             <div className="w-full max-w-2xl bg-slate-950 rounded-2xl border border-slate-800 p-4 sm:p-6 font-mono text-xs text-slate-300">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-                <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className="text-[#93c5fd] font-bold flex items-center gap-1.5">
                   <Code2 size={14} />
                   internal/handler/order_handler.go
                 </span>
@@ -277,7 +277,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                   onClick={handleCopy}
                   className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] flex items-center gap-1 transition-colors"
                 >
-                  {copiedCode ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedCode ? <Check size={12} className="text-[#93c5fd]" /> : <Copy size={12} />}
                   <span>{copiedCode ? "Copied" : "Copy Source"}</span>
                 </button>
               </div>
@@ -304,7 +304,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="99, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -316,7 +316,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     <span className="absolute font-mono font-black text-white text-base">12ms</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">p99 Latency</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Ultra-Fast Execution</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">Ultra-Fast Execution</span>
                 </div>
 
                 {/* 2. Uptime */}
@@ -358,7 +358,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="100, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -370,7 +370,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     <span className="absolute font-mono font-black text-white text-base">50k+</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Concurrent Req/s</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Zero Lock Deadlocks</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">Zero Lock Deadlocks</span>
                 </div>
 
                 {/* 4. Automated Tests */}
@@ -385,7 +385,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-teal-400"
+                        className="text-indigo-300"
                         strokeDasharray="98, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -397,7 +397,7 @@ func (h *OrderHandler) ProcessTransaction(ctx context.Context, payload OrderPayl
                     <span className="absolute font-mono font-black text-white text-[10px]">QA</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Quality Assurance</span>
-                  <span className="text-[10px] text-teal-400 font-mono">Automated Test Planning</span>
+                  <span className="text-[10px] text-indigo-300 font-mono">Automated Test Planning</span>
                 </div>
 
               </div>

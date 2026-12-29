@@ -77,7 +77,7 @@ export default async function IndustryDetailPage({
       streetAddress: siteConfig.address.streetAddress,
       addressLocality: "New Delhi",
       addressRegion: "Delhi",
-      postalCode: "110005",
+      postalCode: siteConfig.address.postalCode,
       addressCountry: "IN",
     },
     areaServed: ["Delhi", "Noida", "Gurgaon", "India", "Global"],

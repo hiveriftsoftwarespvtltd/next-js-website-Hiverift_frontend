@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     siteName: "HiveRift",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://hiverift.com/pages/ai-ml/hero-ai-engineer.webp", width: 1600, height: 900, alt: "HiveRift AI & Machine Learning Solutions" }],
   },
   alternates: {
     canonical: "https://hiverift.com/services/ai-ml",

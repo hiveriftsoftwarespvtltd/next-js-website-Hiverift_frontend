@@ -16,13 +16,13 @@ const industries = [
     name: "Healthcare & Life Sciences",
     slug: "healthcare",
     image: "https://images.unsplash.com/photo-1564732005956-20420ebdab60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwbWVkaWNhbCUyMGhvc3BpdGFsfGVufDF8fHx8MTc3MDgxOTYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
-    desc: "Next-gen patient care and data management."
+    desc: "Modern patient care and clinical data management."
   },
   {
     name: "Retail & E-Commerce",
     slug: "retail",
     image: "https://images.unsplash.com/photo-1605513524042-426bace35fc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZXRhaWwlMjBlY29tbWVyY2UlMjBzaG9wcGluZ3xlbnwxfHx8fDE3NzA4ODM1NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    desc: "Seamless omnichannel shopping experiences."
+    desc: "Smooth omnichannel shopping experiences."
   },
   {
     name: "Manufacturing",

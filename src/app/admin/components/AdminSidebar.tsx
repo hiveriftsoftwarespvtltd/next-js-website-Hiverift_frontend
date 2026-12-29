@@ -17,6 +17,8 @@ import {
   Sparkles,
   Star,
   Layers,
+  ShieldCheck,
+  Calculator,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -58,6 +60,14 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
       badge: "Leads",
     },
     {
+      id: "pricing-calculator",
+      name: "Pricing Calculator",
+      href: "/admin/pricing-calculator",
+      icon: Calculator,
+      roles: ["SuperAdmin", "Admin", "Sales"] as RoleType[],
+      badge: "Engine",
+    },
+    {
       id: "blogs",
       name: "Blog Posts",
       href: "/admin/blogs",
@@ -80,6 +90,14 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
       icon: Layers,
       roles: ["SuperAdmin", "Admin", "Sales"] as RoleType[],
       badge: "Portfolio",
+    },
+    {
+      id: "release-control",
+      name: "Release Control",
+      href: "/admin/release-control",
+      icon: ShieldCheck,
+      roles: ["SuperAdmin"] as RoleType[],
+      badge: "Founder",
     },
     {
       id: "security",

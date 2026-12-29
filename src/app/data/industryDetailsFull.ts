@@ -71,16 +71,16 @@ const REGIONAL_HUBS_DEFAULT = [
 export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
   healthcare: {
     id: "healthcare",
-    title: "Healthcare & Life Sciences",
-    badge: "NABH, HIPAA & ABDM Compliant Architecture",
-    subtitle: "Build Connected, High-Trust Digital Experiences for Healthcare",
-    description: "Help patients discover specialists, book OPD consultations, communicate with physicians, and securely access medical records through fast, HIPAA/ABDM-ready digital platforms.",
-    heroImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1920",
+    title: "Healthcare & Clinics",
+    badge: "Patient-First Digital Architecture",
+    subtitle: "Digital Healthcare Experiences Built Around Patients and Providers",
+    description: "Make it easier for patients to find healthcare services, book appointments and communicate with providers. We build hospital and clinic websites, appointment systems, patient portals and telemedicine workflows with architecture designed to support applicable privacy requirements.",
+    heroImage: "/pages/healthcare/hero-doctor-patient.webp",
     proofMetrics: [
-      { value: "< 0.5s", label: "OPD Booking Speed" },
-      { value: "100%", label: "ABDM & Data Privacy" },
-      { value: "0s", label: "WhatsApp Report Sync" },
-      { value: "99.99%", label: "Uptime Reliability" }
+      { value: "Patient-First", label: "Calm Booking Flows" },
+      { value: "RBAC", label: "Role-Based Access Controls" },
+      { value: "WhatsApp", label: "Appointment Reminders" },
+      { value: "100%", label: "Source Code Ownership" }
     ],
     specializedServices: [
       {
@@ -199,15 +199,15 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
   finance: {
     id: "finance",
     title: "Finance & FinTech",
-    badge: "Bank-Grade Encryption & Audit-Ready Architecture",
-    subtitle: "Build High-Trust, Secure Digital Platforms for Financial Institutions",
-    description: "Develop institutional websites, client investment dashboards, interactive loan calculators, customer onboarding portals, and automated financial lead management tailored to modern financial workflows.",
-    heroImage: "https://images.unsplash.com/photo-1550565118-3a14e8d0386f?q=80&w=1920",
+    badge: "Security-First Financial Architecture",
+    subtitle: "Secure Digital Platforms for Finance and FinTech Businesses",
+    description: "From financial service websites to customer portals, tested EMI/loan/SIP calculators and automated document workflows, we develop clear, dependable digital experiences with role-based access controls, encryption and audit logging.",
+    heroImage: "/pages/finance/hero-fintech-advisor.webp",
     proofMetrics: [
-      { value: "256-bit", label: "Bank-Grade SSL" },
-      { value: "< 0.3s", label: "Calculation Latency" },
-      { value: "100%", label: "Code Ownership" },
-      { value: "3x", label: "Qualified Lead Volume" }
+      { value: "HTTPS + RBAC", label: "Role-Based Access & Logs" },
+      { value: "Calculators", label: "Tested EMI, Loan & SIP Tools" },
+      { value: "100%", label: "Source Code Ownership" },
+      { value: "Workflows", label: "CRM & Document Automation" }
     ],
     specializedServices: [
       {
@@ -327,7 +327,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
     title: "Education & E-Learning",
     badge: "Scalable EdTech, LMS & Admissions Architecture",
     subtitle: "Build Engaging, Scalable Digital Platforms for Education",
-    description: "Empower schools, universities, competitive coaching institutes, and EdTech startups with custom learning management systems, admissions portals, live class streaming, and fee collection engines.",
+    description: "Equip schools, universities, competitive coaching institutes, and EdTech startups with custom learning management systems, admissions portals, live class streaming, and fee collection engines.",
     heroImage: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1920",
     proofMetrics: [
       { value: "< 0.3s", label: "Video Latency" },
@@ -453,7 +453,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
     title: "Travel & Hospitality",
     badge: "Direct Bookings & 0% OTA Commission Architecture",
     subtitle: "Make Travel Booking Effortless From Search to Checkout",
-    description: "Empower boutique hotels, luxury resorts, tour operators, and travel agencies with custom direct reservation engines, live flight/hotel API integrations, and automated guest WhatsApp alerts.",
+    description: "Equip boutique hotels, luxury resorts, tour operators, and travel agencies with custom direct reservation engines, live flight/hotel API integrations, and automated guest WhatsApp alerts.",
     heroImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1920",
     proofMetrics: [
       { value: "0%", label: "OTA Commissions" },
@@ -488,7 +488,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
       },
       {
         title: "Multi-Currency International Payments",
-        desc: "Accept reservations from domestic and international travelers seamlessly with automated currency conversion and zero payment friction.",
+        desc: "Accept reservations from domestic and international travelers smoothly with automated currency conversion and zero payment friction.",
         badge: "Payments",
         deliverables: ["Stripe / Razorpay international payments", "Apple Pay & Google Pay ready", "Multi-currency price switcher", "Zero-chargeback fraud detection", "Automated invoice generation", "Refund workflows"]
       },
@@ -508,7 +508,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
     challengesVsSolutions: [
       {
         challenge: "Losing 15% to 25% of top-line revenue to aggregators like MakeMyTrip, Agoda, and Booking.com.",
-        solution: "Custom branded direct booking engine with best-price guarantee widgets, exclusive perks, and instant checkout increasing direct revenue by 65%."
+        solution: "Custom branded direct booking engine with direct-booking perks widgets, exclusive perks, and instant checkout increasing direct revenue by 65%."
       },
       {
         challenge: "High cart abandonment when guests encounter clunky mobile booking calendars.",
@@ -553,7 +553,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
     faqs: [
       {
         question: "How does a direct booking engine help us beat OTA commissions?",
-        answer: "By offering guests exclusive perks (free breakfast, early check-in, lowest price guarantee) and a sub-second, frictionless booking experience, you convert lookers into direct bookers, saving 15-25% on every reservation."
+        answer: "By offering guests exclusive perks (free breakfast, early check-in, direct-booking perks) and a sub-second, frictionless booking experience, you convert lookers into direct bookers, saving 15-25% on every reservation."
       },
       {
         question: "Can our website synchronize availability with Booking.com and Airbnb?",
@@ -1016,7 +1016,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
       },
       {
         challenge: "Wasting hours in manual back-and-forth emails just to schedule an initial discovery call.",
-        solution: "Seamless automated booking with customized pre-screening questions that filter out tire-kickers and sync directly with Google/Outlook calendar."
+        solution: "Streamlined automated booking with customized pre-screening questions that filter out tire-kickers and sync directly with Google/Outlook calendar."
       },
       {
         challenge: "Unsecured email attachments for sensitive client financial documents and contracts.",
@@ -1057,7 +1057,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
     faqs: [
       {
         question: "How does a custom website help our firm command higher fees?",
-        answer: "High-value enterprise clients judge credibility within 3 seconds. An editorial, bespoke website with verified client case studies, structured practice areas, and a seamless intake process immediately signals institutional competence and justifies premium retainers."
+        answer: "High-value enterprise clients judge credibility within 3 seconds. An editorial, bespoke website with verified client case studies, structured practice areas, and a smooth intake process immediately signals institutional competence and justifies premium retainers."
       },
       {
         question: "Can we charge upfront consultation fees before clients book time on our calendar?",
@@ -1083,7 +1083,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
     title: "Restaurants & Food Businesses",
     badge: "0% Commission Direct Ordering & Table Booking",
     subtitle: "Take Direct Orders, Fill Tables & Eliminate Aggregator Commissions",
-    description: "Empower restaurants, cloud kitchens, cafés, and multi-outlet food chains with custom zero-commission online food ordering, real-time table reservations, digital QR menus, and automated kitchen printing.",
+    description: "Equip restaurants, cloud kitchens, cafés, and multi-outlet food chains with custom zero-commission online food ordering, real-time table reservations, digital QR menus, and automated kitchen printing.",
     heroImage: "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1920",
     proofMetrics: [
       { value: "0%", label: "Aggregator Commission" },
@@ -1149,7 +1149,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
         solution: "Automated table booking engine with live capacity caps, automated reminder calls, and deposit requirements for large groups."
       },
       {
-        challenge: "Zero customer data ownership—aggregators hide customer phone numbers from you.",
+        challenge: "Zero customer data ownership: aggregators hide customer phone numbers from you.",
         solution: "Your own platform collects 100% of guest names, phone numbers, and dining preferences for high-ROI direct WhatsApp marketing."
       }
     ],
@@ -1317,7 +1317,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
       },
       {
         question: "Can our in-house engineers take over the codebase easily after launch?",
-        answer: "Absolutely. We write clean, self-documenting TypeScript code following modern industry standards with comprehensive README guides, component libraries, and CI/CD pipelines, making handoff seamless."
+        answer: "Absolutely. We write clean, self-documenting TypeScript code following modern industry standards with comprehensive README guides, component libraries, and CI/CD pipelines, making handoff smooth."
       },
       {
         question: "Can you integrate AI models (OpenAI, Anthropic, Vector DBs) into our product?",
@@ -1394,7 +1394,7 @@ export const FULL_INDUSTRIES_DATA: Record<string, FullIndustryDetails> = {
       },
       {
         challenge: "Sensitive client legal documents leaked or intercepted through ordinary unsecured email.",
-        solution: "Bank-grade 256-bit encrypted client vaults with two-factor authentication and strict access logs guaranteeing attorney-client privilege."
+        solution: "Bank-grade 256-bit encrypted client vaults with two-factor authentication and strict access logs supporting attorney-client privilege."
       },
       {
         challenge: "Wasting expensive partner time on consultations with conflicting parties or out-of-scope matters.",
@@ -1473,7 +1473,7 @@ export function getFullIndustryDetails(id: string): FullIndustryDetails {
     title: formattedTitle,
     badge: "Enterprise Sector Architecture",
     subtitle: `Build Scalable, High-Performance Digital Solutions for ${formattedTitle}`,
-    description: `Empower your ${formattedTitle.toLowerCase()} business with custom web development, mobile applications, CRM integrations, and performance marketing engineered for measurable growth.`,
+    description: `Equip your ${formattedTitle.toLowerCase()} business with custom web development, mobile applications, CRM integrations, and performance marketing engineered for measurable growth.`,
     heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920",
     proofMetrics: [
       { value: "< 0.5s", label: "Page Load Speed" },
@@ -1571,7 +1571,7 @@ export function getFullIndustryDetails(id: string): FullIndustryDetails {
     faqs: [
       {
         question: `Why choose HiveRift for ${formattedTitle} technology solutions?`,
-        answer: `HiveRift combines senior engineering expertise, sub-second Next.js performance, and commercial conversion focus. We don't use generic templates—we build custom digital platforms tailored to your exact industry workflows.`
+        answer: `HiveRift combines senior engineering expertise, sub-second Next.js performance, and commercial conversion focus. We don't use generic templates, we build custom digital platforms tailored to your exact industry workflows.`
       },
       {
         question: `How long does it take to develop a platform in ${formattedTitle}?`,

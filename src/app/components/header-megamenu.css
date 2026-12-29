@@ -1,0 +1,389 @@
+/* Reference-Matched Mega Menu & Mobile Drawer Design System
+   Matches https://hiveriftnew.vercel.app/ floating rounded panel aesthetic,
+   Inter editorial typography, #3452ff cobalt accents, obsidian showcase cards,
+   smooth open/close transitions, and staggered item entrances. */
+
+.hr-mm-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 78px;
+  z-index: 35;
+  background: rgba(7, 9, 15, 0.22);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: hrMmBackdropIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hr-mm-backdrop[data-closing="true"] {
+  animation: hrMmBackdropOut 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+.hr-mm-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 40;
+  padding-top: 8px;
+  pointer-events: none;
+}
+
+.hr-mm-panel {
+  pointer-events: auto;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 24px;
+  transform-origin: top center;
+  animation: hrMmPanelIn 230ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hr-mm-panel[data-closing="true"] {
+  pointer-events: none;
+  animation: hrMmPanelOut 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@media (max-width: 1279px) {
+  .hr-mm-panel {
+    padding: 0 16px;
+  }
+}
+
+.hr-mm-surface {
+  position: relative;
+  background: #ffffff;
+  color: #07090f;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 24px 64px -12px rgba(7, 9, 15, 0.18),
+    0 4px 16px -4px rgba(7, 9, 15, 0.06);
+  overflow: hidden;
+  padding: 28px 32px;
+}
+
+.hr-mm-surface-scroll {
+  max-height: min(78vh, 720px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(52, 82, 255, 0.25) transparent;
+}
+
+/* Column headings matching clean editorial hierarchy */
+.hr-mm-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.hr-mm-col-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #07090f;
+}
+
+/* Clean interactive agency menu item / card */
+.hr-mm-item {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-decoration: none;
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: hrMmItemIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hr-mm-i, 0) * 24ms);
+}
+
+.hr-mm-item:hover,
+.hr-mm-item:focus-visible {
+  background: #f5f7ff;
+  border-color: rgba(52, 82, 255, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -12px rgba(52, 82, 255, 0.25);
+  outline: none;
+}
+
+.hr-mm-item:focus-visible {
+  box-shadow: 0 0 0 2px #3452ff;
+}
+
+/* Surface-tinted agency bento card (for Industries & Company 2-col grids) */
+.hr-mm-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8f9fc;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  text-decoration: none;
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: hrMmItemIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hr-mm-i, 0) * 22ms);
+}
+
+.hr-mm-card:hover,
+.hr-mm-card:focus-visible {
+  background: #ffffff;
+  border-color: rgba(52, 82, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(7, 9, 15, 0.14);
+  outline: none;
+}
+
+.hr-mm-card:focus-visible {
+  box-shadow: 0 0 0 2px #3452ff;
+}
+
+.hr-mm-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  color: #3452ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hr-mm-card:hover .hr-mm-icon,
+.hr-mm-card:focus-visible .hr-mm-icon {
+  background: #3452ff;
+  border-color: #3452ff;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* Micro pill tags matching reference translucent blue labels */
+.hr-mm-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(52, 82, 255, 0.08);
+  color: #3452ff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hr-mm-item:hover .hr-mm-tag {
+  background: #3452ff;
+  color: #ffffff;
+}
+
+/* Animated arrow nudge */
+.hr-mm-arrow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+.hr-mm-item:hover .hr-mm-arrow,
+.hr-mm-card:hover .hr-mm-arrow {
+  transform: translateX(3px);
+  opacity: 1;
+}
+
+/* Obsidian right spotlight panel matching reference hero & dark contrast sections */
+.hr-mm-spotlight {
+  position: relative;
+  border-radius: 16px;
+  background: #07090f;
+  color: #ffffff;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -14px rgba(7, 9, 15, 0.38);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: hrMmItemIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 80ms;
+}
+
+.hr-mm-spotlight::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(52, 82, 255, 0.36) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.hr-mm-spotlight-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 9999px;
+  background: #3452ff;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid #3452ff;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.hr-mm-spotlight-btn:hover,
+.hr-mm-spotlight-btn:focus-visible {
+  background: #2440eb;
+  border-color: #2440eb;
+  box-shadow: 0 12px 26px rgba(52, 82, 255, 0.42);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Location hub compact row */
+.hr-mm-loc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.hr-mm-loc-link:hover,
+.hr-mm-loc-link:focus-visible {
+  background: #f5f7ff;
+  color: #3452ff;
+  transform: translateX(2px);
+  outline: none;
+}
+
+/* Mobile Drawer Panel & Accordions */
+.hr-mob-drawer {
+  animation: hrMobDrawerIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hr-mob-sub {
+  animation: hrMobSubIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hrMmBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hrMmBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hrMmPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hrMmPanelOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+}
+
+@keyframes hrMmItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hrMobDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hrMobSubIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-mm-backdrop,
+  .hr-mm-backdrop[data-closing="true"],
+  .hr-mm-panel,
+  .hr-mm-panel[data-closing="true"],
+  .hr-mm-item,
+  .hr-mm-card,
+  .hr-mm-spotlight,
+  .hr-mob-drawer,
+  .hr-mob-sub {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+

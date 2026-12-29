@@ -5,11 +5,9 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   CheckCircle2,
   Clock,
-  Layers,
   ArrowRight,
   ShieldCheck,
-  Zap,
-  LucideIcon
+  LucideIcon,
 } from "lucide-react";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 
@@ -42,108 +40,123 @@ export function ServiceProcessTimeline({
     "Dedicated Scrum Master & Slack Access",
     "Continuous CI/CD Preview Environments",
     "Zero-Downtime Deployment SLA",
-    "Comprehensive IP & Source Code Transfer"
-  ]
+    "Comprehensive IP & Source Code Transfer",
+  ],
 }: ServiceProcessTimelineProps) {
   const [activeStep, setActiveStep] = useState(0);
+  const currentStep = steps[activeStep] || steps[0];
 
   return (
-    <section className="py-20 lg:py-28 bg-slate-50 relative overflow-hidden border-y border-slate-200/80">
+    <section className="hr-srv-section-cool border-y border-slate-200/70">
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-        
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-14 lg:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
-            <Clock size={14} className="text-emerald-600" />
+        <div className="max-w-3xl mx-auto text-center mb-14 lg:mb-16" data-srv-reveal="">
+          <div className="hr-srv-kicker-light">
+            <Clock size={13} />
             <span>{badgeText}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="hr-srv-h2 text-slate-950">
             {heading}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">
-              {highlightHeading}
-            </span>
+            <span className="hr-srv-h2-cobalt">{highlightHeading}</span>
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            {subheading}
-          </p>
+          <p className="hr-srv-lead mt-4 text-slate-600">{subheading}</p>
         </div>
 
-        {/* Phase selector tabs (mobile horizontal, desktop grid) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 mb-10">
+        {/* Phase selector tabs */}
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-8"
+          data-srv-stagger=""
+        >
           {steps.map((item, idx) => {
             const isSelected = activeStep === idx;
             return (
               <button
                 key={idx}
                 type="button"
+                data-srv-card=""
                 onClick={() => setActiveStep(idx)}
-                className={`p-3.5 sm:p-4 rounded-xl text-left transition-all duration-300 border flex flex-col justify-between ${
+                className={`p-4 rounded-2xl text-left transition-colors duration-200 border flex flex-col justify-between ${
                   isSelected
-                    ? "bg-slate-900 border-slate-900 text-white shadow-lg shadow-slate-900/10 -translate-y-0.5"
-                    : "bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/30"
+                    ? "bg-black border-black text-white shadow-lg"
+                    : "bg-white border-slate-200/80 text-slate-700 hover:border-[#3452ff]/45 hover:bg-white"
                 }`}
               >
-                <div className="flex items-center justify-between w-full mb-2">
+                <div className="flex items-center justify-between w-full mb-2.5 gap-1">
                   <span
-                    className={`font-mono text-xs font-extrabold px-1.5 py-0.5 rounded ${
-                      isSelected ? "bg-emerald-500 text-slate-950" : "bg-slate-100 text-slate-500"
+                    className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                      isSelected
+                        ? "bg-[#3452ff] text-white"
+                        : "bg-[#f0f2f6] text-slate-600"
                     }`}
                   >
                     PHASE {item.step}
                   </span>
-                  <span className={`text-[11px] font-medium ${isSelected ? "text-emerald-300" : "text-slate-400"}`}>
+                  <span
+                    className={`text-[11px] font-medium truncate ${
+                      isSelected ? "text-[#93c5fd]" : "text-slate-400"
+                    }`}
+                  >
                     {item.timeline}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-bold line-clamp-1">{item.title}</p>
+                <p
+                  className={`text-xs sm:text-sm font-medium line-clamp-1 ${
+                    isSelected ? "text-white" : "text-slate-900"
+                  }`}
+                >
+                  {item.title}
+                </p>
               </button>
             );
           })}
         </div>
 
-        {/* Active Stage Detailed Card */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden p-6 sm:p-10 lg:p-12 transition-all">
+        {/* Active Stage Detailed Panel */}
+        <div
+          data-srv-reveal=""
+          className="bg-white rounded-[26px] border border-slate-200/80 shadow-[0_24px_56px_-22px_rgba(15,23,42,0.12)] overflow-hidden p-6 sm:p-10 lg:p-12"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeStep}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22 }}
               className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start"
             >
-              {/* Left Column: Stage Overview */}
+              {/* Left Column */}
               <div className="lg:col-span-6 space-y-6">
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl sm:text-4xl font-mono font-black text-emerald-600">
-                    Phase {steps[activeStep].step}
+                  <span className="text-3xl sm:text-4xl font-mono font-semibold text-[#3452ff]">
+                    Phase {currentStep.step}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                    <Clock size={12} className="text-emerald-600" />
-                    {steps[activeStep].timeline}
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3452ff]/10 border border-[#3452ff]/25 text-[#2440eb] text-xs font-semibold">
+                    <Clock size={12} />
+                    {currentStep.timeline}
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                  {steps[activeStep].title}
+                <h3 className="text-2xl sm:text-3xl font-medium text-slate-950 tracking-tight">
+                  {currentStep.title}
                 </h3>
 
                 <p className="text-slate-600 text-base leading-relaxed">
-                  {steps[activeStep].desc}
+                  {currentStep.desc}
                 </p>
 
                 {/* Toolchain Badges */}
                 <div>
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2.5">
-                    Toolchain & Methodologies
+                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2.5">
+                    Toolchain &amp; Methodologies
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    {steps[activeStep].tools.map((tool, tIdx) => (
+                    {currentStep.tools.map((tool, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700"
+                        className="px-3 py-1 rounded-full bg-[#f0f2f6] border border-slate-200/70 text-xs font-medium text-slate-700"
                       >
                         {tool}
                       </span>
@@ -152,24 +165,27 @@ export function ServiceProcessTimeline({
                 </div>
               </div>
 
-              {/* Right Column: Tangible Deliverables */}
-              <div className="lg:col-span-6 bg-slate-50/80 rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col justify-between h-full">
+              {/* Right Column */}
+              <div className="lg:col-span-6 bg-[#f0f2f6] rounded-2xl p-6 sm:p-7 border border-slate-200/60 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck size={15} className="text-emerald-600" />
-                      Milestone Deliverables & QA Gate
+                    <span className="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                      <ShieldCheck size={15} className="text-[#3452ff]" />
+                      Milestone Deliverables &amp; QA Gate
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-[#2440eb] border border-[#3452ff]/25">
                       Sign-off Required
                     </span>
                   </div>
 
                   <ul className="space-y-3.5 my-4">
-                    {steps[activeStep].deliverables.map((item, dIdx) => (
+                    {currentStep.deliverables.map((item, dIdx) => (
                       <li key={dIdx} className="flex items-start gap-3">
-                        <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                        <span className="text-sm font-semibold text-slate-800 leading-snug">
+                        <CheckCircle2
+                          size={18}
+                          className="text-[#3452ff] shrink-0 mt-0.5"
+                        />
+                        <span className="text-sm font-medium text-slate-800 leading-snug">
                           {item}
                         </span>
                       </li>
@@ -177,13 +193,14 @@ export function ServiceProcessTimeline({
                   </ul>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="text-xs text-slate-500 font-medium">
                     Stage {activeStep + 1} of {steps.length} in project lifecycle
                   </div>
                   <button
+                    type="button"
                     onClick={() => openEnquiryModal()}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-md shrink-0"
+                    className="hr-srv-btn-dark shrink-0"
                   >
                     <span>Request Custom Roadmap</span>
                     <ArrowRight size={13} />
@@ -194,18 +211,23 @@ export function ServiceProcessTimeline({
           </AnimatePresence>
         </div>
 
-        {/* Quality Gates Footer */}
-        <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+        {/* Quality Gates Strip */}
+        <div
+          data-srv-reveal=""
+          className="mt-6 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/80"
+        >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {qualityGates.map((gate, gIdx) => (
-              <div key={gIdx} className="flex items-center gap-2.5 text-xs font-bold text-slate-800">
-                <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
+              <div
+                key={gIdx}
+                className="flex items-center gap-2.5 text-xs font-medium text-slate-800"
+              >
+                <ShieldCheck size={16} className="text-[#3452ff] shrink-0" />
                 <span>{gate}</span>
               </div>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

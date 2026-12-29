@@ -255,37 +255,33 @@ export function RegionalDelhiSeoSection() {
   );
 
   return (
-    <section className="py-20 lg:py-28 bg-[#031d16] text-white relative overflow-hidden border-y border-emerald-900/60">
-      
-      {/* Background Decorative Ambient Glow */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:32px_32px] opacity-10 pointer-events-none" />
+    <section className="hr-srv-section-dark border-y border-white/10">
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full opacity-35 blur-[130px]"
+        style={{ background: "radial-gradient(circle, #3452ff 0%, transparent 72%)" }}
+      />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-        
         {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <MapPin size={13} className="text-emerald-400" />
-            <span>Regional Engineering Hub • Delhi NCR & Noida</span>
+        <div className="text-center max-w-4xl mx-auto mb-14" data-srv-reveal="">
+          <div className="hr-srv-kicker-dark">
+            <MapPin size={13} />
+            <span>Regional Engineering Hub &bull; Delhi NCR &amp; Noida</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+          <h2 className="hr-srv-h2 text-white">
             Best Web Development Company in{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
-              Delhi NCR & Noida
-            </span>
+            <span className="hr-srv-h2-glow">Delhi NCR &amp; Noida</span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            HiveRift is recognized as a top-rated <strong className="text-white">website development agency in Delhi</strong> and premier <strong className="text-white">web development company in Noida</strong>. We build custom web applications, responsive corporate websites, high-converting eCommerce stores, and enterprise platforms with clear milestone scoping and guaranteed performance.
+          <p className="hr-srv-lead mt-4 text-slate-300/85 max-w-3xl mx-auto">
+            HiveRift is a <strong className="text-white">website development agency in Delhi</strong> and <strong className="text-white">web development company in Noida</strong>. We build custom web applications, responsive corporate websites, conversion-focused eCommerce stores, and enterprise platforms with clear milestone scoping and measurable engineering quality.
           </p>
 
-          <div className="mt-4">
+          <div className="mt-5">
             <Link
               href="/website-development-company-in-dwarka"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-300 hover:text-emerald-200 underline underline-offset-4 transition-colors"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#93c5fd] hover:text-white underline underline-offset-4 transition-colors"
             >
               <MapPin size={14} />
               <span>Sector 8, Dwarka, New Delhi Studio &amp; Local Services</span>
@@ -306,14 +302,15 @@ export function RegionalDelhiSeoSection() {
               return (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-lg shadow-emerald-500/25 scale-[1.02]"
-                      : "bg-[#063326]/80 hover:bg-[#084232] text-slate-300 border border-emerald-800/60"
+                      ? "bg-[#3452ff] text-white"
+                      : "bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 border border-white/12"
                   }`}
                 >
-                  <Icon size={14} className={isActive ? "text-slate-950" : "text-emerald-400"} />
+                  <Icon size={14} className={isActive ? "text-white" : "text-[#93c5fd]"} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -321,14 +318,14 @@ export function RegionalDelhiSeoSection() {
           </div>
         </div>
 
-        {/* Tab 1: Website Development Cost & Pricing in Delhi NCR */}
+        {/* Tab 1 */}
         {activeTab === "pricing" && (
           <div className="space-y-8 animate-fadeIn">
-            <div className="bg-[#05281e]/90 border border-emerald-800/80 rounded-2xl p-6 sm:p-8 backdrop-blur-md">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-emerald-800/60">
+            <div className="bg-white/[0.03] border border-white/12 rounded-[26px] p-6 sm:p-8">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
-                    <Layers className="text-emerald-400" size={24} />
+                  <h3 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
+                    <Layers className="text-[#93c5fd]" size={22} />
                     <span>Website Designing Company in Delhi with Package Scope Transparency</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 mt-1">
@@ -336,68 +333,69 @@ export function RegionalDelhiSeoSection() {
                   </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => openEnquiryModal()}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md transition-all self-start md:self-auto cursor-pointer"
+                  className="hr-srv-btn-cobalt self-start md:self-auto"
                 >
                   <span>Request Custom Scope</span>
                   <ArrowRight size={13} />
                 </button>
               </div>
 
-              {/* Pricing Cards Grid */}
               <div className="grid md:grid-cols-3 gap-6 pt-6">
                 {PRICING_TIERS.map((tier, idx) => (
                   <div
                     key={idx}
-                    className={`rounded-2xl p-6 relative flex flex-col justify-between transition-all ${
+                    className={`rounded-2xl p-6 relative flex flex-col justify-between transition-colors ${
                       tier.popular
-                        ? "bg-gradient-to-b from-[#094031] to-[#05281e] border-2 border-emerald-400 shadow-xl shadow-emerald-900/40"
-                        : "bg-[#063326]/70 border border-emerald-800/60 hover:border-emerald-600/60"
+                        ? "bg-gradient-to-b from-[#0e1942] to-[#080d1f] border border-[#3452ff]/60 shadow-2xl"
+                        : "bg-white/[0.025] border border-white/10 hover:border-white/25"
                     }`}
                   >
                     {tier.popular && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-sm">
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#ffc444] text-black text-[10px] font-semibold uppercase tracking-wider">
                         Most Popular in Delhi NCR
                       </span>
                     )}
 
                     <div>
-                      <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                      <div className="text-[11px] font-mono font-semibold text-[#93c5fd] uppercase tracking-wider mb-2">
                         {tier.targetKeyword}
                       </div>
-                      <h4 className="text-lg font-black text-white leading-snug mb-3">
+                      <h4 className="text-lg font-medium text-white leading-snug mb-3">
                         {tier.title}
                       </h4>
                       <p className="text-xs text-slate-300 mb-5 leading-relaxed">
                         {tier.summary}
                       </p>
 
-                      <div className="bg-[#031d16] rounded-xl p-4 border border-emerald-900/80 mb-5">
-                        <div className="text-lg font-black text-emerald-400 uppercase tracking-wide">
+                      <div className="bg-black/50 rounded-xl p-4 border border-white/10 mb-5">
+                        <div className="text-lg font-semibold text-[#ffc444] uppercase tracking-wide">
                           {tier.packageTier}
                         </div>
-                        <div className="text-xs text-emerald-300/80 font-mono mt-1">
-                          Tailored Milestone Scope • Delivery in {tier.deliveryTime}
+                        <div className="text-xs text-slate-300 font-mono mt-1">
+                          Tailored Milestone Scope &bull; Delivery in {tier.deliveryTime}
                         </div>
                       </div>
 
                       <div className="space-y-2.5 text-xs text-slate-200">
                         {tier.features.map((feat, fIdx) => (
                           <div key={fIdx} className="flex items-start gap-2">
-                            <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 size={14} className="text-[#93c5fd] shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-emerald-800/60">
+                    <div className="pt-6 mt-6 border-t border-white/10">
                       <button
+                        type="button"
                         onClick={() => openEnquiryModal()}
-                        className={`w-full py-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                        className={`w-full py-3 rounded-full font-semibold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                           tier.popular
-                            ? "bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-md"
-                            : "bg-[#094031] hover:bg-[#0c5240] text-emerald-200 border border-emerald-700/60"
+                            ? "bg-[#3452ff] hover:bg-[#2440eb] text-white"
+                            : "bg-white/10 hover:bg-white text-white hover:text-black border border-white/15"
                         }`}
                       >
                         <span>Request Package Scope</span>
@@ -408,9 +406,8 @@ export function RegionalDelhiSeoSection() {
                 ))}
               </div>
 
-              {/* Informative Cost Note */}
-              <div className="mt-8 p-4 rounded-xl bg-[#031d16] border border-emerald-800/60 text-xs text-slate-300 flex items-start gap-3">
-                <HelpCircle size={18} className="text-emerald-400 shrink-0 mt-0.5" />
+              <div className="mt-8 p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-slate-300 flex items-start gap-3">
+                <HelpCircle size={18} className="text-[#93c5fd] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white">Factors impacting website development scope in Delhi NCR:</strong> Total number of dynamic templates, database complexity, ERP/CRM integrations, custom payment gateways, and custom AI/LLM integrations. Contact our engineering team for an exact itemized scope of work.
                 </div>
@@ -419,24 +416,24 @@ export function RegionalDelhiSeoSection() {
           </div>
         )}
 
-        {/* Tab 2: Technology Frameworks (React, Next.js, Laravel, WordPress, PHP) */}
+        {/* Tab 2 */}
         {activeTab === "tech" && (
           <div className="space-y-6 animate-fadeIn">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {TECH_SPECIALIZATIONS.map((spec, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#05281e]/90 border border-emerald-800/80 hover:border-emerald-500/80 rounded-2xl p-6 transition-all group flex flex-col justify-between"
+                  className="hr-srv-card-dark p-6 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold uppercase">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#3452ff]/20 text-[#93c5fd] text-[10px] font-mono font-semibold uppercase border border-[#3452ff]/35">
                         {spec.badge}
                       </span>
-                      <Code2 size={18} className="text-emerald-400 group-hover:rotate-12 transition-transform" />
+                      <Code2 size={18} className="text-[#93c5fd]" />
                     </div>
 
-                    <h4 className="text-base font-black text-white group-hover:text-emerald-300 transition-colors mb-2">
+                    <h4 className="text-base font-medium text-white mb-2">
                       {spec.tech}
                     </h4>
 
@@ -448,7 +445,7 @@ export function RegionalDelhiSeoSection() {
                       {spec.specs.map((s, sIdx) => (
                         <span
                           key={sIdx}
-                          className="px-2 py-0.5 rounded-md bg-[#031d16] text-[10px] text-emerald-300 font-mono border border-emerald-900"
+                          className="px-2.5 py-0.5 rounded-full bg-white/[0.05] text-[10px] text-slate-200 font-mono border border-white/10"
                         >
                           {s}
                         </span>
@@ -456,13 +453,14 @@ export function RegionalDelhiSeoSection() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-emerald-800/60 flex items-center justify-between">
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <span className="text-[11px] font-mono text-slate-400">
                       #{spec.keyword.replace(/\s+/g, "_")}
                     </span>
                     <button
+                      type="button"
                       onClick={() => openEnquiryModal()}
-                      className="text-xs font-bold text-emerald-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[#93c5fd] hover:text-white flex items-center gap-1 cursor-pointer"
                     >
                       <span>Consult</span>
                       <ArrowRight size={12} />
@@ -474,13 +472,13 @@ export function RegionalDelhiSeoSection() {
           </div>
         )}
 
-        {/* Tab 3: Local Coverage & Near Me Areas */}
+        {/* Tab 3 */}
         {activeTab === "locations" && (
           <div className="space-y-6 animate-fadeIn">
-            <div className="bg-[#05281e]/90 border border-emerald-800/80 rounded-2xl p-6 sm:p-8">
+            <div className="bg-white/[0.03] border border-white/12 rounded-[26px] p-6 sm:p-8">
               <div className="max-w-2xl mb-6">
-                <h3 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-                  <MapPin className="text-emerald-400" size={22} />
+                <h3 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2">
+                  <MapPin className="text-[#93c5fd]" size={22} />
                   <span>Looking for a Website Development Company Near Me?</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 mt-1">
@@ -492,32 +490,32 @@ export function RegionalDelhiSeoSection() {
                 {LOCAL_COVERAGE_HUBS.map((hub, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-xl bg-[#063326]/80 border border-emerald-800/70 hover:border-emerald-500/70 transition-all flex flex-col justify-between"
+                    className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#3452ff]/50 transition-colors flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <Link href={hub.href} className="font-bold text-sm text-white hover:text-emerald-300 flex items-center gap-2 transition-colors">
-                          <Building2 size={16} className="text-emerald-400" />
+                        <Link href={hub.href} className="font-semibold text-sm text-white hover:text-[#93c5fd] flex items-center gap-2 transition-colors">
+                          <Building2 size={16} className="text-[#93c5fd]" />
                           <span>{hub.region}</span>
                         </Link>
-                        <span className="text-[10px] font-mono text-emerald-400 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800">
+                        <span className="text-[10px] font-mono text-[#c7d5ff] px-2.5 py-0.5 rounded-full bg-[#3452ff]/20 border border-[#3452ff]/40">
                           Active Hub
                         </span>
                       </div>
 
                       <p className="text-xs text-slate-300 leading-relaxed mb-3">
-                        <strong className="text-emerald-300">Key Business Districts:</strong> {hub.areas}
+                        <strong className="text-white">Key Business Districts:</strong> {hub.areas}
                       </p>
                     </div>
 
-                    <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between pt-2 border-t border-emerald-900/60">
+                    <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between pt-2 border-t border-white/10">
                       <div className="flex items-center gap-1">
                         <span>Mapped keyword:</span>
-                        <Link href={hub.href} className="text-emerald-400 font-bold hover:underline">
+                        <Link href={hub.href} className="text-[#93c5fd] font-semibold hover:underline">
                           {hub.keyword}
                         </Link>
                       </div>
-                      <Link href={hub.href} className="text-emerald-400 hover:text-white flex items-center gap-0.5 text-xs font-bold">
+                      <Link href={hub.href} className="text-[#93c5fd] hover:text-white flex items-center gap-0.5 text-xs font-semibold">
                         <span>Explore</span>
                         <ArrowRight size={11} />
                       </Link>
@@ -526,14 +524,13 @@ export function RegionalDelhiSeoSection() {
                 ))}
               </div>
 
-              {/* Direct Office & Meeting Booking */}
-              <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-emerald-950 via-[#063b2c] to-emerald-950 border border-emerald-600/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="mt-8 p-6 rounded-2xl bg-black/60 border border-[#3452ff]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#3452ff] text-white flex items-center justify-center shrink-0">
                     <Laptop size={22} />
                   </div>
                   <div>
-                    <h5 className="font-extrabold text-white text-sm">
+                    <h5 className="font-semibold text-white text-sm">
                       Visit Our New Delhi Headquarters or Schedule a Video Walkthrough
                     </h5>
                     <p className="text-xs text-slate-300 mt-0.5">
@@ -545,15 +542,16 @@ export function RegionalDelhiSeoSection() {
                 <div className="flex items-center gap-3 shrink-0">
                   <a
                     href="tel:+918814930229"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#03241b] hover:bg-[#053628] text-white text-xs font-bold border border-emerald-700/80 transition-all"
+                    className="hr-srv-btn-outline-light py-2.5 px-4 text-xs"
                   >
-                    <PhoneCall size={13} className="text-emerald-400" />
+                    <PhoneCall size={13} className="text-[#ffc444]" />
                     <span>88149 30229</span>
                   </a>
 
                   <button
+                    type="button"
                     onClick={() => openEnquiryModal()}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition-all shadow-md cursor-pointer"
+                    className="hr-srv-btn-cobalt py-2.5 px-5 text-xs"
                   >
                     <span>Book In-Person Meeting</span>
                     <ArrowRight size={13} />
@@ -564,23 +562,21 @@ export function RegionalDelhiSeoSection() {
           </div>
         )}
 
-        {/* Tab 4: Search Index & Keyword Cloud */}
+        {/* Tab 4 */}
         {activeTab === "keywords" && (
           <div className="space-y-6 animate-fadeIn">
-            <div className="bg-[#05281e]/90 border border-emerald-800/80 rounded-2xl p-6 sm:p-8">
-              
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-emerald-800/60">
+            <div className="bg-white/[0.03] border border-white/12 rounded-[26px] p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-                    <Search className="text-emerald-400" size={22} />
-                    <span>Delhi NCR & Pan-India Web Engineering Search Index</span>
+                  <h3 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2">
+                    <Search className="text-[#93c5fd]" size={22} />
+                    <span>Delhi NCR &amp; Pan-India Web Engineering Search Index</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 mt-1">
                     Explore all 50 verified service capabilities and localized specializations supported by HiveRift.
                   </p>
                 </div>
 
-                {/* Filter Search Input */}
                 <div className="relative w-full sm:w-64">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
                   <input
@@ -588,35 +584,32 @@ export function RegionalDelhiSeoSection() {
                     value={filterText}
                     onChange={(e) => setFilterText(e.target.value)}
                     placeholder="Search keywords..."
-                    className="w-full pl-9 pr-3 py-2 bg-[#031d16] border border-emerald-800 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+                    className="w-full pl-9 pr-3 py-2 bg-black border border-white/20 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#3452ff]"
                   />
                 </div>
               </div>
 
-              {/* Tag Cloud */}
-              <div className="flex flex-wrap gap-2 max-h-[380px] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="flex flex-wrap gap-2 max-h-[380px] overflow-y-auto pr-2">
                 {filteredPills.map((phrase, idx) => (
                   <Link
                     key={idx}
                     href={getKeywordHref(phrase)}
-                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#063326] hover:bg-emerald-500 text-xs text-slate-300 hover:text-slate-950 border border-emerald-800/80 hover:border-emerald-400 transition-all cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-[#3452ff] text-xs text-slate-200 hover:text-white border border-white/12 hover:border-[#3452ff] transition-colors cursor-pointer"
                   >
-                    <span className="text-[10px] text-emerald-400 group-hover:text-slate-950 font-mono">#{idx + 1}</span>
+                    <span className="text-[10px] text-[#93c5fd] group-hover:text-white font-mono">#{idx + 1}</span>
                     <span className="font-medium capitalize">{phrase}</span>
                     <ArrowRight size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-emerald-800/60 flex items-center justify-between text-xs text-slate-400">
+              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
                 <span>Showing {filteredPills.length} of {SEO_KEYWORD_PILLS.length} optimized search indexes</span>
-                <span className="text-emerald-400 font-semibold">100% Crawlable Semantic HTML5</span>
+                <span className="text-[#93c5fd] font-medium">100% Crawlable Semantic HTML5</span>
               </div>
-
             </div>
           </div>
         )}
-
       </div>
     </section>
   );

@@ -76,10 +76,10 @@ export async function POST(req: Request) {
       
       {/* 1. Responsive Technical Authority Pill Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 px-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 shadow-sm text-xs font-bold text-white">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-[#6382ff]/40 shadow-sm text-xs font-bold text-white">
+          <span className="w-2 h-2 rounded-full bg-[#6382ff] animate-pulse shrink-0" />
           <span>Server-Side CAPI & First-Party Attribution</span>
-          <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
+          <span className="text-[10px] text-[#93c5fd] font-mono bg-[#3452ff]/15 px-1.5 py-0.5 rounded border border-[#6382ff]/35">
             Interactive ROAS Simulator
           </span>
         </div>
@@ -90,7 +90,7 @@ export async function POST(req: Request) {
         </div>
 
         <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 shadow-sm text-xs font-bold text-slate-300">
-          <ShieldCheck size={13} className="text-emerald-400" />
+          <ShieldCheck size={13} className="text-[#93c5fd]" />
           <span>Zero Fluff • Transparent Revenue Attribution</span>
         </div>
       </div>
@@ -104,7 +104,7 @@ export async function POST(req: Request) {
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-rose-500/80" />
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            <div className="w-3 h-3 rounded-full bg-[#6382ff]/85" />
             <span className="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline-block">
               growth.engine // attribution_model_first_party
             </span>
@@ -114,7 +114,7 @@ export async function POST(req: Request) {
             <button
               onClick={() => setActiveTab("simulator")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "simulator" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "simulator" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <BarChart3 size={13} />
@@ -123,7 +123,7 @@ export async function POST(req: Request) {
             <button
               onClick={() => setActiveTab("capi")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "capi" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "capi" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Code2 size={13} />
@@ -132,7 +132,7 @@ export async function POST(req: Request) {
             <button
               onClick={() => setActiveTab("vitals")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "vitals" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "vitals" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Activity size={13} />
@@ -140,8 +140,8 @@ export async function POST(req: Request) {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-2 text-[11px] font-mono text-[#93c5fd]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff] animate-pulse" />
             <span>Organic Search Strategy</span>
           </div>
 
@@ -160,7 +160,7 @@ export async function POST(req: Request) {
                 {/* Budget Slider */}
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-slate-300 font-bold flex items-center gap-1">
-                    <Sliders size={13} className="text-emerald-400" />
+                    <Sliders size={13} className="text-[#93c5fd]" />
                     Monthly Ad Budget:
                   </span>
                   {currency === "INR" ? (
@@ -171,7 +171,7 @@ export async function POST(req: Request) {
                       step="25000"
                       value={adSpendInr}
                       onChange={(e) => setAdSpendInr(Number(e.target.value))}
-                      className="w-24 sm:w-36 accent-emerald-500 cursor-pointer"
+                      className="w-24 sm:w-36 accent-[#3452ff] cursor-pointer"
                     />
                   ) : (
                     <input
@@ -181,10 +181,10 @@ export async function POST(req: Request) {
                       step="1000"
                       value={adSpendUsd}
                       onChange={(e) => setAdSpendUsd(Number(e.target.value))}
-                      className="w-24 sm:w-36 accent-emerald-500 cursor-pointer"
+                      className="w-24 sm:w-36 accent-[#3452ff] cursor-pointer"
                     />
                   )}
-                  <span className="font-mono text-xs text-emerald-400 font-bold">
+                  <span className="font-mono text-xs text-[#93c5fd] font-bold">
                     {currency === "INR" ? `₹${adSpendInr.toLocaleString("en-IN")}` : `$${adSpendUsd.toLocaleString()}`}
                   </span>
                 </div>
@@ -195,7 +195,7 @@ export async function POST(req: Request) {
                     type="button"
                     onClick={() => setCurrency("INR")}
                     className={`px-2.5 py-1 rounded-lg transition-all ${
-                      currency === "INR" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                      currency === "INR" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
                     }`}
                   >
                     ₹ INR
@@ -204,7 +204,7 @@ export async function POST(req: Request) {
                     type="button"
                     onClick={() => setCurrency("USD")}
                     className={`px-2.5 py-1 rounded-lg transition-all ${
-                      currency === "USD" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                      currency === "USD" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
                     }`}
                   >
                     $ USD
@@ -217,7 +217,7 @@ export async function POST(req: Request) {
                     onClick={() => setChannel("omni")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                       channel === "omni"
-                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                        ? "bg-[#3452ff]/20 text-[#c7d5ff] border border-[#6382ff]/40"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -237,7 +237,7 @@ export async function POST(req: Request) {
                     onClick={() => setChannel("meta")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                       channel === "meta"
-                        ? "bg-teal-500/20 text-teal-300 border border-teal-500/40"
+                        ? "bg-indigo-500/20 text-indigo-200 border border-indigo-400/40"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -251,16 +251,16 @@ export async function POST(req: Request) {
               <div className="grid sm:grid-cols-3 gap-4">
                 
                 {/* 1. Projected Pipeline */}
-                <div className="p-5 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-emerald-500/30 shadow-xl flex flex-col justify-between">
+                <div className="p-5 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-[#6382ff]/35 shadow-xl flex flex-col justify-between">
                   <div>
-                    <span className="text-[11px] font-mono uppercase text-emerald-400 tracking-wider block mb-1">
+                    <span className="text-[11px] font-mono uppercase text-[#93c5fd] tracking-wider block mb-1">
                       Projected Pipeline Revenue
                     </span>
                     <div className="text-3xl font-black font-mono text-white mt-1">
                       {currency === "INR" ? `₹${projectedRevenue.toLocaleString("en-IN")}` : `$${projectedRevenue.toLocaleString()}`}
                     </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-emerald-300 flex items-center gap-1 font-semibold">
+                  <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-[#c7d5ff] flex items-center gap-1 font-semibold">
                     <CheckCircle2 size={12} />
                     <span>{roasMultiplier}x Target Blended ROAS</span>
                   </div>
@@ -284,10 +284,10 @@ export async function POST(req: Request) {
                 {/* 3. First-Party Tracking Health */}
                 <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
                   <div>
-                    <span className="text-[11px] font-mono uppercase text-teal-400 tracking-wider block mb-1">
+                    <span className="text-[11px] font-mono uppercase text-indigo-300 tracking-wider block mb-1">
                       Attribution Match Quality
                     </span>
-                    <div className="text-3xl font-black font-mono text-emerald-400 mt-1">
+                    <div className="text-3xl font-black font-mono text-[#93c5fd] mt-1">
                       9.8 / 10
                     </div>
                   </div>
@@ -305,7 +305,7 @@ export async function POST(req: Request) {
           {activeTab === "capi" && (
             <div className="w-full max-w-2xl bg-slate-950 rounded-2xl border border-slate-800 p-4 sm:p-6 font-mono text-xs text-slate-300">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-                <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className="text-[#93c5fd] font-bold flex items-center gap-1.5">
                   <Code2 size={14} />
                   telemetry/meta_capi_webhook.ts
                 </span>
@@ -313,7 +313,7 @@ export async function POST(req: Request) {
                   onClick={handleCopy}
                   className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] flex items-center gap-1 transition-colors"
                 >
-                  {copiedCode ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedCode ? <Check size={12} className="text-[#93c5fd]" /> : <Copy size={12} />}
                   <span>{copiedCode ? "Copied" : "Copy Source"}</span>
                 </button>
               </div>
@@ -340,7 +340,7 @@ export async function POST(req: Request) {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="96, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -352,7 +352,7 @@ export async function POST(req: Request) {
                     <span className="absolute font-mono font-black text-white text-[10px]">ROAS</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Campaign Reporting</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">User-Defined Inputs</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">User-Defined Inputs</span>
                 </div>
 
                 {/* 2. CAC Reduction */}
@@ -394,7 +394,7 @@ export async function POST(req: Request) {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="85, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -406,7 +406,7 @@ export async function POST(req: Request) {
                     <span className="absolute font-mono font-black text-white text-[10px]">SEO</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Organic Lift</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">High-Intent SEO</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">High-Intent SEO</span>
                 </div>
 
                 {/* 4. Match Rate */}
@@ -421,7 +421,7 @@ export async function POST(req: Request) {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-teal-400"
+                        className="text-indigo-300"
                         strokeDasharray="99.4, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -433,7 +433,7 @@ export async function POST(req: Request) {
                     <span className="absolute font-mono font-black text-white text-base">99.4%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Match Quality</span>
-                  <span className="text-[10px] text-teal-400 font-mono">Server-Side Verified</span>
+                  <span className="text-[10px] text-indigo-300 font-mono">Server-Side Verified</span>
                 </div>
 
               </div>

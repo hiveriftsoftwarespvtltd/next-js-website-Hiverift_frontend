@@ -1,9 +1,10 @@
 import { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { blogPosts } from "@/app/data/blogData";
 import BlogDetailContent from "./BlogDetailContent";
 import { createArticleSchema, createBreadcrumbSchema } from "@/app/config/schema";
 import { getBlogByIdFromApi } from "@/app/actions/adminActions";
+import { truncateMetaDescription } from "@/app/utils/seo";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -30,24 +31,53 @@ function getCanonicalBlogUrl(post: { id: string | number; slug?: string; seo?: {
   return custom;
 }
 
+function formatBlogMetaTitle(rawTitle: string): string {
+  const clean = rawTitle.replace(/\s*\|\s*HiveRift(?:\s+Blog)?\s*$/i, "").replace(/\s+/g, " ").trim();
+  const suffix = " | HiveRift";
+  if (clean.length + suffix.length <= 65) {
+    return `${clean}${suffix}`;
+  }
+  let cut = clean.slice(0, 65 - suffix.length);
+  const lastSpace = cut.lastIndexOf(" ");
+  if (lastSpace > 25) cut = cut.slice(0, lastSpace);
+  cut = cut.replace(/[,;:\-–—&\s]+$/g, "");
+  return `${cut}${suffix}`;
+}
+
+function isPlaceholderDescription(value?: string): boolean {
+  const v = (value || "").trim();
+  if (v.length < 40) return true;
+  if (/^(updated\b|test\b|placeholder\b|sample\b)/i.test(v)) return true;
+  return false;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const post = await resolveBlogPost(id);
 
   if (!post) {
     return {
-      title: "Article Details | HiveRift Blog",
-      description: "Read latest articles and insights on HiveRift Blog.",
+      title: "Article Details | HiveRift",
+      description: "Read latest software engineering, SEO, and digital growth insights on HiveRift.",
       robots: { index: false, follow: true },
     };
   }
 
-  const metaTitle = post.seo?.metaTitle || `${post.title} | HiveRift Blog`;
-  const metaDescription = post.seo?.metaDescription || post.desc;
+  const metaTitle = formatBlogMetaTitle(post.seo?.metaTitle || post.title);
+  const rawDescCandidate = !isPlaceholderDescription(post.seo?.metaDescription)
+    ? post.seo!.metaDescription!
+    : !isPlaceholderDescription(post.desc)
+      ? post.desc
+      : !isPlaceholderDescription(post.content?.intro)
+        ? post.content!.intro!
+        : `${post.title} — practical engineering and digital growth insights from HiveRift Softwares Pvt. Ltd.`;
+  const metaDescription = truncateMetaDescription(rawDescCandidate);
   const canonicalUrl = getCanonicalBlogUrl(post);
   const ogTitle = post.seo?.ogTitle || post.title;
-  const ogDescription = post.seo?.ogDescription || post.desc;
-  const ogImage = post.seo?.ogImage || post.image;
+  const ogDescription = truncateMetaDescription(
+    !isPlaceholderDescription(post.seo?.ogDescription) ? post.seo!.ogDescription! : rawDescCandidate
+  );
+  const ogImage = post.seo?.ogImage || post.image || "https://hiverift.com/pages/about/about-hero.webp";
 
   return {
     title: metaTitle,
@@ -90,40 +120,25 @@ export default async function BlogDetailPage({ params }: Props) {
     permanentRedirect(`/blog/${post.slug}`);
   }
 
-  const initialPost = post || {
-    id: id,
-    title: "Loading Article...",
-    category: "Insights",
-    date: "Recent",
-    readTime: "5 min read",
-    author: "HiveRift Team",
-    authorRole: "Tech Insights",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop&q=80",
-    desc: "Fetching article content from HiveRift backend...",
-    content: {
-      intro: "Loading full article details...",
-      keyTakeaways: ["HiveRift Engineering", "Scalable Digital Solutions"],
-      sections: [{ heading: "Overview", text: "Loading article body..." }],
-      quote: "Delivering innovative digital solutions worldwide.",
-      conclusion: "Thank you for reading HiveRift insights."
-    }
-  };
+  if (!post) {
+    notFound();
+  }
 
-  const articleSchema = post
-    ? createArticleSchema({
-        title: post.seo?.metaTitle || post.title,
-        description: post.seo?.metaDescription || post.desc,
-        url: `/blog/${post.slug || post.id}`,
-        image: post.image,
-        datePublished: post.date,
-        authorName: post.author,
-      })
-    : null;
+  const initialPost = post;
+
+  const articleSchema = createArticleSchema({
+    title: post.seo?.metaTitle || post.title,
+    description: post.seo?.metaDescription || post.desc,
+    url: `https://hiverift.com/blog/${post.slug || post.id}`,
+    image: post.image,
+    datePublished: post.date,
+    authorName: post.author,
+  });
 
   const breadcrumbSchema = createBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Blog", url: "/blog" },
-    { name: post ? post.title : "Article", url: `/blog/${post?.slug || id}` },
+    { name: post.title, url: `/blog/${post.slug || id}` },
   ]);
 
   const allFaqs = post?.faqs?.length ? post.faqs : (post?.content?.faqs?.length ? post.content.faqs : []);

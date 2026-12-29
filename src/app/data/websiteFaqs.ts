@@ -54,7 +54,7 @@ export const WEBSITE_CORE_FAQS: WebsiteFaqItem[] = [
       "Yes. We build custom web platforms using modern frameworks such as React, Next.js, PHP, and Laravel, as well as WordPress and Shopify or WooCommerce stores depending on your operational needs.",
     answerSegments: [
       {
-        text: "Yes. We recommend the technology stack based on your goals—building fast custom frontends (React / Next.js / PHP / Laravel) for scalable web platforms as well as WordPress and Shopify/WooCommerce stores when easy in-house content or catalog management is preferred.",
+        text: "Yes. We recommend the technology stack based on your goals, building fast custom frontends (React / Next.js / PHP / Laravel) for scalable web platforms as well as WordPress and Shopify/WooCommerce stores when easy in-house content or catalog management is preferred.",
       },
     ],
   },

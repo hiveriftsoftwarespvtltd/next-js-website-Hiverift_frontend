@@ -133,8 +133,8 @@ export function WebTechCanvas() {
         const py = n1.y + (n2.y - n1.y) * pkt.progress;
 
         ctx.beginPath();
-        ctx.fillStyle = "#10b981";
-        ctx.shadowColor = "#34d399";
+        ctx.fillStyle = "#3452ff";
+        ctx.shadowColor = "#93c5fd";
         ctx.shadowBlur = 8;
         ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fill();

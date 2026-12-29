@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import DwarkaLandingContent from "./DwarkaLandingContent";
 import { DWARKA_FAQS } from "./dwarkaData";
 import { createBreadcrumbSchema, siteConfig } from "@/app/config/schema";
+import { IS_STAGING, STAGING_ROBOTS_META } from "@/app/utils/seo";
 
 const PAGE_URL = "https://hiverift.com/website-development-company-in-dwarka";
 
@@ -17,10 +18,12 @@ export const metadata: Metadata = {
     "website design company in Dwarka New Delhi",
     "React Next.js developer Dwarka Delhi",
   ],
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: IS_STAGING
+    ? STAGING_ROBOTS_META
+    : {
+        index: true,
+        follow: true,
+      },
   alternates: {
     canonical: PAGE_URL,
   },
@@ -37,7 +40,7 @@ export const metadata: Metadata = {
         url: "https://hiverift.com/delhi-ncr-network-map.png",
         width: 1024,
         height: 341,
-        alt: "HiveRift — Website Development Company in Sector 8, Dwarka, New Delhi",
+        alt: "HiveRift - Website Development Company in Sector 8, Dwarka, New Delhi",
       },
     ],
   },
@@ -59,7 +62,7 @@ export default function DwarkaWebsiteDevelopmentPage() {
     url: PAGE_URL,
     logo: siteConfig.logo,
     image: "https://hiverift.com/delhi-ncr-network-map.png",
-    telephone: "+91-8814930229",
+    telephone: siteConfig.phone,
     email: siteConfig.email,
     priceRange: "₹25,000 - ₹5,00,000+",
     address: {

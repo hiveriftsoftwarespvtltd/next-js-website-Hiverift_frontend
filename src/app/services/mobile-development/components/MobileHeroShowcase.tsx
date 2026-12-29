@@ -63,10 +63,10 @@ class LocalFirstRepository {
       
       {/* 1. Responsive Technical Authority Pill Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 px-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 shadow-sm text-xs font-bold text-white">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-[#6382ff]/40 shadow-sm text-xs font-bold text-white">
+          <span className="w-2 h-2 rounded-full bg-[#6382ff] animate-pulse shrink-0" />
           <span>Flutter & React Native Enterprise</span>
-          <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
+          <span className="text-[10px] text-[#93c5fd] font-mono bg-[#3452ff]/15 px-1.5 py-0.5 rounded border border-[#6382ff]/35">
             60 FPS Native
           </span>
         </div>
@@ -77,8 +77,8 @@ class LocalFirstRepository {
         </div>
 
         <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 shadow-sm text-xs font-bold text-slate-300">
-          <ShieldCheck size={13} className="text-emerald-400" />
-          <span>100% App Store Approval Guarantee</span>
+          <ShieldCheck size={13} className="text-[#93c5fd]" />
+          <span>App Store &amp; Play Store Submission Ready</span>
         </div>
       </div>
 
@@ -92,7 +92,7 @@ class LocalFirstRepository {
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-rose-500/80" />
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            <div className="w-3 h-3 rounded-full bg-[#6382ff]/85" />
             <span className="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline-block">
               iPhone 16 Pro // iOS 18.2 Core Simulator
             </span>
@@ -103,7 +103,7 @@ class LocalFirstRepository {
             <button
               onClick={() => setActiveTab("app")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "app" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "app" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Smartphone size={13} />
@@ -112,7 +112,7 @@ class LocalFirstRepository {
             <button
               onClick={() => setActiveTab("code")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "code" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "code" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Code2 size={13} />
@@ -121,7 +121,7 @@ class LocalFirstRepository {
             <button
               onClick={() => setActiveTab("performance")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "performance" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "performance" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Zap size={13} />
@@ -134,7 +134,7 @@ class LocalFirstRepository {
             <button
               onClick={() => setPlatform("ios")}
               className={`px-2 py-0.5 rounded text-[11px] font-bold ${
-                platform === "ios" ? "bg-slate-800 text-emerald-400 border border-emerald-500/30" : "hover:text-slate-200"
+                platform === "ios" ? "bg-slate-800 text-[#93c5fd] border border-[#6382ff]/35" : "hover:text-slate-200"
               }`}
             >
               iOS
@@ -142,7 +142,7 @@ class LocalFirstRepository {
             <button
               onClick={() => setPlatform("android")}
               className={`px-2 py-0.5 rounded text-[11px] font-bold ${
-                platform === "android" ? "bg-slate-800 text-emerald-400 border border-emerald-500/30" : "hover:text-slate-200"
+                platform === "android" ? "bg-slate-800 text-[#93c5fd] border border-[#6382ff]/35" : "hover:text-slate-200"
               }`}
             >
               Android
@@ -173,10 +173,10 @@ class LocalFirstRepository {
                       initial={{ opacity: 0, y: -20, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                      className="absolute top-12 left-4 right-4 bg-slate-900/95 border border-emerald-500/50 rounded-2xl p-3 shadow-2xl z-30 backdrop-blur-md"
+                      className="absolute top-12 left-4 right-4 bg-slate-900/95 border border-[#6382ff]/50 rounded-2xl p-3 shadow-2xl z-30 backdrop-blur-md"
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        <div className="w-5 h-5 rounded-lg bg-emerald-500 flex items-center justify-center text-slate-950 font-black text-[10px]">
+                        <div className="w-5 h-5 rounded-lg bg-[#3452ff] flex items-center justify-center text-white font-black text-[10px]">
                           H
                         </div>
                         <span className="text-[11px] font-bold text-white">HiveRift Cloud</span>
@@ -196,21 +196,21 @@ class LocalFirstRepository {
                   <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
                     <span>9:41 AM</span>
                     <div className="flex items-center gap-1.5">
-                      <WifiOff size={11} className="text-emerald-400" />
+                      <WifiOff size={11} className="text-[#93c5fd]" />
                       <span>Offline Ready</span>
-                      <BatteryCharging size={13} className="text-emerald-400" />
+                      <BatteryCharging size={13} className="text-[#93c5fd]" />
                     </div>
                   </div>
 
                   {/* App Header */}
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-mono uppercase text-emerald-400 tracking-wider">Enterprise Mobile</span>
+                      <span className="text-[10px] font-mono uppercase text-[#93c5fd] tracking-wider">Enterprise Mobile</span>
                       <h4 className="text-base font-extrabold text-white">Production Sandbox</h4>
                     </div>
                     <button
                       onClick={triggerNotification}
-                      className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition-colors"
+                      className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#93c5fd] border border-slate-700 transition-colors"
                       title="Test Push Notification"
                     >
                       <Bell size={15} />
@@ -218,16 +218,16 @@ class LocalFirstRepository {
                   </div>
 
                   {/* Live Metric Widget */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/20">
+                  <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#3452ff]/15 to-indigo-500/15 border border-[#6382ff]/25">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs text-slate-300 font-semibold">Native Render Loop</span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#3452ff]/20 text-[#93c5fd]">
                         60 FPS Locked
                       </span>
                     </div>
                     <div className="text-2xl font-black font-mono text-white">0.38s Cold Start</div>
                     <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                      <CheckCircle2 size={12} className="text-emerald-400" />
+                      <CheckCircle2 size={12} className="text-[#93c5fd]" />
                       Hermes V8 Engine • JIT Enabled
                     </div>
                   </div>
@@ -263,7 +263,7 @@ class LocalFirstRepository {
                   {/* Action Button */}
                   <button
                     onClick={triggerNotification}
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-xs transition-transform active:scale-95 flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#3452ff] to-indigo-600 hover:from-[#2440eb] hover:to-indigo-500 text-white font-extrabold text-xs transition-transform active:scale-95 flex items-center justify-center gap-1.5 shadow-md shadow-[#3452ff]/25"
                   >
                     <Bell size={13} />
                     <span>Simulate Push Notification</span>
@@ -283,7 +283,7 @@ class LocalFirstRepository {
           {activeTab === "code" && (
             <div className="w-full max-w-2xl bg-slate-950 rounded-2xl border border-slate-800 p-4 sm:p-6 font-mono text-xs text-slate-300">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-                <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className="text-[#93c5fd] font-bold flex items-center gap-1.5">
                   <Code2 size={14} />
                   lib/offline_first_storage.dart
                 </span>
@@ -291,7 +291,7 @@ class LocalFirstRepository {
                   onClick={handleCopy}
                   className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] flex items-center gap-1 transition-colors"
                 >
-                  {copiedCode ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedCode ? <Check size={12} className="text-[#93c5fd]" /> : <Copy size={12} />}
                   <span>{copiedCode ? "Copied" : "Copy Source"}</span>
                 </button>
               </div>
@@ -318,7 +318,7 @@ class LocalFirstRepository {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="100, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -330,7 +330,7 @@ class LocalFirstRepository {
                     <span className="absolute font-mono font-black text-white text-base">60</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Frame Rate</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">0 Drop Frames</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">0 Drop Frames</span>
                 </div>
 
                 {/* 2. Cold Start */}
@@ -372,7 +372,7 @@ class LocalFirstRepository {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="99.9, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -384,7 +384,7 @@ class LocalFirstRepository {
                     <span className="absolute font-mono font-black text-white text-base">99.9%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Crash-Free</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Zero Memory Leaks</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">Zero Memory Leaks</span>
                 </div>
 
                 {/* 4. App Store Approval */}
@@ -399,7 +399,7 @@ class LocalFirstRepository {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-teal-400"
+                        className="text-indigo-300"
                         strokeDasharray="100, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -411,7 +411,7 @@ class LocalFirstRepository {
                     <span className="absolute font-mono font-black text-white text-base">100%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Store Approval</span>
-                  <span className="text-[10px] text-teal-400 font-mono">1st Pass Guaranteed</span>
+                  <span className="text-[10px] text-indigo-300 font-mono">Store Guidelines Audited</span>
                 </div>
 
               </div>
@@ -419,7 +419,7 @@ class LocalFirstRepository {
               {/* Vitals Summary Card */}
               <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2 text-slate-300">
-                  <Activity size={14} className="text-emerald-400" />
+                  <Activity size={14} className="text-[#93c5fd]" />
                   <span>Battery & Thermal Throttling: <strong>Minimal ({"< 2%"} per hr)</strong></span>
                 </div>
                 <div className="flex items-center gap-2 text-slate-300">

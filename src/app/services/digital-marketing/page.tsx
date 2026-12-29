@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     siteName: "HiveRift",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://hiverift.com/pages/digital-marketing/hero-growth-team.webp", width: 1600, height: 900, alt: "HiveRift SEO, AEO, GEO & Digital Marketing" }],
   },
   alternates: {
     canonical: "https://hiverift.com/services/digital-marketing",

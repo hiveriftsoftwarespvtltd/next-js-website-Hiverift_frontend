@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     siteName: "HiveRift",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://hiverift.com/pages/software-development/hero-engineer.webp", width: 1600, height: 900, alt: "HiveRift Custom Software Development Services" }],
   },
   alternates: {
     canonical: "https://hiverift.com/services/software-development",

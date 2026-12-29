@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     siteName: "HiveRift",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://hiverift.com/pages/ecommerce/hero-shopify-retail.webp", width: 1600, height: 900, alt: "HiveRift Shopify & eCommerce Development" }],
   },
   alternates: {
     canonical: "https://hiverift.com/services/ecommerce",

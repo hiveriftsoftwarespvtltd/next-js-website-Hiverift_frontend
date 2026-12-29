@@ -147,7 +147,7 @@ export function buildKeywordData(keyword: string): RealEstateKeywordData {
   ];
 
   if (category === "CRM & Automation") {
-    headline = `${keyword} — Zero Lead Leakage Architecture`;
+    headline = `${keyword} - Zero Lead Leakage Architecture`;
     subheadline = `Automate your buyer pipeline from initial enquiry to site visit booking. Direct integration with LeadSquared, Salesforce, Zoho, and WhatsApp Cloud API for real estate teams in ${location}.`;
     deliverables = [
       {
@@ -172,7 +172,7 @@ export function buildKeywordData(keyword: string): RealEstateKeywordData {
       }
     ];
   } else if (category === "Portal") {
-    headline = `${keyword} — High-Capacity PropTech Platforms`;
+    headline = `${keyword} - High-Capacity PropTech Platforms`;
     subheadline = `Engineered for enterprise brokerages and multi-builder networks. Scalable property database, intelligent multi-facet filters, and verified property listing management in ${location}.`;
     deliverables = [
       {
@@ -197,7 +197,7 @@ export function buildKeywordData(keyword: string): RealEstateKeywordData {
       }
     ];
   } else if (category === "Landing Page") {
-    headline = `${keyword} — High-Velocity Project Launch Funnels`;
+    headline = `${keyword} - High-Velocity Project Launch Funnels`;
     subheadline = `Maximize PPC conversion rate and minimize cost per lead (CPL). Rapid-loading, single-property launch pages optimized for Google Search and Meta Ads campaigns across ${location}.`;
     deliverables = [
       {
@@ -207,7 +207,7 @@ export function buildKeywordData(keyword: string): RealEstateKeywordData {
       },
       {
         title: "3D Virtual Walkthrough & Video Tours",
-        desc: "Seamless embedded Matterport 3D walkthroughs, aerial drone footage, and construction status update timelines.",
+        desc: "Embedded Matterport 3D walkthroughs, aerial drone footage, and construction status update timelines.",
         badge: "Media"
       },
       {
@@ -222,7 +222,7 @@ export function buildKeywordData(keyword: string): RealEstateKeywordData {
       }
     ];
   } else if (category === "SEO & Marketing") {
-    headline = `${keyword} — Dominate Local Real Estate Search`;
+    headline = `${keyword} - Dominate Local Real Estate Search`;
     subheadline = `Outrank aggregator portals and capture ready-to-buy property searchers. Data-driven technical SEO, Google 3-Pack optimization, and high-ROI Google Ads for ${location}.`;
     deliverables = [
       {

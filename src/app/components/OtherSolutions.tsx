@@ -26,7 +26,7 @@ const solutions = [
   },
   {
     title: "ERP & CRM Systems",
-    desc: "Centralized client management, inventory tracking, role-based controls, and seamless company data pipelines.",
+    desc: "Centralized client management, inventory tracking, role-based controls, and smooth company data pipelines.",
     icon: Building2,
     href: "/solutions",
     tag: "Operations"
@@ -43,7 +43,7 @@ const solutions = [
     desc: "Intelligent workflow automation, AI assistants, custom GPTs, and predictive analytics that reduce repetitive manual tasks.",
     icon: Cpu,
     href: "/services/ai-ml",
-    tag: "Next-Gen"
+    tag: "Modern"
   },
   {
     title: "SaaS Development",

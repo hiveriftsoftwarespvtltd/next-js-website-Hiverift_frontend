@@ -1,26 +1,38 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   X,
   User,
   Phone,
+  Mail,
   Building2,
   Layers,
-  ChevronDown,
   ArrowRight,
   Lock,
   Clock,
   ShieldCheck,
-  Calendar
+  Calendar,
+  AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contactActions";
-import { trackLeadConversion } from "@/app/utils/analytics";
+import {
+  trackLeadConversion,
+  trackProposalFormStart,
+  trackProposalFormSubmit,
+} from "@/app/utils/analytics";
 
-export const openEnquiryModal = (service?: string | unknown, mode: "proposal" | "meeting" = "proposal") => {
+export const openEnquiryModal = (
+  service?: string | unknown,
+  mode: "proposal" | "meeting" = "proposal"
+) => {
   if (typeof window !== "undefined") {
     const serviceName = typeof service === "string" ? service : undefined;
-    window.dispatchEvent(new CustomEvent("open-enquiry-modal", { detail: { service: serviceName, mode } }));
+    window.dispatchEvent(
+      new CustomEvent("open-enquiry-modal", { detail: { service: serviceName, mode } })
+    );
   }
 };
 
@@ -32,230 +44,346 @@ interface EnquiryModalProps {
   initialMode?: "proposal" | "meeting";
 }
 
-  export function EnquiryModal({
-    isOpen: controlledIsOpen,
-    onClose: controlledOnClose,
-    initialOpen = false,
-    initialService,
-    initialMode = "proposal",
-  }: EnquiryModalProps = {}) {
-    const [internalIsOpen, setInternalIsOpen] = useState(initialOpen);
-    const [formMode, setFormMode] = useState<"proposal" | "meeting">(initialMode);
-    const dialogRef = useRef<HTMLDivElement>(null);
-    const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
+const FIELD_LABEL_CLS = "block text-xs font-semibold tracking-tight text-slate-800";
+const FIELD_INPUT_CLS =
+  "w-full rounded-xl border border-slate-200 bg-[#f8fafc] text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 hover:border-slate-300 focus:border-[#3452ff] focus:bg-white focus:ring-[3px] focus:ring-[#3452ff]/15";
+const FIELD_ICON_CLS =
+  "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 transition-colors duration-200 group-focus-within:text-[#3452ff]";
 
-    const closeModal = () => {
-      if (controlledOnClose) {
-        controlledOnClose();
-      } else {
-        setInternalIsOpen(false);
+export function EnquiryModal({
+  isOpen: controlledIsOpen,
+  onClose: controlledOnClose,
+  initialOpen = false,
+  initialService,
+  initialMode = "proposal",
+}: EnquiryModalProps = {}) {
+  const [internalIsOpen, setInternalIsOpen] = useState(initialOpen);
+  const [formMode, setFormMode] = useState<"proposal" | "meeting">(initialMode);
+  const [entered, setEntered] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const closeModal = () => {
+    if (controlledOnClose) {
+      controlledOnClose();
+    } else {
+      setInternalIsOpen(false);
+    }
+  };
+
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    company: "",
+    email: "",
+    service: initialService || "Corporate Website Development",
+    budget: "",
+    visitDate: "",
+    visitTime: "",
+    requirement: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const hasStartedRef = useRef(false);
+  const [modalFeedback, setModalFeedback] = useState<{
+    type: "idle" | "error" | "success";
+    message: string;
+  }>({ type: "idle", message: "" });
+
+  useEffect(() => {
+    const handleOpen = (e: Event) => {
+      const detail = (e as CustomEvent<{ service?: string; mode?: "proposal" | "meeting" }>)
+        ?.detail;
+      setFormMode(detail?.mode === "meeting" ? "meeting" : "proposal");
+      if (detail?.service) {
+        setFormData((prev) => ({ ...prev, service: detail.service! }));
+      }
+      setInternalIsOpen(true);
+    };
+    window.addEventListener("open-enquiry-modal", handleOpen);
+    return () => window.removeEventListener("open-enquiry-modal", handleOpen);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setEntered(false);
+      return;
+    }
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setEntered(true);
+    } else {
+      const raf = requestAnimationFrame(() => setEntered(true));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (controlledOnClose) controlledOnClose();
+        else setInternalIsOpen(false);
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     };
 
-    const [formData, setFormData] = useState({
-      name: "",
-      phone: "",
-      company: "",
-      email: "",
-      service: initialService || "Corporate Website Development",
-      budget: "",
-      visitDate: "",
-      visitTime: "",
-      requirement: "",
-      message: "",
+    window.addEventListener("keydown", handleKeyDown);
+    dialogRef.current?.querySelector<HTMLElement>("input, select, textarea, button")?.focus();
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
+    };
+  }, [isOpen, controlledOnClose]);
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
     });
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    if (modalFeedback.type === "error") {
+      setModalFeedback({ type: "idle", message: "" });
+    }
+  };
 
-    useEffect(() => {
-      const handleOpen = (e: any) => {
-        setFormMode(e?.detail?.mode === "meeting" ? "meeting" : "proposal");
-        if (e?.detail?.service) {
-          setFormData((prev) => ({ ...prev, service: e.detail.service }));
-        }
-        setInternalIsOpen(true);
-      };
-      window.addEventListener("open-enquiry-modal", handleOpen);
-      return () => window.removeEventListener("open-enquiry-modal", handleOpen);
-    }, []);
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-    useEffect(() => {
-      if (!isOpen) return;
-
-      const previousOverflow = document.body.style.overflow;
-      const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      document.body.style.overflow = "hidden";
-
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          if (controlledOnClose) controlledOnClose();
-          else setInternalIsOpen(false);
-        }
-
-        if (event.key === "Tab" && dialogRef.current) {
-          const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'
-          );
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last?.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first?.focus();
-          }
-        }
-      };
-
-      window.addEventListener("keydown", handleKeyDown);
-      dialogRef.current?.querySelector<HTMLElement>("input, select, textarea, button")?.focus();
-
-      return () => {
-        document.body.style.overflow = previousOverflow;
-        window.removeEventListener("keydown", handleKeyDown);
-        previousFocus?.focus();
-      };
-    }, [isOpen, controlledOnClose]);
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-      setFormData({
-        ...formData,
-        [e.target.name]: e.target.value,
+    if (formData.name.trim().length < 2) {
+      setModalFeedback({
+        type: "error",
+        message: "Please enter your full name.",
       });
-    };
+      return;
+    }
 
-    const handleFormSubmit = async (e: React.FormEvent) => {
-      e.preventDefault();
-      setIsSubmitting(true);
+    if (!formData.phone.trim() || formData.phone.trim().length < 7) {
+      setModalFeedback({
+        type: "error",
+        message: "Please enter a valid phone or WhatsApp number.",
+      });
+      return;
+    }
 
-      if (!formData.name.trim()) {
-        const { default: Swal } = await import("sweetalert2");
-        Swal.fire({
-          icon: "warning",
-          title: "Name Required",
-          text: "Please enter your full name.",
-          confirmButtonColor: "#10b981",
-        });
-        setIsSubmitting(false);
-        return;
-      }
+    if (
+      formData.email.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
+    ) {
+      setModalFeedback({
+        type: "error",
+        message: "Please enter a valid email address.",
+      });
+      return;
+    }
 
-      if (!formData.phone.trim() || formData.phone.trim().length < 8) {
-        const { default: Swal } = await import("sweetalert2");
-        Swal.fire({
-          icon: "warning",
-          title: "Phone Required",
-          text: "Please enter a valid phone number.",
-          confirmButtonColor: "#10b981",
-        });
-        setIsSubmitting(false);
-        return;
-      }
+    setIsSubmitting(true);
+    setModalFeedback({ type: "idle", message: "" });
 
-      try {
-        const data = new FormData();
-        data.append("name", formData.name.trim());
-        data.append("phone", formData.phone.trim());
-        data.append("company", formData.company.trim() || "Not Specified");
-        data.append("email", formData.email.trim());
-        data.append("service", formMode === "meeting" ? "Schedule On-Site Meeting" : formData.service);
-        data.append("message", formMode === "meeting"
+    try {
+      const data = new FormData();
+      data.append("name", formData.name.trim());
+      data.append("phone", formData.phone.trim());
+      data.append("company", formData.company.trim() || "Not Specified");
+      data.append("email", formData.email.trim());
+      data.append(
+        "service",
+        formMode === "meeting" ? "Schedule On-Site Meeting" : formData.service
+      );
+      data.append(
+        "message",
+        formMode === "meeting"
           ? `Office Visit Request\nPreferred Date: ${formData.visitDate}\nPreferred Time: ${formData.visitTime}\nProject Requirement: ${formData.requirement.trim()}\nMessage: ${formData.message.trim() || "Not provided"}`
-          : `Instant Popup Proposal Request for ${formData.service}\nEstimated Budget: ${formData.budget.trim() || "Not provided"}`);
+          : `Instant Popup Proposal Request for ${formData.service}\nEstimated Budget: ${formData.budget.trim() || "Not provided"}`
+      );
 
-        const res = await submitContactForm(data);
-        const { default: Swal } = await import("sweetalert2");
-        if (res.success) {
-          trackLeadConversion(
-            formMode === "meeting" ? "enquiry_modal_meeting" : "enquiry_modal_proposal",
-            formMode === "meeting" ? "Schedule On-Site Meeting" : formData.service
-          );
-          closeModal();
-          Swal.fire({
-            icon: "success",
-            title: "Proposal Request Received!",
-            text: "Thank you! Our technical architect will review your project and connect with you within 30 minutes.",
-            confirmButtonColor: "#10b981",
-          });
-          setFormData({
-            name: "",
-            phone: "",
-            company: "",
-            email: "",
-            service: initialService || "Corporate Website Development",
-            budget: "",
-            visitDate: "",
-            visitTime: "",
-            requirement: "",
-            message: "",
-          });
-        } else {
-          throw new Error(res.message || "Failed to submit request.");
-        }
-      } catch (err: any) {
-        const { default: Swal } = await import("sweetalert2");
-        Swal.fire({
-          icon: "error",
-          title: "Submission Notice",
-          text: err?.message || "Could not send request right now. Please call us directly.",
-          confirmButtonColor: "#10b981",
+      const res = await submitContactForm(data);
+      if (res.success) {
+        const formSource =
+          formMode === "meeting"
+            ? "enquiry_modal_meeting_request"
+            : "enquiry_modal_proposal";
+        const serviceCategory =
+          formMode === "meeting" ? "Schedule On-Site Meeting" : formData.service;
+        trackLeadConversion(formSource, serviceCategory);
+        trackProposalFormSubmit(
+          formSource,
+          serviceCategory,
+          formMode === "meeting" ? undefined : formData.budget.trim() || undefined
+        );
+        setModalFeedback({
+          type: "success",
+          message:
+            "Request received! Our engineering team will connect with you shortly with next steps.",
         });
-      } finally {
-        setIsSubmitting(false);
+        setFormData({
+          name: "",
+          phone: "",
+          company: "",
+          email: "",
+          service: initialService || "Corporate Website Development",
+          budget: "",
+          visitDate: "",
+          visitTime: "",
+          requirement: "",
+          message: "",
+        });
+      } else {
+        throw new Error(res.message || "Failed to submit request.");
       }
-    };
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not send request right now. Please try again or call +91 88149 30229.";
+      setModalFeedback({
+        type: "error",
+        message,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-    if (!isOpen) return null;
+  if (!isOpen || !isMounted) return null;
 
-    return (
+  return createPortal(
+    <div
+      data-lenis-prevent=""
+      className={`fixed inset-0 z-[100010] flex items-center justify-center p-4 sm:p-6 bg-[#03050a]/75 backdrop-blur-md transition-opacity duration-200 ${
+        entered ? "opacity-100" : "opacity-0"
+      }`}
+      style={{
+        fontFamily: 'var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+      }}
+      onKeyDown={(event) => event.key === "Escape" && closeModal()}
+    >
+      {/* Background Click to Close */}
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
-        onKeyDown={(event) => event.key === "Escape" && closeModal()}
-      >
-        {/* Background Click to Close */}
-        <div
-          className="absolute inset-0"
-          onClick={() => closeModal()}
-          aria-hidden="true"
-        />
+        className="absolute inset-0"
+        onClick={() => closeModal()}
+        aria-hidden="true"
+      />
 
-        {/* Modal Dialog Card (Clean, proper width constraint) */}
-        <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title" aria-describedby="enquiry-modal-description" tabIndex={-1} className="relative z-10 w-full max-w-[500px] bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-2xl text-left max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain">
+      {/* Reference Editorial Modal Dialog */}
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="enquiry-modal-title"
+        aria-describedby="enquiry-modal-description"
+        tabIndex={-1}
+        className={`relative z-10 flex flex-col w-full max-w-[640px] rounded-[22px] sm:rounded-[24px] bg-white border border-slate-900/10 shadow-[0_32px_90px_-16px_rgba(3,7,24,0.55)] text-left max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-hidden transition-all duration-200 ease-out ${
+          entered ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-3 scale-[0.98]"
+        }`}
+      >
+        {/* Obsidian Reference Header Band (pinned at top of dialog) */}
+        <div className="relative shrink-0 overflow-hidden bg-[#07090f] px-4 sm:px-7 py-4 sm:pt-5 sm:pb-5 text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 85% 15%, rgba(52, 82, 255, 0.34), transparent 58%), radial-gradient(circle at 12% 95%, rgba(52, 82, 255, 0.16), transparent 52%)",
+            }}
+          />
 
           {/* Close Button */}
           <button
+            type="button"
             onClick={() => closeModal()}
-            className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 rounded-full bg-white/[0.1] border border-white/20 text-white/85 hover:bg-white hover:text-slate-950 hover:border-white transition-all cursor-pointer"
             aria-label="Close modal"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
 
-          {/* Top Promo Pill */}
-          <div className="text-center mb-3">
-            <span className="inline-block bg-emerald-50 text-[#059669] text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full border border-emerald-200">
-              {formMode === "meeting" ? "OFFICE VISIT REQUEST" : "PROJECT PROPOSAL REQUEST"}
-            </span>
+          <div className="relative z-10 text-center px-8">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#3452ff]/20 border border-[#6382ff]/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c7d5ff] mb-2">
+              {formMode === "meeting" ? (
+                <Calendar size={11} />
+              ) : (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff]" />
+              )}
+              <span>
+                {formMode === "meeting" ? "OFFICE VISIT REQUEST" : "PROJECT PROPOSAL REQUEST"}
+              </span>
+            </div>
+
+            <h3
+              id="enquiry-modal-title"
+              className="text-base sm:text-[1.35rem] font-medium tracking-[-0.025em] text-white leading-snug"
+            >
+              {formMode === "meeting"
+                ? "Schedule a Visit to Our Delhi NCR Office"
+                : "Book Your Project Consultation"}
+            </h3>
+
+            <p
+              id="enquiry-modal-description"
+              className="text-[11.5px] sm:text-[13px] text-white/65 font-normal leading-relaxed mt-1 max-w-md mx-auto"
+            >
+              {formMode === "meeting"
+                ? "Choose a preferred date and time to visit the HiveRift office in Delhi NCR."
+                : "Connect with our senior technical architect to discuss your project and next steps."}
+            </p>
           </div>
+        </div>
 
-          {/* Modal Title & Subtitle */}
-          <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 text-center leading-snug mb-1">
-            {formMode === "meeting" ? "Schedule a Visit to Our Delhi NCR Office" : "Book Your Project Consultation"}
-          </h3>
-          <p id="enquiry-modal-description" className="text-xs text-slate-600 text-center font-normal leading-relaxed mb-5">
-            {formMode === "meeting" ? "Choose a preferred date and time to visit the HiveRift office in Delhi NCR." : "Connect with our senior technical architect to discuss your project and next steps."}
-          </p>
-
-          {/* Form */}
-          <form onSubmit={handleFormSubmit} className="space-y-3.5">
-
-            {/* Your Name */}
-            <div className="space-y-1">
-              <label htmlFor="proposal-name" className="text-xs font-semibold text-slate-800 block">
-                Your Name
+        {/* Scrollable Form Body */}
+        <form
+          onSubmit={handleFormSubmit}
+          onFocusCapture={() => {
+            if (!hasStartedRef.current) {
+              hasStartedRef.current = true;
+              trackProposalFormStart(
+                formMode === "meeting" ? "enquiry_modal_meeting" : "enquiry_modal_proposal"
+              );
+            }
+          }}
+          noValidate
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-2.5 sm:space-y-3.5 bg-white"
+        >
+          {/* Row 1: Your Name + Phone Number */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div className="space-y-1 sm:space-y-1.5">
+              <label htmlFor="proposal-name" className={FIELD_LABEL_CLS}>
+                Your Name *
               </label>
-              <div className="relative">
-                <User size={15} strokeWidth={2} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <div className="relative group">
+                <User size={15} strokeWidth={2} className={FIELD_ICON_CLS} />
                 <input
                   type="text"
                   id="proposal-name"
@@ -264,18 +392,17 @@ interface EnquiryModalProps {
                   onChange={handleInputChange}
                   placeholder="Enter your full name"
                   required
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
+                  className={`${FIELD_INPUT_CLS} pl-10 pr-3.5 py-2 sm:py-2.5`}
                 />
               </div>
             </div>
 
-            {/* Phone Number */}
-            <div className="space-y-1">
-              <label htmlFor="proposal-phone" className="text-xs font-semibold text-slate-800 block">
-                Phone Number
+            <div className="space-y-1 sm:space-y-1.5">
+              <label htmlFor="proposal-phone" className={FIELD_LABEL_CLS}>
+                Phone Number *
               </label>
-              <div className="relative">
-                <Phone size={15} strokeWidth={2} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <div className="relative group">
+                <Phone size={15} strokeWidth={2} className={FIELD_ICON_CLS} />
                 <input
                   type="tel"
                   id="proposal-phone"
@@ -284,128 +411,263 @@ interface EnquiryModalProps {
                   onChange={handleInputChange}
                   placeholder="Enter 10-digit mobile number"
                   required
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
+                  className={`${FIELD_INPUT_CLS} pl-10 pr-3.5 py-2 sm:py-2.5`}
                 />
               </div>
             </div>
+          </div>
 
-            {formMode === "meeting" && (
-              <div className="space-y-1">
-                <label htmlFor="meeting-email" className="text-xs font-semibold text-slate-800 block">Email</label>
-                <input id="meeting-email" type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="name@company.com" required className="w-full px-3.5 py-3 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-sm text-slate-900 placeholder-slate-400 outline-none transition-all" />
+          {formMode === "meeting" ? (
+            <>
+              {/* Row 2: Email + Business / Company Name */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+                <div className="space-y-1 sm:space-y-1.5">
+                  <label htmlFor="meeting-email" className={FIELD_LABEL_CLS}>
+                    Email *
+                  </label>
+                  <div className="relative group">
+                    <Mail size={15} strokeWidth={2} className={FIELD_ICON_CLS} />
+                    <input
+                      id="meeting-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      placeholder="name@company.com"
+                      required
+                      className={`${FIELD_INPUT_CLS} pl-10 pr-3.5 py-2 sm:py-2.5`}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1 sm:space-y-1.5">
+                  <label htmlFor="proposal-company" className={FIELD_LABEL_CLS}>
+                    Business / Company Name
+                  </label>
+                  <div className="relative group">
+                    <Building2 size={15} strokeWidth={2} className={FIELD_ICON_CLS} />
+                    <input
+                      type="text"
+                      id="proposal-company"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleInputChange}
+                      placeholder="Enter your business name"
+                      className={`${FIELD_INPUT_CLS} pl-10 pr-3.5 py-2 sm:py-2.5`}
+                    />
+                  </div>
+                </div>
               </div>
-            )}
 
-            {/* Business / Company Name */}
-            <div className="space-y-1">
-              <label htmlFor="proposal-company" className="text-xs font-semibold text-slate-800 block">
-                Business / Company Name
-              </label>
-              <div className="relative">
-                <Building2 size={15} strokeWidth={2} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  id="proposal-company"
-                  name="company"
-                  value={formData.company}
+              {/* Row 3: Preferred Date + Preferred Time */}
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+                <div className="space-y-1 sm:space-y-1.5">
+                  <label htmlFor="meeting-date" className={FIELD_LABEL_CLS}>
+                    Preferred Date *
+                  </label>
+                  <input
+                    id="meeting-date"
+                    type="date"
+                    name="visitDate"
+                    value={formData.visitDate}
+                    onChange={handleInputChange}
+                    min={new Date().toISOString().slice(0, 10)}
+                    required
+                    className={`${FIELD_INPUT_CLS} min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5`}
+                  />
+                </div>
+                <div className="space-y-1 sm:space-y-1.5">
+                  <label htmlFor="meeting-time" className={FIELD_LABEL_CLS}>
+                    Preferred Time *
+                  </label>
+                  <input
+                    id="meeting-time"
+                    type="time"
+                    name="visitTime"
+                    value={formData.visitTime}
+                    onChange={handleInputChange}
+                    required
+                    className={`${FIELD_INPUT_CLS} min-w-0 px-3 sm:px-3.5 py-2 sm:py-2.5`}
+                  />
+                </div>
+              </div>
+
+              {/* Row 4: Project Requirement */}
+              <div className="space-y-1 sm:space-y-1.5">
+                <label htmlFor="meeting-requirement" className={FIELD_LABEL_CLS}>
+                  Project Requirement *
+                </label>
+                <textarea
+                  id="meeting-requirement"
+                  name="requirement"
+                  value={formData.requirement}
                   onChange={handleInputChange}
-                  placeholder="Enter your business name"
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
+                  placeholder="What would you like to discuss?"
+                  required
+                  rows={2}
+                  className={`${FIELD_INPUT_CLS} px-3.5 py-2 sm:py-2.5 resize-none`}
                 />
               </div>
-            </div>
 
-            {formMode === "meeting" ? (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <label htmlFor="meeting-date" className="text-xs font-semibold text-slate-800 block">Date</label>
-                    <input id="meeting-date" type="date" name="visitDate" value={formData.visitDate} onChange={handleInputChange} min={new Date().toISOString().slice(0, 10)} required className="w-full min-w-0 px-3 py-3 bg-slate-50 border border-slate-200 focus:border-emerald-500 rounded-xl text-sm text-slate-900" />
-                  </div>
-                  <div className="space-y-1">
-                    <label htmlFor="meeting-time" className="text-xs font-semibold text-slate-800 block">Time</label>
-                    <input id="meeting-time" type="time" name="visitTime" value={formData.visitTime} onChange={handleInputChange} required className="w-full min-w-0 px-3 py-3 bg-slate-50 border border-slate-200 focus:border-emerald-500 rounded-xl text-sm text-slate-900" />
-                  </div>
+              {/* Row 5: Message (Optional) */}
+              <div className="space-y-1 sm:space-y-1.5">
+                <label htmlFor="meeting-message" className={FIELD_LABEL_CLS}>
+                  Message (Optional)
+                </label>
+                <input
+                  id="meeting-message"
+                  type="text"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  placeholder="Any preferred hub, attendees, or additional notes"
+                  className={`${FIELD_INPUT_CLS} px-3.5 py-2 sm:py-2.5`}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Business / Company Name */}
+              <div className="space-y-1 sm:space-y-1.5">
+                <label htmlFor="proposal-company" className={FIELD_LABEL_CLS}>
+                  Business / Company Name
+                </label>
+                <div className="relative group">
+                  <Building2 size={15} strokeWidth={2} className={FIELD_ICON_CLS} />
+                  <input
+                    type="text"
+                    id="proposal-company"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleInputChange}
+                    placeholder="Enter your business name"
+                    className={`${FIELD_INPUT_CLS} pl-10 pr-3.5 py-2 sm:py-2.5`}
+                  />
                 </div>
-                <div className="space-y-1">
-                  <label htmlFor="meeting-requirement" className="text-xs font-semibold text-slate-800 block">Project Requirement</label>
-                  <textarea id="meeting-requirement" name="requirement" value={formData.requirement} onChange={handleInputChange} placeholder="What would you like to discuss?" required rows={3} className="w-full px-3.5 py-3 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-sm text-slate-900 placeholder-slate-400 outline-none transition-all resize-y" />
-                </div>
-                <div className="space-y-1">
-                  <label htmlFor="meeting-message" className="text-xs font-semibold text-slate-800 block">Message (Optional)</label>
-                  <textarea id="meeting-message" name="message" value={formData.message} onChange={handleInputChange} rows={2} className="w-full px-3.5 py-3 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-sm text-slate-900 outline-none transition-all resize-y" />
-                </div>
-              </>
-            ) : (
-              <>
-                {/* Select Package or Type */}
-                <div className="space-y-1">
-                  <label htmlFor="proposal-service" className="text-xs font-semibold text-slate-800 block">
+              </div>
+
+              {/* Select Package or Type + Estimated Budget */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3.5">
+                <div className="sm:col-span-7 space-y-1 sm:space-y-1.5">
+                  <label htmlFor="proposal-service" className={FIELD_LABEL_CLS}>
                     Select Requirement or Type
                   </label>
-                  <div className="relative">
-                    <Layers size={15} strokeWidth={2} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <div className="relative group">
+                    <Layers size={15} strokeWidth={2} className={FIELD_ICON_CLS} />
                     <select
                       id="proposal-service"
                       name="service"
                       value={formData.service}
                       onChange={handleInputChange}
-                      className="w-full pl-9 pr-8 py-2.5 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-xs sm:text-sm text-slate-900 outline-none transition-all appearance-none cursor-pointer font-medium"
+                      className={`${FIELD_INPUT_CLS} pl-10 pr-3.5 py-2 sm:py-2.5 cursor-pointer`}
                     >
-                      <option value="Corporate Website Development">Corporate Website Development</option>
-                      <option value="Business Website Development">Business Website Development</option>
-                      <option value="eCommerce Storefront & Payment Gateways">eCommerce Storefront & Payments</option>
-                      <option value="Custom Web Application / SaaS">Custom Web Application / SaaS</option>
-                      <option value="Mobile App Development (iOS/Android)">Mobile App Development</option>
-                      <option value="Digital Marketing & Local SEO">Digital Marketing & Local SEO</option>
+                      <option value="Corporate Website Development">
+                        Corporate Website Development
+                      </option>
+                      <option value="Business Website Development">
+                        Business Website Development
+                      </option>
+                      <option value="eCommerce Storefront & Payment Gateways">
+                        eCommerce Storefront & Payments
+                      </option>
+                      <option value="Custom Web Application / SaaS">
+                        Custom Web Application / SaaS
+                      </option>
+                      <option value="Mobile App Development (iOS/Android)">
+                        Mobile App Development
+                      </option>
+                      <option value="Digital Marketing & Local SEO">
+                        Digital Marketing & Local SEO
+                      </option>
                       <option value="AI Automation">AI Automation</option>
-                      <option value="Website Redesign & Speed Optimization">Website Redesign & Optimization</option>
+                      <option value="Website Redesign & Speed Optimization">
+                        Website Redesign & Optimization
+                      </option>
                     </select>
-                    <ChevronDown size={14} strokeWidth={2} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <label htmlFor="proposal-budget" className="text-xs font-semibold text-slate-800 block">Estimated Budget (Optional)</label>
-                  <input id="proposal-budget" type="text" name="budget" value={formData.budget} onChange={handleInputChange} placeholder="Enter your estimated budget" className="w-full px-3.5 py-3 bg-slate-50/50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl text-sm text-slate-900 placeholder-slate-400 outline-none transition-all" />
+                <div className="sm:col-span-5 space-y-1 sm:space-y-1.5">
+                  <label htmlFor="proposal-budget" className={FIELD_LABEL_CLS}>
+                    Estimated Budget (Optional)
+                  </label>
+                  <input
+                    id="proposal-budget"
+                    type="text"
+                    name="budget"
+                    value={formData.budget}
+                    onChange={handleInputChange}
+                    placeholder="e.g. ₹50k – ₹2L"
+                    className={`${FIELD_INPUT_CLS} px-3.5 py-2 sm:py-2.5`}
+                  />
                 </div>
+              </div>
+            </>
+          )}
+
+          {/* Inline Validation / Success Banner */}
+          {modalFeedback.type === "error" && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+            >
+              <AlertCircle size={15} className="shrink-0 mt-0.5" />
+              <span>{modalFeedback.message}</span>
+            </div>
+          )}
+
+          {modalFeedback.type === "success" && (
+            <div
+              role="status"
+              className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800"
+            >
+              <CheckCircle2 size={15} className="shrink-0 mt-0.5" />
+              <span>{modalFeedback.message}</span>
+            </div>
+          )}
+
+          {/* Primary Submit Button (Reference Cobalt) */}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full mt-1 rounded-full bg-[#3452ff] hover:bg-[#2440eb] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3.5 px-6 text-sm tracking-[-0.01em] shadow-[0_12px_32px_rgba(52,82,255,0.34)] hover:shadow-[0_16px_36px_rgba(52,82,255,0.45)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            {isSubmitting ? (
+              <span>Submitting Request...</span>
+            ) : (
+              <>
+                <span>
+                  {formMode === "meeting"
+                    ? "Request Office Visit"
+                    : "Submit & Get Proposal Blueprint"}
+                </span>
+                <ArrowRight size={16} strokeWidth={2.2} />
               </>
             )}
+          </button>
 
-            {/* Primary Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-[#10b981] hover:bg-[#059669] text-white font-bold py-3.5 rounded-xl text-sm shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
-            >
-              {isSubmitting ? (
-                <span>Submitting Request...</span>
-              ) : (
-                <>
-                  <span>{formMode === "meeting" ? "Request Office Visit" : "Submit & Get Proposal Blueprint"}</span>
-                  <ArrowRight size={16} strokeWidth={2.5} />
-                </>
-              )}
-            </button>
-
-            {/* Trust Badges */}
-            {formMode === "meeting" ? (
-              <p className="pt-2.5 border-t border-slate-100 text-xs leading-relaxed text-slate-500">Our team will confirm the visit date and time with you.</p>
-            ) : <div className="pt-2.5 flex items-center justify-between text-[10px] text-slate-500 font-medium border-t border-slate-100">
-              <span className="flex items-center gap-1">
-                <Lock size={11} strokeWidth={2} className="text-slate-600" /> 100% Confidential
+          {/* Footer Note / Trust Strip */}
+          {formMode === "meeting" ? (
+            <p className="pt-2.5 border-t border-slate-100 text-xs text-center leading-relaxed text-slate-500">
+              Our team will confirm the visit date and time with you.
+            </p>
+          ) : (
+            <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-medium border-t border-slate-100">
+              <span className="flex items-center gap-1.5">
+                <Lock size={12} strokeWidth={2} className="text-[#3452ff]" /> 100% Confidential
               </span>
-              <span className="flex items-center gap-1">
-                <Clock size={11} strokeWidth={2} className="text-slate-600" /> 30-Min Response
+              <span className="flex items-center gap-1.5">
+                <Clock size={12} strokeWidth={2} className="text-[#3452ff]" /> 30-Min Response
               </span>
-              <span className="flex items-center gap-1">
-                <ShieldCheck size={11} strokeWidth={2} className="text-slate-600" /> Verified & Secure
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck size={12} strokeWidth={2} className="text-[#3452ff]" /> Verified &
+                Secure
               </span>
-            </div>}
-
-          </form>
-
-        </div>
+            </div>
+          )}
+        </form>
       </div>
-    );
-  }
+    </div>,
+    document.body
+  );
+}

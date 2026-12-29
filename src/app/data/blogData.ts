@@ -91,7 +91,7 @@ export const blogPosts: BlogPost[] = [
           text: "Outdated plugins and nulled themes are standard practice for ultra-low-cost website builders. This leaves your portal exposed to spam bots, database leaks, and Google blacklisting."
         }
       ],
-      quote: "A bad website isn't just an expense — it is an active sales leak operating 24 hours a day, 7 days a week.",
+      quote: "A bad website isn't just an expense - it is an active sales leak operating 24 hours a day, 7 days a week.",
       conclusion: "A website is your 24/7 digital store manager. Investing in custom, modern web design with clean code, lightning-fast hosting, and targeted UX yields measurable returns from day one."
     }
   },
@@ -255,7 +255,7 @@ export const blogPosts: BlogPost[] = [
     date: "Dec 28, 2025",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
     content: {
-      intro: "Artificial Intelligence has transitioned from hype to practical business utility. For Indian businesses, implementing AI isn't about replacing human talent—it's about automating repetitive operations and delivering hyper-personalized customer experiences.",
+      intro: "Artificial Intelligence has transitioned from hype to practical business utility. For Indian businesses, implementing AI isn't about replacing human talent: it's about automating repetitive operations and delivering hyper-personalized customer experiences.",
       keyTakeaways: [
         "AI-powered customer service chatbots provide 24/7 multilingual support.",
         "Predictive analytics help optimize inventory, supply chains, and lead scoring.",
@@ -277,7 +277,7 @@ export const blogPosts: BlogPost[] = [
         }
       ],
       quote: "AI won't replace your business, but businesses using AI effectively will replace those that don't.",
-      conclusion: "Leveraging accessible AI solutions today empowers Indian enterprises to operate with speed, agility, and world-class customer support."
+      conclusion: "Leveraging accessible AI solutions today helps Indian enterprises to operate with speed, agility, and world-class customer support."
     }
   }
 ];

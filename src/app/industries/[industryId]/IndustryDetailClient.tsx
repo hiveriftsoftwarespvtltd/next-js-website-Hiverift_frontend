@@ -3,50 +3,80 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { Header } from "@/app/components/Header";
-import { Footer } from "@/app/components/Footer";
-import { motion, AnimatePresence } from "motion/react";
-import { EnquiryModal, openEnquiryModal } from "@/app/components/EnquiryModal";
+import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import { submitContactForm } from "@/app/actions/contactActions";
 import { trackLeadConversion } from "@/app/utils/analytics";
 import Swal from "sweetalert2";
 import {
   ArrowRight,
   CheckCircle2,
-  TrendingUp,
-  Users,
-  Shield,
-  Zap,
-  ShoppingBag,
-  ArrowLeft,
-  Settings,
-  Globe,
-  Database,
-  Plane,
   Building2,
   Phone,
-  Truck,
-  FileText,
   Search,
   Check,
-  ShieldCheck,
-  MapPin,
-  Calendar,
-  Sparkles,
-  PhoneCall,
   ArrowUpRight,
-  Cpu,
-  Layers,
   FileCheck2,
   Send,
   User,
   Mail,
-  Clock,
-  Award,
-  X
+  X,
 } from "lucide-react";
 import { getFullIndustryDetails, FullIndustryDetails } from "@/app/data/industryDetailsFull";
-import { slugifyKeyword } from "@/app/data/industryKeywordsData";
+import { getIndustryKeywords, slugifyKeyword } from "@/app/data/industryKeywordsData";
+import { ServiceDetailShell } from "@/app/components/service/ServiceDetailShell";
+import { ServiceReferenceHero } from "@/app/components/service/ServiceReferenceHero";
+import { ServiceProductVideoBand } from "@/app/components/service/ServiceProductVideoBand";
+import { IndustryHeroVisual } from "@/app/components/industry/IndustryHeroVisual";
+import { IndustryConsultationBanner } from "@/app/components/industry/IndustryConsultationBanner";
+import { TechLogoPill } from "@/app/components/ui/TechLogoPill";
+
+function getIndustryShowcaseVideo(industryId: string): {
+  videoSrc: string;
+  posterSrc: string;
+} {
+  const id = (industryId || "").toLowerCase();
+  if (id.includes("retail") || id.includes("ecommerce") || id.includes("food")) {
+    return {
+      videoSrc: "/ref-home/hiverift/hr-bento-commerce.mp4",
+      posterSrc: "/case-studies/image_15.webp",
+    };
+  }
+  if (
+    id.includes("finance") ||
+    id.includes("health") ||
+    id.includes("manufactur") ||
+    id.includes("logistic") ||
+    id.includes("insurance") ||
+    id.includes("legal")
+  ) {
+    return {
+      videoSrc: "/ref-home/hiverift/hr-sticky-erp.mp4",
+      posterSrc: "/case-studies/image_05.webp",
+    };
+  }
+  if (id.includes("health")) {
+    return {
+      videoSrc: "/ref-home/hiverift/hr-sticky-erp.mp4",
+      posterSrc: "/pages/healthcare/clinic-digital.webp",
+    };
+  }
+  if (id.includes("finance")) {
+    return {
+      videoSrc: "/ref-home/hiverift/hr-sticky-erp.mp4",
+      posterSrc: "/pages/finance/secure-portal.webp",
+    };
+  }
+  if (id.includes("saas") || id.includes("startup")) {
+    return {
+      videoSrc: "/ref-home/hiverift/hr-sticky-erp.mp4",
+      posterSrc: "/pages/industries/startups.webp",
+    };
+  }
+  return {
+    videoSrc: "/ref-home/hiverift/hr-sticky-websites.mp4",
+    posterSrc: "/case-studies/image_13.webp",
+  };
+}
 
 const getHubHref = (city: string) => {
   const c = city.toLowerCase();
@@ -64,14 +94,13 @@ export default function IndustryDetailClient() {
   const data: FullIndustryDetails = getFullIndustryDetails(id || "healthcare");
 
   const [keywordFilter, setKeywordFilter] = useState("");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     segment: data.targetSegments[0]?.title || "Enterprise Platform",
     budget: "",
-    brief: ""
+    brief: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -80,7 +109,7 @@ export default function IndustryDetailClient() {
   ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -93,7 +122,7 @@ export default function IndustryDetailClient() {
         icon: "warning",
         title: "Required Details Missing",
         text: "Please provide your name, business email, and phone number.",
-        confirmButtonColor: "#10b981"
+        confirmButtonColor: "#3452ff",
       });
       setIsSubmitting(false);
       return;
@@ -117,7 +146,7 @@ export default function IndustryDetailClient() {
           icon: "success",
           title: "Proposal Request Received!",
           text: `Thank you! Our ${data.title} Solutions Architect will review your requirements and connect with you within 24 hours.`,
-          confirmButtonColor: "#10b981"
+          confirmButtonColor: "#3452ff",
         });
         setFormData({
           name: "",
@@ -125,7 +154,7 @@ export default function IndustryDetailClient() {
           phone: "",
           segment: data.targetSegments[0]?.title || "Enterprise Platform",
           budget: "",
-          brief: ""
+          brief: "",
         });
       } else {
         throw new Error(res.message || "Failed to submit request.");
@@ -135,123 +164,79 @@ export default function IndustryDetailClient() {
         icon: "error",
         title: "Submission Error",
         text: err?.message || "Could not submit form right now. Please call or WhatsApp us directly.",
-        confirmButtonColor: "#10b981"
+        confirmButtonColor: "#3452ff",
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const validKeywordSlugs = new Set(
+    getIndustryKeywords(id || "").map((item) => item.slug)
+  );
+
   const filteredKeywords = data.searchTerms.filter((kw) =>
     kw.toLowerCase().includes(keywordFilter.toLowerCase())
   );
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-emerald-500 selection:text-white">
-      <Header />
-
-      {/* Hero Section - Signature Light Mode with Architectural Grid */}
-      <section className="pt-32 pb-16 lg:pt-36 lg:pb-24 bg-gradient-to-b from-[#f4fcf7] via-white to-white relative overflow-hidden border-b border-slate-200/80">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#10b9810a_1px,transparent_1px),linear-gradient(to_bottom,#10b9810a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            {/* Status Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-200/90 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider shadow-2xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]" />
-                </span>
-                <span>Sector Architecture • {data.title}</span>
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 rounded-full text-xs font-semibold text-slate-700 border border-slate-200">
-                <ShieldCheck size={12} className="text-emerald-600" />
-                <span>{data.badge}</span>
-              </div>
-            </div>
-
-            {/* Main H1 Title */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-              Tailored Digital Solutions for{" "}
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 bg-clip-text text-transparent">
-                {data.title}
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl mx-auto">
-              {data.subtitle}
-            </p>
-
-            <p className="text-sm text-slate-500 leading-relaxed max-w-3xl mx-auto">
-              {data.description}
-            </p>
-
-            {/* CTAs */}
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <button
-                onClick={() => openEnquiryModal(`${data.title} Scoping Call`)}
-                className="px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
-              >
-                <span>Request {data.title} Proposal</span>
-                <ArrowRight size={16} />
-              </button>
-
-              <a
-                href="#quote-form"
-                className="px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border-2 border-slate-200 hover:border-emerald-300 transition-all shadow-sm"
-              >
-                Instant Scope & Cost Estimator
-              </a>
-            </div>
-          </div>
-
-          {/* Proof Metrics Strip */}
-          <div className="mt-14 pt-8 border-t border-slate-200/80 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            {data.proofMetrics.map((metric, i) => (
-              <div key={i} className="p-4 bg-white rounded-xl border border-slate-200/90 shadow-2xs">
-                <div className="text-2xl sm:text-3xl font-black text-emerald-600 font-mono">
-                  {metric.value}
-                </div>
-                <div className="text-xs font-semibold text-slate-600 mt-1">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <ServiceDetailShell>
+      {/* Hero Section */}
+      <ServiceReferenceHero
+        badge={`Sector Architecture • ${data.title}`}
+        breadcrumbLabel={data.title}
+        backHref="/industries"
+        backLabel="All Industries"
+        titleLeading="Tailored Digital Solutions for"
+        titleHighlight={data.title}
+        description={data.subtitle}
+        subDescription={data.description}
+        primaryCtaLabel={`Request ${data.title} Proposal`}
+        onPrimaryCtaClick={() => openEnquiryModal(`${data.title} Scoping Call`)}
+        secondaryCtaLabel="Instant Scope & Cost Estimator"
+        secondaryCtaHref="#quote-form"
+        showcase={
+          <IndustryHeroVisual
+            image={data.heroImage}
+            title={data.title}
+            badge={data.badge}
+            metrics={data.proofMetrics}
+          />
+        }
+      />
 
       {/* Section 2: Specialized Sector Solutions Bento Grid */}
-      <section className="py-16 lg:py-24 bg-white border-b border-slate-100">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              SPECIALIZED CAPABILITIES
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Bespoke Digital Solutions for {data.title}
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">SPECIALIZED CAPABILITIES</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Bespoke Digital Solutions for{" "}
+              <span className="hr-srv-h2-cobalt">{data.title}</span>
             </h2>
-            <p className="text-base text-slate-600 leading-relaxed font-normal">
+            <p className="hr-srv-lead text-slate-600">
               Engineered from the ground up for high concurrency, industry compliance, sub-second latency, and commercial conversion.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+            data-srv-stagger=""
+          >
             {data.specializedServices.map((service, idx) => (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-[#fafcfb] border border-slate-200/90 hover:border-emerald-500 hover:bg-white transition-all duration-300 shadow-2xs hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1.5 flex flex-col justify-between"
+                data-srv-card=""
+                className="hr-srv-card-cool p-7 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100/90 px-3 py-1 rounded-full uppercase tracking-wider">
+                  <div className="flex items-center justify-between mb-4 gap-2">
+                    <span className="text-[11px] font-semibold text-[#2440eb] bg-[#3452ff]/10 border border-[#3452ff]/20 px-3 py-1 rounded-full uppercase tracking-wider">
                       {service.badge}
                     </span>
-                    <CheckCircle2 size={18} className="text-emerald-600" />
+                    <CheckCircle2 size={18} className="text-[#3452ff] shrink-0" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
+                  <h3 className="text-lg font-medium text-slate-950 mb-2 leading-snug group-hover:text-[#3452ff] transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5">
@@ -259,11 +244,11 @@ export default function IndustryDetailClient() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100">
+                <div className="pt-4 border-t border-slate-200/70">
                   <ul className="space-y-2">
                     {service.deliverables.map((item, itemIdx) => (
                       <li key={itemIdx} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
-                        <Check size={13} className="text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                        <Check size={13} className="text-[#3452ff] shrink-0 mt-0.5 stroke-[2.5]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -275,31 +260,41 @@ export default function IndustryDetailClient() {
         </div>
       </section>
 
+      {/* Domain-Matched Product Motion Band */}
+      <ServiceProductVideoBand
+        eyebrow={`${data.title} Engineering`}
+        heading={`Production platforms tailored for ${data.title}`}
+        description={`We design and engineer custom websites, portals, CRM/ERP workflows, and integrations built specifically around how ${data.title.toLowerCase()} teams operate.`}
+        videoSrc={getIndustryShowcaseVideo(id || "").videoSrc}
+        posterSrc={getIndustryShowcaseVideo(id || "").posterSrc}
+        highlights={data.specializedServices.slice(0, 4).map((s) => s.title)}
+      />
+
       {/* Section 3: Target Segments (Who We Serve) */}
-      <section className="py-16 lg:py-20 bg-[#f8fdfa] border-b border-emerald-100/60">
+      <section className="hr-srv-section-cool border-b border-slate-200/70">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-100 border border-emerald-300 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              TARGET SEGMENTS
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Who We Serve Across {data.title}
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">TARGET SEGMENTS</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Who We Serve Across{" "}
+              <span className="hr-srv-h2-cobalt">{data.title}</span>
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="hr-srv-lead text-slate-600">
               Sector-specific architectures tailored to distinct customer journeys and regulatory mandates.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-srv-stagger="">
             {data.targetSegments.map((seg, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-emerald-400 transition-all hover:shadow-md"
+                data-srv-card=""
+                className="hr-srv-card p-6 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                <div className="hr-srv-icon-box mb-4">
                   <Building2 size={20} />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2 leading-snug">
+                <h3 className="text-base font-semibold text-slate-950 mb-2 leading-snug">
                   {seg.title}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed font-normal">
@@ -312,34 +307,34 @@ export default function IndustryDetailClient() {
       </section>
 
       {/* Section 4: Operational Challenges vs HiveRift Solutions */}
-      <section className="py-16 lg:py-24 bg-white border-b border-slate-100">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              SOLVING DOMAIN FRICTION
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Operational Challenges vs. HiveRift Engineering
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">SOLVING DOMAIN FRICTION</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Operational Challenges vs.{" "}
+              <span className="hr-srv-h2-cobalt">HiveRift Engineering</span>
             </h2>
-            <p className="text-base text-slate-600 leading-relaxed font-normal">
+            <p className="hr-srv-lead text-slate-600">
               Replacing legacy bottlenecks, manual paperwork, and clunky templates with robust cloud-native systems.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto" data-srv-stagger="">
             {data.challengesVsSolutions.map((item, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#fafcfb] border border-slate-200/90 hover:border-emerald-300 transition-colors space-y-4"
+                data-srv-card=""
+                className="hr-srv-card-cool p-6 space-y-4"
               >
-                <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 text-xs text-red-900 font-medium">
-                  <span className="font-bold text-red-800 block uppercase tracking-wider text-[10px] mb-1">
+                <div className="p-4 bg-white rounded-2xl border border-rose-200/80 text-xs text-slate-700 font-medium">
+                  <span className="font-semibold text-rose-600 block uppercase tracking-wider text-[10px] mb-1.5">
                     Industry Challenge
                   </span>
                   {item.challenge}
                 </div>
-                <div className="p-3 bg-emerald-50/80 rounded-xl border border-emerald-100 text-xs text-emerald-950 font-medium">
-                  <span className="font-bold text-emerald-800 block uppercase tracking-wider text-[10px] mb-1">
+                <div className="p-4 bg-black rounded-2xl border border-[#3452ff]/40 text-xs text-slate-200 font-medium">
+                  <span className="font-semibold text-[#93c5fd] block uppercase tracking-wider text-[10px] mb-1.5">
                     HiveRift Solution
                   </span>
                   {item.solution}
@@ -351,35 +346,30 @@ export default function IndustryDetailClient() {
       </section>
 
       {/* Section 5: Technologies We Work With */}
-      <section className="py-16 lg:py-20 bg-[#f8fdfa] border-b border-emerald-100/60">
+      <section className="hr-srv-section-cool border-b border-slate-200/70">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-100 border border-emerald-300 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              TECHNOLOGY STACK
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Modern Full-Stack Technology Stack
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">TECHNOLOGY STACK</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Modern Full-Stack{" "}
+              <span className="hr-srv-h2-cobalt">Technology Stack</span>
             </h2>
-            <p className="text-sm text-slate-600">
-              Battle-tested frameworks that guarantee longevity, sub-second speed, and high concurrency.
+            <p className="hr-srv-lead text-slate-600">
+              Battle-tested frameworks built for maintainability, fast response times, and high concurrency.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto" data-srv-stagger="">
             {data.techStack.map((tech, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-emerald-400 transition-colors"
+                data-srv-card=""
+                className="hr-srv-card p-6"
               >
-                <h3 className="text-base font-bold text-slate-900 mb-3">{tech.category}</h3>
+                <h3 className="text-base font-semibold text-slate-950 mb-4">{tech.category}</h3>
                 <div className="flex flex-wrap gap-2">
                   {tech.items.map((item, itemIdx) => (
-                    <span
-                      key={itemIdx}
-                      className="px-3 py-1 bg-slate-50 text-slate-700 font-medium text-xs rounded-lg border border-slate-200/80"
-                    >
-                      {item}
-                    </span>
+                    <TechLogoPill key={itemIdx} label={item} variant="cool" />
                   ))}
                 </div>
               </div>
@@ -389,30 +379,30 @@ export default function IndustryDetailClient() {
       </section>
 
       {/* Section 6: Regional Delhi NCR & Global Coverage Hubs */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-100">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              REGIONAL COVERAGE
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Localized Delivery Across Delhi NCR & Global Enterprise
+          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">REGIONAL COVERAGE</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Localized Delivery Across{" "}
+              <span className="hr-srv-h2-cobalt">Delhi NCR &amp; Global Enterprise</span>
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="hr-srv-lead text-slate-600">
               Headquartered in New Delhi, we offer in-person scoping by appointment at our office and coordinate agile sprint delivery with your team.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-srv-stagger="">
             {data.regionalHubs.map((hub, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#fafcfb] border border-slate-200/90 flex flex-col justify-between hover:border-emerald-300 transition-all shadow-2xs"
+                data-srv-card=""
+                className="hr-srv-card-cool p-6 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm font-bold text-slate-900">{hub.city}</span>
-                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-sm font-semibold text-slate-950">{hub.city}</span>
+                    <span className="text-[10px] font-semibold text-[#2440eb] bg-[#3452ff]/10 border border-[#3452ff]/20 px-2.5 py-0.5 rounded-full">
                       {hub.badge}
                     </span>
                   </div>
@@ -424,10 +414,10 @@ export default function IndustryDetailClient() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 mt-3">
+                <div className="pt-3 border-t border-slate-200/70 mt-4">
                   <Link
                     href={getHubHref(hub.city)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors group/link"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3452ff] hover:text-[#2440eb] transition-colors group/link"
                   >
                     <span>View {hub.city.split(" ")[0]} Hub</span>
                     <ArrowRight size={13} className="transition-transform group-hover/link:translate-x-1" />
@@ -439,45 +429,52 @@ export default function IndustryDetailClient() {
         </div>
       </section>
 
-      {/* Section 7: Search Terms & Specialized Solutions Directory */}
-      <section className="py-16 lg:py-20 bg-[#fafcfb] border-b border-slate-200/80">
+      {/* Section 7: Search Terms & Specialized Solutions Directory (Obsidian Panel) */}
+      <section className="hr-srv-section-dark border-y border-white/10">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div
+            data-srv-dark-clip=""
+            className="rounded-[26px] p-6 sm:p-8 lg:p-10 bg-white/[0.03] border border-white/12 space-y-6"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
               <div>
-                <h3 className="text-xl font-black text-slate-900 flex items-center gap-2">
-                  <Search size={18} className="text-emerald-600" />
-                  <span>{data.title} Search Terms & Specialized Solutions</span>
+                <h3 className="text-xl font-medium text-white flex items-center gap-2.5">
+                  <Search size={18} className="text-[#93c5fd]" />
+                  <span>{data.title} Search Terms &amp; Specialized Solutions</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
                   Explore tailored technology capabilities and localized solutions across Delhi NCR.
                 </p>
               </div>
 
-              {/* Keyword Filter Bar with Active Search Button */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (filteredKeywords.length > 0) {
-                    router.push(`/industries/${id}/${slugifyKeyword(filteredKeywords[0])}`);
+                    const firstSlug = slugifyKeyword(filteredKeywords[0]);
+                    if (id && validKeywordSlugs.has(firstSlug)) {
+                      router.push(`/industries/${id}/${firstSlug}`);
+                    } else {
+                      document.getElementById("quote-form")?.scrollIntoView({ behavior: "smooth" });
+                    }
                   }
                 }}
                 className="flex items-center gap-2 w-full md:w-auto"
               >
-                <div className="relative flex-1 min-w-[240px] sm:min-w-[300px]">
+                <div className="relative flex-1 min-w-[220px] sm:min-w-[290px]">
                   <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     placeholder="Filter keywords (e.g. Delhi, Portal, App)..."
                     value={keywordFilter}
                     onChange={(e) => setKeywordFilter(e.target.value)}
-                    className="w-full pl-9 pr-9 py-2.5 text-xs rounded-full border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-400 font-medium"
+                    className="w-full pl-9 pr-9 py-2.5 text-xs rounded-full border border-white/15 bg-black text-white focus:border-[#3452ff] focus:outline-none transition-colors placeholder:text-slate-400 font-medium"
                   />
                   {keywordFilter && (
                     <button
                       type="button"
                       onClick={() => setKeywordFilter("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                     >
                       <X size={13} />
                     </button>
@@ -485,7 +482,7 @@ export default function IndustryDetailClient() {
                 </div>
                 <button
                   type="submit"
-                  className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-xs shadow-sm hover:shadow transition-all shrink-0 flex items-center gap-1.5 cursor-pointer"
+                  className="hr-srv-btn-cobalt py-2.5 px-5 text-xs shrink-0"
                 >
                   <Search size={12} />
                   <span>Search</span>
@@ -495,31 +492,44 @@ export default function IndustryDetailClient() {
 
             {/* Keyword Pills Cloud */}
             <div className="flex flex-wrap gap-2.5 pt-2">
-              {filteredKeywords.map((kw, i) => (
-                <Link
-                  key={i}
-                  href={`/industries/${id}/${slugifyKeyword(kw)}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 hover:text-emerald-800 transition-all hover:scale-[1.02] group"
-                >
-                  <span>{kw}</span>
-                  <ArrowUpRight size={11} className="text-slate-400 group-hover:text-emerald-600 transition-colors" />
-                </Link>
-              ))}
+              {filteredKeywords.map((kw, i) => {
+                const slug = slugifyKeyword(kw);
+                if (id && validKeywordSlugs.has(slug)) {
+                  return (
+                    <Link
+                      key={i}
+                      href={`/industries/${id}/${slug}`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/[0.04] hover:bg-[#3452ff] border border-white/12 hover:border-[#3452ff] hover:text-white transition-colors group"
+                    >
+                      <span>{kw}</span>
+                      <ArrowUpRight size={11} className="text-slate-400 group-hover:text-white transition-colors" />
+                    </Link>
+                  );
+                }
+                return (
+                  <span
+                    key={i}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/[0.04] border border-white/12"
+                  >
+                    <span>{kw}</span>
+                  </span>
+                );
+              })}
             </div>
 
             {filteredKeywords.length === 0 && (
-              <div className="text-center py-6 text-xs text-slate-500">
-                No keywords matching "{keywordFilter}".
+              <div className="text-center py-6 text-xs text-slate-400">
+                No keywords matching &ldquo;{keywordFilter}&rdquo;.
               </div>
             )}
 
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500 font-mono">
+            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400 font-mono">
               <span>Showing {filteredKeywords.length} of {data.searchTerms.length} verified search terms</span>
               <Link
                 href="/industries"
-                className="text-emerald-700 hover:text-emerald-800 font-bold hover:underline"
+                className="text-[#93c5fd] hover:text-white font-semibold hover:underline"
               >
-                View All Industries Hub →
+                View All Industries Hub &rarr;
               </Link>
             </div>
           </div>
@@ -527,30 +537,32 @@ export default function IndustryDetailClient() {
       </section>
 
       {/* Section 8: Interactive Project Requirements & Scope Form */}
-      <section id="quote-form" className="py-16 lg:py-24 bg-[#f8fdfa] border-b border-emerald-100">
+      <section id="quote-form" className="hr-srv-section-cool border-b border-slate-200/70">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-          <div className="text-center mb-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-100 border border-emerald-300 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              PROJECT SCOPING & PROPOSAL
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Request a Project Proposal for {data.title}
+          <div className="text-center mb-10 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">PROJECT SCOPING &amp; PROPOSAL</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Request a Project Proposal for{" "}
+              <span className="hr-srv-h2-cobalt">{data.title}</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+            <p className="hr-srv-lead text-slate-600 max-w-2xl mx-auto">
               Tell us about your organization, required integrations, and timeline. Our technical leads will deliver a complete scope analysis and fixed-cost quotation.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-xl">
-            <h3 className="text-lg font-bold text-slate-900 mb-6 pb-3 border-b border-slate-100 flex items-center gap-2">
-              <FileCheck2 size={20} className="text-emerald-600" />
+          <div
+            data-srv-reveal=""
+            className="bg-white rounded-[26px] p-7 sm:p-10 border border-slate-200/80 shadow-[0_24px_64px_-24px_rgba(15,23,42,0.12)]"
+          >
+            <h3 className="text-lg font-semibold text-slate-950 mb-6 pb-3 border-b border-slate-100 flex items-center gap-2">
+              <FileCheck2 size={20} className="text-[#3452ff]" />
               <span>Project Requirements: {data.title}</span>
             </h3>
 
             <form onSubmit={handleFormSubmit} className="space-y-6">
-              <div className="grid sm:grid-cols-3 gap-6">
+              <div className="grid sm:grid-cols-3 gap-5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Full Name
                   </label>
                   <div className="relative">
@@ -562,13 +574,13 @@ export default function IndustryDetailClient() {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Enter your name"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none transition-all"
+                      className="hr-srv-input pl-10 pr-4 py-3"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Business Email
                   </label>
                   <div className="relative">
@@ -580,13 +592,13 @@ export default function IndustryDetailClient() {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="you@company.com"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none transition-all"
+                      className="hr-srv-input pl-10 pr-4 py-3"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Phone Number
                   </label>
                   <div className="relative">
@@ -598,22 +610,22 @@ export default function IndustryDetailClient() {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="+91 00000 00000"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none transition-all"
+                      className="hr-srv-input pl-10 pr-4 py-3"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-6">
+              <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Sector Segment
                   </label>
                   <select
                     name="segment"
                     value={formData.segment}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none transition-all"
+                    className="hr-srv-input px-4 py-3"
                   >
                     {data.targetSegments.map((seg, idx) => (
                       <option key={idx} value={seg.title}>
@@ -625,7 +637,7 @@ export default function IndustryDetailClient() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                     Estimated Budget (Optional)
                   </label>
                   <input
@@ -634,14 +646,14 @@ export default function IndustryDetailClient() {
                     value={formData.budget}
                     onChange={handleInputChange}
                     placeholder="Enter your estimated budget"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none transition-all"
+                    className="hr-srv-input px-4 py-3"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  Project Brief & Technical Requirements
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                  Project Brief &amp; Technical Requirements
                 </label>
                 <textarea
                   name="brief"
@@ -649,7 +661,7 @@ export default function IndustryDetailClient() {
                   value={formData.brief}
                   onChange={handleInputChange}
                   placeholder={`Tell us about your ${data.title} platform requirements, existing systems, or launch timeline...`}
-                  className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 outline-none transition-all resize-none"
+                  className="hr-srv-input p-4 resize-none"
                 />
               </div>
 
@@ -657,7 +669,7 @@ export default function IndustryDetailClient() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                  className="hr-srv-btn-cobalt w-full py-4 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <span>Submitting Requirements...</span>
@@ -675,24 +687,24 @@ export default function IndustryDetailClient() {
       </section>
 
       {/* Section 9: Frequently Asked Questions */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-100">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <div className="text-center mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              INDUSTRY FAQ
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Frequently Asked Questions About {data.title}
+          <div className="text-center mb-12 space-y-3" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">INDUSTRY FAQ</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Frequently Asked Questions About{" "}
+              <span className="hr-srv-h2-cobalt">{data.title}</span>
             </h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4" data-srv-stagger="">
             {data.faqs.map((faq, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-[#fafcfb] border border-slate-200/90 hover:border-emerald-300 transition-colors"
+                data-srv-card=""
+                className="p-6 rounded-2xl bg-[#f0f2f6] border border-slate-200/70 hover:border-[#3452ff]/35 transition-colors"
               >
-                <h3 className="text-base font-bold text-slate-900 mb-2.5">
+                <h3 className="text-base font-semibold text-slate-950 mb-2.5">
                   {faq.question}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
@@ -705,49 +717,13 @@ export default function IndustryDetailClient() {
       </section>
 
       {/* Section 10: Final Signature Consultation Banner */}
-      <section className="py-14 lg:py-18 bg-gradient-to-br from-[#e8f8f0] via-[#f4fbf7] to-[#e4f6ec] text-slate-900 relative overflow-hidden border-t border-emerald-200">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10 text-center">
-          <div className="max-w-3xl mx-auto space-y-5">
-            <span className="inline-block text-xs font-mono font-bold text-emerald-800 uppercase tracking-widest bg-emerald-100/90 px-3.5 py-1 rounded-full border border-emerald-200">
-              Ready to Transform Your {data.title} Operations?
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-slate-900">
-              Let's Build a High-Performance Digital Solution
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Connect directly with our senior industry architects. We will audit your current workflows, provide a technical blueprint, and share a transparent milestone roadmap.
-            </p>
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <button
-                onClick={() => openEnquiryModal(`Consultation: ${data.title}`)}
-                className="px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xl shadow-emerald-600/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-              >
-                Book Free 30-Min Strategy Call
-              </button>
-              <Link
-                href="/contact"
-                className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border-2 border-slate-200 hover:border-emerald-300 transition-all shadow-sm"
-              >
-                Contact HiveRift Team
-              </Link>
-            </div>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-500">
-              <span>Direct Phone: <a href="tel:+918814930229" className="text-emerald-700 font-bold hover:underline">+91 88149 30229</a></span>
-              <span>•</span>
-              <a
-                href="https://wa.me/918814930229?text=Hi%20HiveRift%2C%20I%20would%20like%20to%20discuss%20a%20project"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-emerald-700 font-bold hover:underline"
-              >
-                Chat on WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+      <IndustryConsultationBanner
+        eyebrow={`Ready to Transform Your ${data.title} Operations?`}
+        heading="Let's Build a High-Performance Digital Solution"
+        description="Connect directly with our senior industry architects. We will audit your current workflows, provide a technical blueprint, and share a transparent milestone roadmap."
+        primaryButtonLabel="Book Free 30-Min Strategy Call"
+        enquiryContext={`Consultation: ${data.title}`}
+      />
+    </ServiceDetailShell>
   );
 }

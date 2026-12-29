@@ -16,12 +16,12 @@ export const siteConfig = {
     addressCountry: "IN",
   },
   geo: {
-    latitude: "28.6517",
-    longitude: "77.1906",
+    latitude: "28.5750826",
+    longitude: "77.0709558",
   },
   socialLinks: [
     "https://www.linkedin.com/company/hiverift-softwares",
-    "https://www.facebook.com/profile.php?id=61576054306888",
+    "https://www.facebook.com/hiveriftsoftware",
     "https://www.instagram.com/hiverift.global/",
     "https://youtube.com/@hiveriftsoftwaresprivatelimite",
   ],
@@ -32,7 +32,9 @@ export const organizationSchema = {
   "@type": ["ProfessionalService", "LocalBusiness"],
   "@id": "https://hiverift.com/#organization",
   name: siteConfig.legalName,
-  alternateName: siteConfig.name,
+  legalName: "HiveRift Softwares Pvt. Ltd.",
+  foundingDate: "2020",
+  alternateName: [siteConfig.name, "HiveRift Softwares"],
   url: "https://hiverift.com/",
   logo: siteConfig.logo,
   image: siteConfig.logo,
@@ -75,7 +77,6 @@ export const organizationSchema = {
     },
   ],
   sameAs: siteConfig.socialLinks,
-  subOrganization: [{ "@id": "https://hiverift.com/#org-canada" }],
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -349,34 +350,50 @@ export const createArticleSchema = (article: {
   datePublished?: string;
   dateModified?: string;
   authorName?: string;
-}) => ({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: article.title,
-  description: article.description,
-  mainEntityOfPage: article.url,
-  image: article.image,
-  datePublished: article.datePublished || new Date().toISOString(),
-  dateModified: article.dateModified || new Date().toISOString(),
-  author: {
-    "@type": "Person",
-    name: article.authorName || "HiveRift Team",
-  },
-  publisher: {
-    "@id": "https://hiverift.com/#organization",
-  },
-});
+}) => {
+  const absoluteUrl = article.url.startsWith("http")
+    ? article.url
+    : `${siteConfig.url}${article.url.startsWith("/") ? article.url : `/${article.url}`}`;
+
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": absoluteUrl,
+    },
+    image: article.image,
+    author: {
+      "@type": "Person",
+      name: article.authorName || "HiveRift Team",
+    },
+    publisher: {
+      "@id": "https://hiverift.com/#organization",
+    },
+  };
+
+  if (article.datePublished) {
+    schema.datePublished = article.datePublished;
+  }
+  if (article.dateModified) {
+    schema.dateModified = article.dateModified;
+  } else if (article.datePublished) {
+    schema.dateModified = article.datePublished;
+  }
+
+  return schema;
+};
 
 // Clean non-context version of each schema for @graph array
 const { "@context": _c1, ...orgSchemaClean } = organizationSchema;
-const { "@context": _c3, ...canadaSchemaClean } = canadaOperatingEntitySchema;
 const { "@context": _c4, ...wsSchemaClean } = websiteSchema;
 
 export const combinedJsonLdSchema = {
   "@context": "https://schema.org",
   "@graph": [
     orgSchemaClean,
-    canadaSchemaClean,
     wsSchemaClean,
   ],
 };

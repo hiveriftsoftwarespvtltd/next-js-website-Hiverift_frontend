@@ -251,7 +251,7 @@ const INDUSTRY_CUSTOMIZATIONS: Record<string, {
       }
     ],
     domainChallenge: "Startups frequently burn runway on slow development cycles, brittle codebases from freelancers, and architectural flaws that crumble under user growth.",
-    domainSolution: "HiveRift engineers venture-scale, production-ready MVPs with modular Next.js and Node.js architectures, clean VC-diligence codebases, and fixed milestone guarantees.",
+    domainSolution: "HiveRift engineers venture-scale, production-ready MVPs with modular Next.js and Node.js architectures, clean VC-diligence codebases, and fixed milestone supports.",
     coreTech: ["Next.js 15", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Docker", "AWS", "Tailwind CSS"]
   },
 
@@ -608,7 +608,7 @@ export function getIndustryKeywordData(industryId: string, slug: string): Indust
   const faqs = [
     {
       question: `Why choose HiveRift for ${matchedKeyword}?`,
-      answer: `HiveRift combines deep engineering precision, sub-second Next.js architecture, and commercial conversion expertise. We don't use cookie-cutter templates—every platform is custom-built with 100% full source code ownership transferred to your organization upon project completion.`
+      answer: `HiveRift combines deep engineering precision, sub-second Next.js architecture, and commercial conversion expertise. We don't use cookie-cutter templates: every platform is custom-built with 100% full source code ownership transferred to your organization upon project completion.`
     },
     {
       question: `What is the estimated delivery timeline for ${matchedKeyword}?`,

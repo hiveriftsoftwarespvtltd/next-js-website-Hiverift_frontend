@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import TermsContent from "./TermsContent";
+import { IS_STAGING, STAGING_ROBOTS_META } from "@/app/utils/seo";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | Legal Guidelines | HiveRift",
@@ -15,10 +16,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: IS_STAGING
+    ? STAGING_ROBOTS_META
+    : {
+        index: true,
+        follow: true,
+      },
 };
 
 export default function TermsPage() {

@@ -136,7 +136,7 @@ export function EcommerceTechCanvas() {
         const py = n1.y + (n2.y - n1.y) * pkt.progress;
 
         ctx.beginPath();
-        ctx.fillStyle = "#10b981";
+        ctx.fillStyle = "#3452ff";
         ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fill();
       }

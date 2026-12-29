@@ -127,7 +127,7 @@ export function TechStack() {
           </h2>
 
           <p className="mt-3 text-[1.125rem] text-slate-600 font-normal leading-relaxed max-w-[680px] mx-auto">
-            We build with battle-tested frameworks, cloud infrastructure, and modern databases that guarantee high speed, tight security, and effortless scalability.
+            We build with battle-tested frameworks, cloud infrastructure, and modern databases built for high speed, strong security, and effortless scalability.
           </p>
         </div>
 

@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     siteName: "HiveRift",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://hiverift.com/pages/real-estate/hero-architecture.webp", width: 1600, height: 900, alt: "HiveRift Real Estate Technology Solutions" }],
   },
   alternates: {
     canonical: "https://hiverift.com/industries/real-estate",
@@ -52,10 +53,10 @@ export default function RealEstatePage() {
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.streetAddress,
-      addressLocality: "New Delhi",
-      addressRegion: "Delhi",
-      postalCode: "110005",
-      addressCountry: "IN",
+      addressLocality: siteConfig.address.addressLocality,
+      addressRegion: siteConfig.address.addressRegion,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.addressCountry,
     },
     areaServed: ["Delhi", "Noida", "Gurgaon", "India", "Global"],
     hasOfferCatalog: {

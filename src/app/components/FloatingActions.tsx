@@ -1,11 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 
 export function FloatingActions() {
+  const pathname = usePathname() || "/";
   const [isHoveredWa, setIsHoveredWa] = useState(false);
   const [isHoveredPhone, setIsHoveredPhone] = useState(false);
+
+  // Keep public reference-styled pages visually clean like https://hiveriftnew.vercel.app/
+  if (!pathname.startsWith("/admin")) return null;
 
   return (
     <aside

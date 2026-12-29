@@ -45,7 +45,7 @@ const industries = [
     name: "Capital Markets",
     icon: TrendingUp,
     description: "Advanced trading platforms and analytics for market leaders",
-    details: "Empower traders and analysts with cutting-edge technology for real-time market insights, algorithmic trading, and portfolio management.",
+    details: "Equip traders and analysts with modern technology for real-time market insights, algorithmic trading, and portfolio management.",
     solutions: [
       "Trading Platforms & Dashboards",
       "Market Data Analytics",
@@ -139,7 +139,7 @@ const industries = [
       "Ad Management Systems",
     ],
     benefits: [
-      "Seamless content delivery",
+      "Reliable content delivery",
       "Enhanced audience insights",
       "Multi-platform distribution",
       "Monetization optimization",
@@ -192,7 +192,7 @@ const industries = [
     name: "Retail & E-Commerce",
     icon: ShoppingCart,
     description: "Omnichannel retail experiences that drive sales",
-    details: "Create seamless shopping experiences across online and offline channels with personalized recommendations and efficient operations.",
+    details: "Build smooth shopping experiences across online and offline channels with personalized recommendations and efficient operations.",
     solutions: [
       "E-Commerce Platforms",
       "Point of Sale (POS) Systems",
@@ -202,7 +202,7 @@ const industries = [
       "Order Management Systems",
     ],
     benefits: [
-      "Seamless omnichannel experience",
+      "Connected omnichannel experience",
       "Personalized customer journeys",
       "Optimized inventory levels",
       "Increased conversion rates",

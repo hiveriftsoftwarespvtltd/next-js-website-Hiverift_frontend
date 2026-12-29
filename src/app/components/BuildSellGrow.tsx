@@ -27,7 +27,7 @@ const pillars = [
     phase: "SELL",
     title: "eCommerce Development",
     subtitle: "Conversion-Centric Storefronts",
-    description: "Designing seamless online shopping journeys from product catalogue discovery to instant one-click payment checkout.",
+    description: "Designing smooth online shopping journeys from product catalogue discovery to instant one-click payment checkout.",
     highlights: [
       "Product Catalogues & Inventory Sync",
       "Multi-Gateway Payments (UPI, Cards)",

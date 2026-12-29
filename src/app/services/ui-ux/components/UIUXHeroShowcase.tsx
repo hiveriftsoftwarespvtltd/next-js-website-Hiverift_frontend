@@ -21,16 +21,16 @@ import {
 
 export function UIUXHeroShowcase() {
   const [activeTab, setActiveTab] = useState<"system" | "tokens" | "vitals">("system");
-  const [theme, setTheme] = useState<"emerald" | "cyber" | "luxury">("emerald");
+  const [theme, setTheme] = useState<"cobalt" | "cyber" | "luxury">("cobalt");
   const [borderRadius, setBorderRadius] = useState<number>(12);
   const [copiedCode, setCopiedCode] = useState(false);
 
   const themePalettes = {
-    emerald: {
-      primary: "from-emerald-500 to-teal-500",
-      accent: "#10b981",
-      badge: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-      name: "Emerald Enterprise"
+    cobalt: {
+      primary: "from-[#3452ff] to-indigo-600",
+      accent: "#3452ff",
+      badge: "bg-[#3452ff]/20 text-[#c7d5ff] border-[#6382ff]/35",
+      name: "Cobalt Enterprise"
     },
     cyber: {
       primary: "from-cyan-500 to-blue-600",
@@ -76,10 +76,10 @@ export function UIUXHeroShowcase() {
       
       {/* 1. Responsive Technical Authority Pill Strip */}
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 px-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 shadow-sm text-xs font-bold text-white">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-[#6382ff]/40 shadow-sm text-xs font-bold text-white">
+          <span className="w-2 h-2 rounded-full bg-[#6382ff] animate-pulse shrink-0" />
           <span>Figma Tokenized Design Systems</span>
-          <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-500/30">
+          <span className="text-[10px] text-[#93c5fd] font-mono bg-[#3452ff]/15 px-1.5 py-0.5 rounded border border-[#6382ff]/35">
             WCAG 2.2 AAA
           </span>
         </div>
@@ -90,7 +90,7 @@ export function UIUXHeroShowcase() {
         </div>
 
         <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 shadow-sm text-xs font-bold text-slate-300">
-          <ShieldCheck size={13} className="text-emerald-400" />
+          <ShieldCheck size={13} className="text-[#93c5fd]" />
           <span>Zero-Friction React Code Handoff</span>
         </div>
       </div>
@@ -104,7 +104,7 @@ export function UIUXHeroShowcase() {
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-rose-500/80" />
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            <div className="w-3 h-3 rounded-full bg-[#6382ff]/85" />
             <span className="ml-2 font-mono text-[11px] text-slate-400 hidden sm:inline-block">
               figma.workspace // tokens.style-dictionary
             </span>
@@ -114,7 +114,7 @@ export function UIUXHeroShowcase() {
             <button
               onClick={() => setActiveTab("system")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "system" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "system" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Palette size={13} />
@@ -123,7 +123,7 @@ export function UIUXHeroShowcase() {
             <button
               onClick={() => setActiveTab("tokens")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "tokens" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "tokens" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Code2 size={13} />
@@ -132,7 +132,7 @@ export function UIUXHeroShowcase() {
             <button
               onClick={() => setActiveTab("vitals")}
               className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                activeTab === "vitals" ? "bg-emerald-500 text-slate-950 font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
+                activeTab === "vitals" ? "bg-[#3452ff] text-white font-extrabold shadow-sm" : "text-slate-400 hover:text-white"
               }`}
             >
               <Activity size={13} />
@@ -140,8 +140,8 @@ export function UIUXHeroShowcase() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-2 text-[11px] font-mono text-[#93c5fd]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6382ff] animate-pulse" />
             <span>14.2:1 Contrast Ratio</span>
           </div>
 
@@ -161,7 +161,7 @@ export function UIUXHeroShowcase() {
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-slate-300 font-bold">Palette:</span>
                   <div className="flex items-center gap-1.5">
-                    {(["emerald", "cyber", "luxury"] as const).map((t) => (
+                    {(["cobalt", "cyber", "luxury"] as const).map((t) => (
                       <button
                         key={t}
                         onClick={() => setTheme(t)}
@@ -180,7 +180,7 @@ export function UIUXHeroShowcase() {
                 {/* Border Radius Slider */}
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-slate-300 font-bold flex items-center gap-1">
-                    <Sliders size={13} className="text-emerald-400" />
+                    <Sliders size={13} className="text-[#93c5fd]" />
                     Radius:
                   </span>
                   <input
@@ -189,9 +189,9 @@ export function UIUXHeroShowcase() {
                     max="24"
                     value={borderRadius}
                     onChange={(e) => setBorderRadius(Number(e.target.value))}
-                    className="w-24 sm:w-28 accent-emerald-500 cursor-pointer"
+                    className="w-24 sm:w-28 accent-[#3452ff] cursor-pointer"
                   />
-                  <span className="font-mono text-xs text-emerald-400 font-bold">{borderRadius}px</span>
+                  <span className="font-mono text-xs text-[#93c5fd] font-bold">{borderRadius}px</span>
                 </div>
 
               </div>
@@ -201,10 +201,10 @@ export function UIUXHeroShowcase() {
                 
                 <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-xs text-slate-400">
                   <span className="font-bold text-white flex items-center gap-2">
-                    <Palette size={14} className="text-emerald-400" />
+                    <Palette size={14} className="text-[#93c5fd]" />
                     Live Component Render Engine
                   </span>
-                  <span className="font-mono text-emerald-400">WCAG 2.2 AAA Verified</span>
+                  <span className="font-mono text-[#93c5fd]">WCAG 2.2 AAA Verified</span>
                 </div>
 
                 {/* Simulated UI Card mutating in real time */}
@@ -256,7 +256,7 @@ export function UIUXHeroShowcase() {
           {activeTab === "tokens" && (
             <div className="w-full max-w-2xl bg-slate-950 rounded-2xl border border-slate-800 p-4 sm:p-6 font-mono text-xs text-slate-300">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-                <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className="text-[#93c5fd] font-bold flex items-center gap-1.5">
                   <Code2 size={14} />
                   tokens/design_system.tokens.json
                 </span>
@@ -264,7 +264,7 @@ export function UIUXHeroShowcase() {
                   onClick={handleCopy}
                   className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] flex items-center gap-1 transition-colors"
                 >
-                  {copiedCode ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedCode ? <Check size={12} className="text-[#93c5fd]" /> : <Copy size={12} />}
                   <span>{copiedCode ? "Copied" : "Copy Source"}</span>
                 </button>
               </div>
@@ -291,7 +291,7 @@ export function UIUXHeroShowcase() {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="100, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -303,7 +303,7 @@ export function UIUXHeroShowcase() {
                     <span className="absolute font-mono font-black text-white text-base">AAA</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">WCAG Contrast</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">100% Compliant</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">100% Compliant</span>
                 </div>
 
                 {/* 2. Consistency */}
@@ -345,7 +345,7 @@ export function UIUXHeroShowcase() {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-emerald-400"
+                        className="text-[#93c5fd]"
                         strokeDasharray="48, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -357,7 +357,7 @@ export function UIUXHeroShowcase() {
                     <span className="absolute font-mono font-black text-white text-base">+48%</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Task Velocity</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Reduced Friction</span>
+                  <span className="text-[10px] text-[#93c5fd] font-mono">Reduced Friction</span>
                 </div>
 
                 {/* 4. Handoff Errors */}
@@ -372,7 +372,7 @@ export function UIUXHeroShowcase() {
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        className="text-teal-400"
+                        className="text-indigo-300"
                         strokeDasharray="100, 100"
                         strokeWidth="3.5"
                         strokeLinecap="round"
@@ -384,7 +384,7 @@ export function UIUXHeroShowcase() {
                     <span className="absolute font-mono font-black text-white text-base">0</span>
                   </div>
                   <span className="text-xs font-bold text-slate-300">Dev Redos</span>
-                  <span className="text-[10px] text-teal-400 font-mono">Pixel-Perfect Specs</span>
+                  <span className="text-[10px] text-indigo-300 font-mono">Pixel-Perfect Specs</span>
                 </div>
 
               </div>

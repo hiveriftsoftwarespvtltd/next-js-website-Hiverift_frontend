@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   Globe,
   Building2,
@@ -16,19 +15,16 @@ import {
   Layers,
   Users,
   Search,
-  Check,
-  ShieldCheck,
   MapPin,
-  Calendar,
-  Sparkles,
-  PhoneCall,
   ArrowUpRight
 } from "lucide-react";
-import { Header } from "@/app/components/Header";
-import { Footer } from "@/app/components/Footer";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 import Link from "next/link";
 import { slugifyKeyword } from "@/app/data/realEstateKeywordsData";
+import { ServiceDetailShell } from "@/app/components/service/ServiceDetailShell";
+import { ServiceReferenceHero } from "@/app/components/service/ServiceReferenceHero";
+import { IndustryConsultationBanner } from "@/app/components/industry/IndustryConsultationBanner";
+import { resolveTechLogos } from "@/app/utils/techLogos";
 
 const realEstateSolutions = [
   {
@@ -346,219 +342,106 @@ export default function RealEstateContent() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-emerald-500 selection:text-white">
-      <Header />
-
+    <ServiceDetailShell>
       {/* Hero Section */}
-      <section className="pt-32 pb-16 lg:pt-36 lg:pb-24 bg-gradient-to-b from-[#f4fcf7] via-white to-white relative overflow-hidden border-b border-slate-200/80">
-        
-        {/* Architectural Grid Lines */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#10b9810a_1px,transparent_1px),linear-gradient(to_bottom,#10b9810a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
-            {/* Left Column: Commercial Proposition */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-100/90 border border-emerald-300 rounded-full">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]" />
-                </span>
-                <span className="text-xs font-bold text-[#15803d] uppercase tracking-wider">
-                  Technology Built for Property Businesses
-                </span>
+      <ServiceReferenceHero
+        badge="Technology Built for Property Businesses"
+        breadcrumbLabel="Real Estate & PropTech"
+        backHref="/industries"
+        backLabel="All Industries"
+        titleLeading="Digital Solutions for Modern Real Estate"
+        titleHighlight="Businesses"
+        description="Help buyers discover properties, give your sales team better lead visibility and build a stronger digital presence with property websites, listing platforms, CRM integration and digital marketing — built by HiveRift Softwares."
+        primaryCtaLabel="Discuss Your Real Estate Project"
+        onPrimaryCtaClick={() => openEnquiryModal("Real Estate Proposal Request")}
+        secondaryCtaLabel="View Selected Work"
+        secondaryCtaHref="/case-studies"
+        metrics={[
+          { val: "Websites", label: "Builder & Project Portals" },
+          { val: "Listings", label: "Search & Filter Discovery" },
+          { val: "CRM", label: "Lead Capture & Assignment" },
+          { val: "Growth", label: "Local SEO, Google & Meta Ads" },
+        ]}
+        trustBadges={[
+          "Call: +91 88149 30229",
+          "WhatsApp: Chat with HiveRift Softwares",
+          "Website + CRM + Marketing",
+        ]}
+        showcase={
+          <div className="rounded-2xl bg-[#070b14] border border-white/12 overflow-hidden shadow-2xl">
+            <img
+              src="/pages/real-estate/hero-architecture.webp"
+              alt="Modern luxury residential real estate development in natural daylight"
+              width={1600}
+              height={900}
+              className="w-full aspect-[16/10] object-cover block"
+            />
+            <div className="grid grid-cols-2 gap-3 p-4 bg-[#0b101d] border-t border-white/10">
+              <div className="overflow-hidden rounded-xl border border-white/10">
+                <img
+                  src="/pages/real-estate/commercial-property.webp"
+                  alt="Contemporary commercial real estate architecture"
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  className="w-full aspect-[16/9] object-cover block"
+                />
               </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0f172a] tracking-tight leading-[1.12]">
-                Real Estate{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#16a34a] via-[#10b981] to-[#0ea5e9]">
-                  Technology Solutions
-                </span>
-              </h1>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 tracking-tight">
-                Digital Solutions Built for Real Estate Businesses
-              </h2>
-
-              <p className="text-base sm:text-xl text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0">
-                HiveRift helps real estate developers, builders, brokers and property businesses build a stronger digital presence and manage their online leads with websites, portals, CRM integrations and digital marketing solutions.
-              </p>
-
-              {/* CTAs */}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-                <button
-                  onClick={() => openEnquiryModal("Real Estate Proposal Request")}
-                  className="px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xl shadow-emerald-600/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Request a Real Estate Proposal</span>
-                  <ArrowRight size={16} />
-                </button>
-
-                <Link
-                  href="/case-studies"
-                  className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border-2 border-slate-200 hover:border-emerald-300 transition-all shadow-sm"
-                >
-                  View Our Work
-                </Link>
+              <div className="overflow-hidden rounded-xl border border-white/10">
+                <img
+                  src="/pages/real-estate/sales-consultation.webp"
+                  alt="Real estate sales consultation and property floorplans"
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  className="w-full aspect-[16/9] object-cover block"
+                />
               </div>
-
-              {/* Direct Connect Strip */}
-              <div className="pt-2 flex items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-slate-600 font-semibold">
-                <a href="tel:+918814930229" className="flex items-center gap-2 hover:text-emerald-700">
-                  <Phone size={15} className="text-emerald-600" />
-                  <span>Call: +91 88149 30229</span>
-                </a>
-                <span>•</span>
-                <a 
-                  href="https://wa.me/918814930229?text=Hi%20HiveRift%2C%20I%20want%20to%20discuss%20a%20real%20estate%20digital%20solution" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-emerald-700 text-emerald-700 font-bold"
-                >
-                  <MessageCircle size={15} className="text-emerald-600" />
-                  <span>WhatsApp: Chat with HiveRift</span>
-                </a>
-              </div>
-
-            </div>
-
-            {/* Right Column: Commercial Visual Showcase */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white border border-slate-200 shadow-xl overflow-hidden p-6 sm:p-7 space-y-6">
-                
-                {/* Header Badge */}
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <Building2 size={18} className="text-emerald-600" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                      Our Real Estate Capabilities
-                    </span>
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold border border-emerald-200">
-                    Full Suite
-                  </span>
-                </div>
-
-                {/* 4 Capabilities List */}
-                <div className="space-y-3">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] font-mono font-bold uppercase text-emerald-700">Websites</div>
-                      <div className="text-sm font-bold text-slate-900">Real Estate Websites</div>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] font-mono font-bold uppercase text-emerald-700">Portals</div>
-                      <div className="text-sm font-bold text-slate-900">Property Listing Portals</div>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] font-mono font-bold uppercase text-emerald-700">CRM</div>
-                      <div className="text-sm font-bold text-slate-900">Lead Management & CRM Integration</div>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] font-mono font-bold uppercase text-emerald-700">WhatsApp</div>
-                      <div className="text-sm font-bold text-slate-900">WhatsApp Lead Automation</div>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </div>
-                </div>
-
-                {/* Interactive Consultation CTA Card */}
-                <div className="pt-2">
-                  <button
-                    onClick={() => openEnquiryModal("Real Estate Quick Consultation")}
-                    className="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
-                  >
-                    <span>Discuss Your Project with HiveRift</span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
-          {/* 4 Suggested Hero Stats Strip */}
-          <div className="mt-14 pt-8 border-t border-slate-200/80 grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
-            <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-              <div className="text-sm font-bold text-emerald-700 font-mono uppercase tracking-wider">Web Development</div>
-              <div className="text-base font-extrabold text-slate-900 mt-1">Custom Real Estate Websites</div>
-            </div>
-            <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-              <div className="text-sm font-bold text-emerald-700 font-mono uppercase tracking-wider">Property Portals</div>
-              <div className="text-base font-extrabold text-slate-900 mt-1">Listing & Search Solutions</div>
-            </div>
-            <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-              <div className="text-sm font-bold text-emerald-700 font-mono uppercase tracking-wider">CRM Integration</div>
-              <div className="text-base font-extrabold text-slate-900 mt-1">Connected Lead Management</div>
-            </div>
-            <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
-              <div className="text-sm font-bold text-emerald-700 font-mono uppercase tracking-wider">Digital Marketing</div>
-              <div className="text-base font-extrabold text-slate-900 mt-1">SEO, Google & Meta Ads</div>
             </div>
           </div>
-
-        </div>
-      </section>
+        }
+      />
 
       {/* Real Estate Solutions by HiveRift */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full mb-3 text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              Full Spectrum Services
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Real Estate Solutions by HiveRift
+          <div className="text-center max-w-3xl mx-auto mb-16" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">Full Spectrum Services</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Real Estate Solutions by{" "}
+              <span className="hr-srv-h2-cobalt">HiveRift</span>
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-slate-600">
+            <p className="hr-srv-lead mt-3 text-slate-600">
               Everything You Need to Build and Grow Your Real Estate Business Online
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7" data-srv-stagger="">
             {realEstateSolutions.map((solution, idx) => {
               const Icon = solution.icon;
               return (
                 <div
                   key={idx}
-                  className="p-8 rounded-3xl bg-[#fafcfb] border border-slate-200/90 hover:border-emerald-500 hover:bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 group flex flex-col justify-between"
+                  data-srv-card=""
+                  className="hr-srv-card-cool p-7 sm:p-8 flex flex-col justify-between group"
                 >
                   <div>
-                    {/* Header Icon */}
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <div className="hr-srv-icon-box mb-6">
                       <Icon size={22} className="stroke-[2.2]" />
                     </div>
 
-                    <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-700 transition-colors">
+                    <h3 className="text-xl font-medium text-slate-950 mb-2 group-hover:text-[#3452ff] transition-colors">
                       {solution.title}
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
                       {solution.desc}
                     </p>
 
-                    {/* Bullet Points */}
                     <div className="pt-4 border-t border-slate-200/70 mb-6">
                       <ul className="space-y-2">
                         {solution.items.map((item, iIdx) => (
                           <li key={iIdx} className="flex items-start gap-2.5 text-xs text-slate-700 leading-snug">
-                            <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
+                            <CheckCircle2 size={15} className="text-[#3452ff] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -566,49 +449,46 @@ export default function RealEstateContent() {
                     </div>
                   </div>
 
-                  {/* CTA Link */}
                   <Link
                     href={solution.href}
-                    className="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 group-hover:border-emerald-500 text-xs font-bold text-slate-800 group-hover:text-emerald-700 transition-all flex items-center justify-between shadow-sm"
+                    className="w-full py-3 px-4 rounded-full bg-white border border-slate-200 group-hover:border-[#3452ff] text-xs font-semibold text-slate-900 group-hover:text-[#3452ff] transition-colors flex items-center justify-between"
                   >
-                    <span>{solution.cta} →</span>
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform text-emerald-600" />
+                    <span>{solution.cta} &rarr;</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform text-[#3452ff]" />
                   </Link>
                 </div>
               );
             })}
           </div>
-
         </div>
       </section>
 
       {/* Built Around Your Real Estate Business */}
-      <section className="py-16 lg:py-24 bg-[#f8fcf9] border-y border-slate-200/80">
+      <section className="hr-srv-section-cool border-y border-slate-200/70">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-100/90 border border-emerald-300 rounded-full mb-3 text-xs font-bold text-[#15803d] uppercase tracking-wider">
-              Target Segments
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-              Built Around Your Real Estate Business
+          <div className="text-center max-w-3xl mx-auto mb-16" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">Target Segments</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Built Around Your{" "}
+              <span className="hr-srv-h2-cobalt">Real Estate Business</span>
             </h2>
-            <p className="mt-3.5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="hr-srv-lead mt-3 text-slate-600">
               Choose the Solution You Need
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5" data-srv-stagger="">
             {targetSegments.map((segment, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 transition-all shadow-sm flex flex-col justify-between hover:-translate-y-1 group"
+                data-srv-card=""
+                className="hr-srv-card p-6 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#f0f2f6] text-[#3452ff] flex items-center justify-center font-semibold text-sm mb-4 group-hover:bg-[#3452ff] group-hover:text-white transition-colors">
                     0{idx + 1}
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-2 leading-snug group-hover:text-emerald-700 transition-colors">
+                  <h3 className="text-base font-semibold text-slate-950 mb-2 leading-snug group-hover:text-[#3452ff] transition-colors">
                     {segment.title}
                   </h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -618,22 +498,19 @@ export default function RealEstateContent() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* Connect Your Existing Tools */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full mb-3 text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              Connected Ecosystem
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Connect Your Existing Tools
+          <div className="text-center max-w-3xl mx-auto mb-14" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">Connected Ecosystem</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Connect Your{" "}
+              <span className="hr-srv-h2-cobalt">Existing Tools</span>
             </h2>
-            <p className="mt-2 text-lg font-bold text-emerald-700">
+            <p className="mt-3 text-base font-semibold text-slate-800">
               HiveRift Integrates Your Digital Sales Ecosystem
             </p>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
@@ -641,48 +518,72 @@ export default function RealEstateContent() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            {integratedTools.map((tool, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-[#fafcfb] border border-slate-200 shadow-sm flex flex-col items-center justify-center text-center hover:border-emerald-300 hover:bg-white transition-all"
-              >
-                <div className="text-sm font-bold text-slate-900 leading-snug">{tool.name}</div>
-                <div className="text-xs text-emerald-700 font-medium mt-1">{tool.desc}</div>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto" data-srv-stagger="">
+            {integratedTools.map((tool, idx) => {
+              const logos = resolveTechLogos(tool.name);
+              return (
+                <div
+                  key={idx}
+                  data-srv-card=""
+                  className="hr-srv-card-cool p-5 flex flex-col items-center justify-center text-center gap-2.5"
+                >
+                  {logos.length > 0 && (
+                    <div className="inline-flex items-center justify-center -space-x-1.5">
+                      {logos.map((logo) => (
+                        <div
+                          key={logo.src}
+                          className="w-9 h-9 rounded-xl bg-white border border-black/[0.06] p-1.5 flex items-center justify-center shadow-2xs"
+                        >
+                          <img
+                            src={logo.src}
+                            alt={`${logo.alt} logo`}
+                            width={24}
+                            height={24}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div>
+                    <div className="text-sm font-semibold text-slate-950 leading-snug">{tool.name}</div>
+                    <div className="text-xs text-[#3452ff] font-medium mt-1">{tool.desc}</div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-
         </div>
       </section>
 
       {/* Our Real Estate Development Process */}
-      <section className="py-16 lg:py-24 bg-[#f8fcf9] border-y border-slate-200/80">
+      <section className="hr-srv-section-cool border-y border-slate-200/70">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-100/90 border border-emerald-300 rounded-full mb-3 text-xs font-bold text-[#15803d] uppercase tracking-wider">
-              Delivery Methodology
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-              Our Real Estate Development Process
+          <div className="text-center max-w-3xl mx-auto mb-16" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">Delivery Methodology</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Our Real Estate{" "}
+              <span className="hr-srv-h2-cobalt">Development Process</span>
             </h2>
-            <p className="mt-2 text-base sm:text-lg text-slate-600">
+            <p className="hr-srv-lead mt-2 text-slate-600">
               From Requirement to Launch
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-srv-stagger="">
             {developmentProcess.map((proc, idx) => (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:border-emerald-400 transition-all flex flex-col justify-between"
+                data-srv-card=""
+                className="hr-srv-card p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-widest mb-3">
-                    {proc.step} — {proc.title}
+                  <div className="text-xs font-mono font-semibold text-[#3452ff] uppercase tracking-widest mb-3">
+                    {proc.step} &mdash; {proc.title}
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">
+                  <h3 className="text-lg font-medium text-slate-950 mb-2">
                     {proc.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -692,37 +593,35 @@ export default function RealEstateContent() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* Why HiveRift for Real Estate? */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="hr-srv-section-white border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full mb-3 text-xs font-bold text-emerald-800 uppercase tracking-wider">
-              The HiveRift Advantage
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Why HiveRift for Real Estate?
+          <div className="text-center max-w-3xl mx-auto mb-16" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">The HiveRift Advantage</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Why HiveRift for{" "}
+              <span className="hr-srv-h2-cobalt">Real Estate?</span>
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="hr-srv-lead mt-3 text-slate-600">
               Bespoke digital architecture built to convert property searches into qualified inquiries.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6" data-srv-stagger="">
             {whyHiveRift.map((why, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#fafcfb] border border-slate-200 hover:border-emerald-400 hover:bg-white transition-all shadow-sm flex flex-col justify-between"
+                data-srv-card=""
+                className="hr-srv-card-cool p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-xs font-mono font-black text-emerald-600 mb-3">
+                  <div className="text-xs font-mono font-semibold text-[#3452ff] mb-3">
                     0{idx + 1}
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-2 leading-snug">
+                  <h3 className="text-base font-semibold text-slate-950 mb-2 leading-snug">
                     {why.title}
                   </h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -732,42 +631,43 @@ export default function RealEstateContent() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* Frequently Asked Questions */}
-      <section className="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+      <section className="hr-srv-section-cool border-t border-slate-200/70">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-widest bg-emerald-100 px-3.5 py-1 rounded-full border border-emerald-300">
-              Frequently Asked Questions
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mt-3">
-              Real Estate Questions Answered
+          <div className="text-center max-w-3xl mx-auto mb-14" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">Frequently Asked Questions</div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Real Estate{" "}
+              <span className="hr-srv-h2-cobalt">Questions Answered</span>
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="hr-srv-lead mt-3 text-slate-600">
               Clear answers to common questions about our real estate technology services.
             </p>
           </div>
 
-          <div className="space-y-3.5">
+          <div className="space-y-3" data-srv-stagger="">
             {realEstateFaq.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
                 <div
                   key={index}
-                  className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-sm transition-all"
+                  data-srv-card=""
+                  className={`rounded-2xl border overflow-hidden transition-colors ${
+                    isOpen ? "bg-white border-[#3452ff]/35" : "bg-white border-slate-200/80"
+                  }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base hover:text-emerald-700 transition-colors cursor-pointer"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-medium text-slate-950 text-sm sm:text-base hover:text-[#3452ff] transition-colors cursor-pointer"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown
                       size={18}
-                      className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-emerald-600" : ""}`}
+                      className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#3452ff]" : ""}`}
                     />
                   </button>
                   {isOpen && (
@@ -779,60 +679,60 @@ export default function RealEstateContent() {
               );
             })}
           </div>
-
         </div>
       </section>
 
-      {/* Regional Real Estate SEO & Local Delivery Hubs */}
-      <section id="regional-real-estate-hubs" className="py-16 lg:py-24 bg-slate-50/80 border-t border-slate-200/80 relative overflow-hidden">
+      {/* Regional Real Estate SEO & Local Delivery Hubs (Obsidian Section) */}
+      <section id="regional-real-estate-hubs" className="hr-srv-section-dark border-t border-white/10">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full opacity-35 blur-[130px]"
+          style={{ background: "radial-gradient(circle, #3452ff 0%, transparent 72%)" }}
+        />
+
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-          
-          {/* Section Header */}
-          <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold uppercase tracking-wider mb-4">
-              <MapPin size={13} className="text-emerald-600" />
-              <span>Delhi NCR Real Estate Technology Hubs & Local Delivery</span>
+          <div className="max-w-3xl mb-12" data-srv-reveal="">
+            <div className="hr-srv-kicker-dark">
+              <MapPin size={13} />
+              <span>Delhi NCR Real Estate Technology Hubs &amp; Local Delivery</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+            <h2 className="hr-srv-h2 text-white">
               Real Estate Digital Solutions Tailored for{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700">
-                Delhi NCR, Gurgaon & Noida
-              </span>
+              <span className="hr-srv-h2-glow">Delhi NCR, Gurgaon &amp; Noida</span>
             </h2>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="hr-srv-lead mt-3 text-slate-300/85">
               Real estate dynamics vary significantly across micro-markets. HiveRift delivers dedicated engineering, RERA-aligned website design, CRM integrations, and hyper-targeted lead generation across key NCR commercial and residential hubs.
             </p>
           </div>
 
-          {/* 4 Regional Hubs Cards */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14" data-srv-stagger="">
             {REAL_ESTATE_HUBS.map((hub, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between group"
+                data-srv-card=""
+                className="hr-srv-card-dark p-6 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[11px] font-mono font-semibold text-[#c7d5ff] bg-[#3452ff]/20 border border-[#3452ff]/40 px-2.5 py-0.5 rounded-full">
                       {hub.badge}
                     </span>
-                    <MapPin size={15} className="text-slate-400 group-hover:text-emerald-600 transition-colors" />
+                    <MapPin size={15} className="text-[#93c5fd]" />
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
+                  <h3 className="text-lg font-medium text-white group-hover:text-[#93c5fd] transition-colors">
                     {hub.city}
                   </h3>
-                  <p className="text-xs font-medium text-slate-500 mt-1 mb-3">
+                  <p className="text-xs font-medium text-slate-400 mt-1 mb-3">
                     {hub.areas}
                   </p>
-                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
                     {hub.focus}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100">
+                <div className="pt-4 border-t border-white/10">
                   <Link
                     href={hub.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors group/link"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#93c5fd] hover:text-white transition-colors group/link"
                   >
                     <span>Explore {hub.city.split(" ")[0]} Coverage</span>
                     <ArrowRight size={13} className="transition-transform group-hover/link:translate-x-1" />
@@ -843,19 +743,21 @@ export default function RealEstateContent() {
           </div>
 
           {/* Real Estate SEO Keywords Directory */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div
+            data-srv-dark-clip=""
+            className="rounded-[26px] p-6 sm:p-8 lg:p-10 bg-white/[0.03] border border-white/12"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
               <div>
-                <h3 className="text-xl font-black text-slate-900 flex items-center gap-2">
-                  <Search size={18} className="text-emerald-600" />
-                  <span>Real Estate Search Terms & Specialized Solutions</span>
+                <h3 className="text-xl font-medium text-white flex items-center gap-2.5">
+                  <Search size={18} className="text-[#93c5fd]" />
+                  <span>Real Estate Search Terms &amp; Specialized Solutions</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
                   Click any verified query to explore our tailored technology capabilities and localized services.
                 </p>
               </div>
 
-              {/* Keyword Filter Bar */}
               <div className="relative min-w-[260px] sm:min-w-[320px]">
                 <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
@@ -863,125 +765,48 @@ export default function RealEstateContent() {
                   placeholder="Filter keywords (e.g. Gurgaon, CRM, Noida)..."
                   value={keywordFilter}
                   onChange={(e) => setKeywordFilter(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 text-xs rounded-full border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-400"
+                  className="w-full pl-9 pr-4 py-2 text-xs rounded-full border border-white/15 bg-black text-white focus:border-[#3452ff] focus:outline-none transition-colors placeholder:text-slate-400"
                 />
               </div>
             </div>
 
-            {/* Keyword Pills Cloud */}
             <div className="flex flex-wrap gap-2.5 pt-6">
               {filteredKeywords.map((kw, i) => (
                 <Link
                   key={i}
                   href={getKeywordHref(kw)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 hover:text-emerald-800 transition-all hover:scale-[1.02] group"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/[0.04] hover:bg-[#3452ff] border border-white/12 hover:border-[#3452ff] hover:text-white transition-colors group"
                 >
                   <span>{kw}</span>
-                  <ArrowUpRight size={11} className="text-slate-400 group-hover:text-emerald-600 transition-colors" />
+                  <ArrowUpRight size={11} className="text-slate-400 group-hover:text-white transition-colors" />
                 </Link>
               ))}
             </div>
 
             {filteredKeywords.length === 0 && (
-              <div className="text-center py-8 text-xs text-slate-500">
-                No keywords matching "{keywordFilter}". Try searching "Delhi", "Gurgaon", "CRM", or "Portal".
+              <div className="text-center py-8 text-xs text-slate-400">
+                No keywords matching &ldquo;{keywordFilter}&rdquo;. Try searching &ldquo;Delhi&rdquo;, &ldquo;Gurgaon&rdquo;, &ldquo;CRM&rdquo;, or &ldquo;Portal&rdquo;.
               </div>
             )}
 
-            <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500 font-mono">
+            <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400 font-mono">
               <span>Showing {filteredKeywords.length} of {REAL_ESTATE_KEYWORDS.length} verified real estate search terms</span>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* Have a Real Estate Project? Final Consultation (HiveRift Signature Light CTA) */}
-      <section className="py-14 lg:py-18 bg-gradient-to-br from-[#e8f8f0] via-[#f4fbf7] to-[#e4f6ec] text-slate-900 relative overflow-hidden border-t border-emerald-200">
-        {/* Background Grid & Ambient Glow */}
-        <div className="absolute inset-0 opacity-25 pointer-events-none">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(16, 185, 129, 0.3) 1px, transparent 0)`,
-              backgroundSize: "32px 32px",
-            }}
-          />
-        </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-r from-emerald-400/20 via-teal-300/20 to-emerald-400/20 rounded-full blur-[120px] pointer-events-none" />
-
-        <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6 bg-white/85 backdrop-blur-sm border-2 border-emerald-300/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl shadow-emerald-500/5">
-            
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-100/90 border border-emerald-300 rounded-full shadow-sm">
-              <span className="text-[0.8125rem] font-bold text-[#15803d] uppercase tracking-wider">
-                Have a Real Estate Project?
-              </span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
-              Let's Build Your{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#16a34a] via-[#10b981] to-[#0ea5e9]">
-                Digital Real Estate Platform
-              </span>
-            </h2>
-
-            <p className="text-base sm:text-[1.0625rem] text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto">
-              Whether you need a <strong className="text-slate-900 font-bold">real estate website, property portal, CRM integration, WhatsApp automation, SEO or digital marketing</strong>, HiveRift can help you build and grow your digital presence.
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <button
-                onClick={() => openEnquiryModal("Real Estate Project Consultation")}
-                className="bg-[#10b981] hover:bg-[#059669] text-white font-black px-8 py-4 text-base rounded-full shadow-xl shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all transform hover:-translate-y-0.5 cursor-pointer"
-              >
-                Request Free Consultation
-              </button>
-
-              <a
-                href="https://wa.me/918814930229?text=Hi%20HiveRift%2C%20I%20want%20to%20discuss%20a%20real%20estate%20digital%20solution"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#22c55e] hover:bg-[#16a34a] text-white text-base font-bold shadow-xl shadow-green-500/25 transition-all transform hover:-translate-y-0.5"
-              >
-                <MessageCircle size={18} />
-                <span>WhatsApp: Chat with HiveRift</span>
-              </a>
-
-              <a
-                href="tel:+918814930229"
-                className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-slate-50 text-slate-900 border-2 border-emerald-300 text-sm font-bold shadow-sm transition-all"
-              >
-                <Phone size={15} className="text-[#0284c7]" />
-                <span>Call: +91 88149 30229</span>
-              </a>
-            </div>
-
-            {/* Key Trust Signals */}
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-6 text-xs text-slate-600 font-mono font-medium border-t border-slate-100">
-              <span className="flex items-center gap-1.5 text-slate-800">
-                <CheckCircle2 size={14} className="text-[#059669]" /> Direct Real Estate Tech Architect
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="flex items-center gap-1.5 text-slate-800">
-                <CheckCircle2 size={14} className="text-[#059669]" /> RERA & CRM Compliant
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="flex items-center gap-1.5 text-slate-800">
-                <CheckCircle2 size={14} className="text-[#059669]" /> 100% Code & Database Ownership
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="flex items-center gap-1.5 text-slate-800">
-                <CheckCircle2 size={14} className="text-[#059669]" /> Sub-Second Mobile Speed
-              </span>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+      {/* Final Consultation */}
+      <IndustryConsultationBanner
+        eyebrow="Have a Real Estate Project?"
+        heading="Let's Build Your Digital Real Estate Platform"
+        description="Whether you need a real estate website, property portal, CRM integration, WhatsApp automation, SEO or digital marketing, HiveRift can help you build and grow your digital presence."
+        primaryButtonLabel="Request Free Consultation"
+        enquiryContext="Real Estate Project Consultation"
+        secondaryHref="/case-studies"
+        secondaryLabel="View Our Work"
+        whatsappHref="https://wa.me/918814930229?text=Hi%20HiveRift%2C%20I%20want%20to%20discuss%20a%20real%20estate%20digital%20solution"
+      />
+    </ServiceDetailShell>
   );
 }

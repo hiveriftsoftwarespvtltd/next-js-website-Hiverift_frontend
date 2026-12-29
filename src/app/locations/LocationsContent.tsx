@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
 import {
   MapPin,
   Building2,
@@ -17,13 +16,11 @@ import {
   CheckCircle2,
   ChevronDown,
   Layers,
-  Award,
-  Star,
   Users,
-  Code2
 } from "lucide-react";
-import { Header } from "@/app/components/Header";
-import { Footer } from "@/app/components/Footer";
+import { ServiceDetailShell } from "@/app/components/service/ServiceDetailShell";
+import { ServiceReferenceHero } from "@/app/components/service/ServiceReferenceHero";
+import { SimplexGradientCanvas } from "@/app/components/home/SimplexGradientCanvas";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 
 // --- 30 Verified Regional Keywords & Micro-Markets ---
@@ -103,7 +100,7 @@ const ALL_LOCATIONS: LocationItem[] = [
     district: "South & West Delhi",
     turnaround: "2–3 Weeks",
     focus: "Headless & Hardened Enterprise WordPress",
-    deliverables: ["Custom Gutenberg Blocks", "ACF Pro Architectures", "Speed 98+ Guarantee"]
+    deliverables: ["Custom Gutenberg Blocks", "ACF Pro Architectures", "Performance-Optimized Builds"]
   },
   {
     id: "delhi-8",
@@ -335,712 +332,604 @@ export default function LocationsContent() {
   });
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-emerald-500 selection:text-white flex flex-col justify-between">
-      
-      {/* 1. GLOBAL HEADER */}
-      <Header />
-
-      <main className="flex-1">
-        
-        {/* ========================================================================= */}
-        {/* 2. SIGNATURE HIVERIFT HERO SECTION (MATCHES REST OF WEBSITE)              */}
-        {/* ========================================================================= */}
-        <section className="relative bg-gradient-to-br from-[#eaf8f0] via-[#f5fbf7] to-[#ffffff] text-slate-900 pt-[172px] sm:pt-32 lg:pt-36 pb-16 lg:pb-24 border-b border-emerald-100/80 overflow-hidden">
-          
-          {/* Subtle Background Radial Dots Pattern */}
-          <div 
-            className="absolute inset-0 opacity-40 pointer-events-none"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(16, 185, 129, 0.15) 1px, transparent 0)`,
-              backgroundSize: "36px 36px"
-            }}
-          />
-          <div className="absolute top-1/4 -left-20 w-96 h-96 bg-emerald-300/20 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute top-1/3 -right-20 w-96 h-96 bg-teal-300/20 rounded-full blur-[120px] pointer-events-none" />
-
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
-            
-            {/* Breadcrumb Navigation */}
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
-              <Link href="/" className="hover:text-emerald-600 transition-colors">Home</Link>
-              <span>/</span>
-              <span className="text-emerald-700 font-bold">Locations We Serve</span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Left Column: High-Intent Value Proposition */}
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
-                
-                {/* Top Pill Badge (Matches Homepage & About page) */}
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse inline-block shrink-0" />
-                  <span className="text-slate-800">Top Web Development Company in Delhi NCR</span>
-                  <span className="bg-emerald-50 text-[#059669] text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md border border-emerald-200/60 shrink-0">
-                    30+ HUBS
+    <ServiceDetailShell>
+      {/* ========================================================================= */}
+      {/* 1. SIGNATURE HIVERIFT HERO SECTION (OBSIDIAN + COBALT REFERENCE THEME)    */}
+      {/* ========================================================================= */}
+      <div className="hr-loc-hero">
+        <ServiceReferenceHero
+          backHref="/"
+          backLabel="Home"
+          breadcrumbLabel="Locations We Serve"
+          badge="Delhi NCR Office · Sector 8, Dwarka, New Delhi"
+          titleLeading="Your Digital Technology Partner in"
+          titleHighlight="Delhi NCR and Beyond"
+          description="Work with a technology team that understands your business. HiveRift Softwares supports companies across Delhi, Dwarka, South Delhi, Noida, Gurgaon and international markets with websites, software development, eCommerce and digital growth services."
+          primaryCtaLabel="Book an Office Meeting"
+          onPrimaryCtaClick={() => openEnquiryModal("Office Visit in Delhi NCR", "meeting")}
+          secondaryCtaLabel="Explore Service Areas"
+          secondaryCtaHref="#all-locations"
+          metrics={[
+            { val: "Dwarka, Delhi", label: "Sector 8 Office (By Appt.)" },
+            { val: "Delhi NCR", label: "Delhi · Noida · Gurgaon" },
+            { val: "100% IP", label: "Full Code Ownership" },
+            { val: "+91 88149 30229", label: "Direct Phone & WhatsApp" },
+          ]}
+          showcase={
+            <div className="bg-[#07090f] rounded-[16px] overflow-hidden text-white border border-white/12 shadow-2xl">
+              <img
+                src="/pages/locations/hero-delhi-team.webp"
+                alt="HiveRift Softwares collaborative technology office serving Delhi NCR and global clients"
+                width={1600}
+                height={900}
+                className="w-full aspect-[16/10] object-cover block"
+              />
+              <div className="p-5 sm:p-6 space-y-3 bg-[#0b101d] border-t border-white/10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#93c5fd]">
+                    Verified Delhi NCR Office
+                  </span>
+                  <span className="text-[11px] font-medium text-white/80">
+                    Visit by Appointment
                   </span>
                 </div>
-
-                {/* Main Semantic Heading */}
-                <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-[1.12] tracking-tight text-slate-900">
-                  Website Development Company in{" "}
-                  <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 bg-clip-text text-transparent">
-                    Delhi, Noida & Gurgaon
-                  </span>
-                </h1>
-
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl">
-                  Enterprise-grade Next.js web architecture, bespoke application development, and localized technical leadership. In-person project scoping is available by appointment at HiveRift's Delhi NCR office for teams across Gurgaon, Noida, and South Delhi.
+                <p className="text-xs sm:text-sm text-white/80 m-0 leading-relaxed">
+                  4th Floor, A-49, CRPF Road, Sector 8, Dwarka, New Delhi, Delhi 110077
                 </p>
-
-                {/* High-Intent CTAs */}
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <div className="flex flex-wrap gap-2.5 pt-1">
                   <button
+                    type="button"
                     onClick={() => openEnquiryModal("Office Visit in Delhi NCR", "meeting")}
-                    className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-black shadow-[0_4px_16px_rgba(16,185,129,0.35)] hover:shadow-[0_6px_24px_rgba(16,185,129,0.5)] transition-all transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                    className="hr-srv-btn-cobalt !py-2 !px-4 text-xs"
                   >
-                    <Calendar size={15} />
-                    <span>Visit Our Office in Delhi NCR</span>
+                    <Calendar size={14} />
+                    <span>Schedule Meeting</span>
                   </button>
-
-                  <a
-                    href="#all-locations"
-                    className="inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 sm:py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold border border-slate-200 shadow-sm transition-all hover:border-emerald-300"
-                  >
-                    <span>Browse All 30 Locations</span>
-                    <ArrowRight size={14} className="text-emerald-600" />
-                  </a>
-
                   <a
                     href="tel:+918814930229"
-                    className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold border border-slate-200/80 transition-all"
+                    className="hr-srv-btn-outline-light !py-2 !px-4 text-xs"
                   >
-                    <Phone size={13} className="text-emerald-600" />
-                    <span>88149 30229</span>
+                    <Phone size={14} />
+                    <span>+91 88149 30229</span>
                   </a>
                 </div>
-
-                {/* Trust Badges Bar */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-200/80">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Clock size={16} />
-                    </div>
-                    <div>
-                      <div className="text-sm font-black text-slate-900">By Appointment</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Delhi NCR Office Visits</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <ShieldCheck size={16} />
-                    </div>
-                    <div>
-                      <div className="text-sm font-black text-slate-900">100% IP</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Code Ownership</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Award size={16} />
-                    </div>
-                    <div>
-                      <div className="text-sm font-black text-slate-900">99+ SLA</div>
-                      <div className="text-[11px] text-slate-500 font-medium">Core Web Vitals</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <MapPin size={16} className="text-emerald-600" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-black text-slate-900">HiveRift</div>
-                      <div className="text-[11px] text-slate-500 font-medium">New Delhi Office</div>
-                    </div>
-                  </div>
-                </div>
-
               </div>
-
-              {/* Right Column: High Intent Scoping Consultation Card (Dark Emerald Slate Accent) */}
-              <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 text-white border border-slate-800 shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-                
-                <div className="relative z-10 space-y-4 sm:space-y-5">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                    <div className="flex items-center gap-2">
-                      <Zap size={16} className="text-emerald-400" />
-                      <span className="text-xs font-black uppercase tracking-wider text-white">
-                        Office Visit Booking
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-bold">
-                      Delhi NCR Office
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-extrabold text-white leading-snug">
-                    Schedule a Visit to Our Delhi NCR Office
-                  </h3>
-
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Meet with a lead solutions architect at our New Delhi office to discuss your technical stack, system architecture, and project scope.
-                  </p>
-
-                  <div className="space-y-2 text-xs text-slate-300 bg-slate-900/90 rounded-2xl p-4 border border-slate-800">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                      <span>Gurgaon Hub: DLF Cyber City, Udyog Vihar & Golf Course Rd</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                      <span>Noida Hub: Sector 62 IT Parks, Sector 18 & Film City</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                      <span>Delhi Hub: Connaught Place, South Delhi & Dwarka</span>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => openEnquiryModal("Office Visit in Delhi NCR", "meeting")}
-                    className="w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <Calendar size={15} />
-                    <span>Visit Our Office in Delhi NCR</span>
-                  </button>
-
-                  <p className="text-[11px] text-center text-slate-400 font-medium">
-                    Strict NDA signed prior to code review • Zero obligation
-                  </p>
-                </div>
-              </div>
-
             </div>
+          }
+        />
+      </div>
 
+      {/* ========================================================================= */}
+      {/* 2. DEDICATED REGIONAL MAP SHOWCASE (WHITE EDITORIAL SECTION)              */}
+      {/* ========================================================================= */}
+      <section className="hr-srv-section-white border-b border-slate-200/80">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <div className="text-center max-w-3xl mx-auto mb-12" data-srv-reveal="">
+            <div className="hr-srv-kicker-light">
+              <MapPin size={13} />
+              <span>Regional Transit & Delivery Matrix</span>
+            </div>
+            <h2 className="hr-srv-h2 text-slate-950">
+              Delhi NCR Connected{" "}
+              <span className="hr-srv-h2-cobalt">Engineering Infrastructure</span>
+            </h2>
+            <p className="hr-srv-lead text-slate-600 mt-4 leading-relaxed">
+              Teams in Gurgaon, Noida, and Central Delhi can schedule in-person architectural consultations at our New Delhi office.
+            </p>
           </div>
 
-        </section>
-
-        {/* ========================================================================= */}
-        {/* 3. DEDICATED REGIONAL MAP SHOWCASE (MATCHES WEBSITE LIGHT PALETTE)         */}
-        {/* ========================================================================= */}
-        <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
-          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-            
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-mono font-bold uppercase tracking-wider mb-3 border border-emerald-200">
-                <MapPin size={13} className="text-emerald-600" />
-                <span>Regional Transit & Delivery Matrix</span>
+          {/* High-Resolution Map Showcase Container */}
+          <div className="hr-srv-card p-5 sm:p-8 shadow-sm">
+            {/* Header Status Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#3452ff] animate-ping shrink-0" />
+                <span className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-950">
+                  Live Regional Matrix: Active (Gurgaon • Delhi • Noida)
+                </span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                Delhi NCR Connected Engineering Infrastructure
+              <div className="flex items-center gap-2 text-xs text-slate-600 bg-[#f0f2f6] px-3.5 py-1.5 rounded-full border border-slate-200/80 font-medium">
+                <span className="text-[#3452ff] font-semibold">GPS:</span>
+                <span>28.6139° N, 77.2090° E • NCR GRID</span>
+              </div>
+            </div>
+
+            {/* Network Map - Full High Clarity Presentation */}
+            <div
+              data-srv-img-clip=""
+              className="relative overflow-hidden rounded-2xl bg-white p-3 sm:p-6 flex items-center justify-center border border-slate-100"
+            >
+              <img
+                src="/delhi-ncr-network-map.png"
+                alt="HiveRift Delhi NCR Network Coverage Map - Gurgaon, Delhi, Noida"
+                width={1024}
+                height={341}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto max-h-[500px] object-contain"
+              />
+            </div>
+
+            {/* 3 Regional Hub Highlights below map */}
+            <div
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-8 border-t border-slate-100"
+              data-srv-stagger=""
+            >
+              {/* Gurgaon Card */}
+              <div data-srv-card="" className="hr-srv-card-cool p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="hr-srv-icon-box !w-10 !h-10 !rounded-xl">
+                      <Landmark size={18} />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm text-slate-950">Gurgaon Hub</h3>
+                      <p className="text-[11px] text-[#3452ff] font-semibold">West NCR Corridor</p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] bg-white text-[#2440eb] px-2.5 py-0.5 rounded-full font-semibold border border-[#3452ff]/20 shrink-0">
+                    10 Services
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  In-person scoping at HiveRift&apos;s Delhi NCR office is available by appointment for teams across DLF Cyber City, Udyog Vihar, Golf Course Road, Sohna Road, and MG Road.
+                </p>
+                <div className="text-[11px] text-slate-500 space-y-1 pt-2 border-t border-slate-200/70">
+                  <div>• Delhi NCR office consultations by appointment</div>
+                  <div>• Senior architect project discussions</div>
+                </div>
+              </div>
+
+              {/* Delhi Central Card */}
+              <div data-srv-card="" className="hr-srv-card-cool p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="hr-srv-icon-box !w-10 !h-10 !rounded-xl">
+                      <MapPin size={18} />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm text-slate-950">Delhi Hub</h3>
+                      <p className="text-[11px] text-[#3452ff] font-semibold">
+                        Capital & Commercial Center
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] bg-white text-[#2440eb] px-2.5 py-0.5 rounded-full font-semibold border border-[#3452ff]/20 shrink-0">
+                    10 Services
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Serving Connaught Place, South Delhi (Saket, GK, Hauz Khas), Dwarka Sub-City, Nehru Place, and Okhla Industrial Area. Tailored for enterprise brands & D2C.
+                </p>
+                <div className="text-[11px] text-slate-500 space-y-1 pt-2 border-t border-slate-200/70">
+                  <div>• South Delhi Luxury & Retail Focus</div>
+                  <div>• Dwarka Tech & Enterprise Support</div>
+                </div>
+              </div>
+
+              {/* Noida Card */}
+              <div data-srv-card="" className="hr-srv-card-cool p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="hr-srv-icon-box !w-10 !h-10 !rounded-xl">
+                      <Building2 size={18} />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm text-slate-950">Noida Hub</h3>
+                      <p className="text-[11px] text-[#3452ff] font-semibold">
+                        East NCR Tech Corridor
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] bg-white text-[#2440eb] px-2.5 py-0.5 rounded-full font-semibold border border-[#3452ff]/20 shrink-0">
+                    10 Services
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Fast mobilization across Sector 62 IT Parks, Sector 18 Commercial District, Sector 125, Film City, and the Greater Noida Expressway corridor.
+                </p>
+                <div className="text-[11px] text-slate-500 space-y-1 pt-2 border-t border-slate-200/70">
+                  <div>• Sector 62 Software Parks Scoping</div>
+                  <div>• Media & EdTech Specialized Stacks</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 3. ALL 30 LOCATIONS DIRECTORY (HIGH-INTENT COMMERCIAL CARDS & SEARCH)     */}
+      {/* ========================================================================= */}
+      <section
+        id="all-locations"
+        className="hr-srv-section-cool border-b border-slate-200/80 scroll-mt-24"
+      >
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <div
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+            data-srv-reveal=""
+          >
+            <div>
+              <div className="hr-srv-kicker-light">
+                <Layers size={13} />
+                <span>30 Regional Service Offerings</span>
+              </div>
+              <h2 className="hr-srv-h2 text-slate-950">
+                Commercial Web Development Directory
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-                Teams in Gurgaon, Noida, and Central Delhi can schedule in-person architectural consultations at our New Delhi office.
+              <p className="hr-srv-lead text-slate-600 mt-3 max-w-2xl">
+                Filter by regional hub or search for your local district to explore verified capabilities, tech stack deliverables, and turnaround times.
               </p>
             </div>
 
-            {/* High-Resolution Map Showcase Container */}
-            <div className="relative rounded-3xl border border-slate-200 bg-gradient-to-b from-[#f4fcf7] via-white to-slate-50 p-4 sm:p-8 shadow-lg overflow-hidden">
-              
-              {/* Header Status Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-900">
-                    Live Regional Matrix: Active (Gurgaon • Delhi • Noida)
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">
-                  <span className="text-emerald-600 font-bold">GPS:</span>
-                  <span>28.6139° N, 77.2090° E • NCR GRID</span>
-                </div>
-              </div>
-
-              {/* The User-Provided Network Map - Full High Clarity Presentation */}
-              <div className="relative overflow-hidden rounded-2xl bg-white p-3 sm:p-6 flex items-center justify-center shadow-inner border border-slate-200/90">
-                <img
-                  src="/delhi-ncr-network-map.png"
-                  alt="HiveRift Delhi NCR Network Coverage Map - Gurgaon, Delhi, Noida"
-                  width={1024}
-                  height={341}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto max-h-[500px] object-contain transition-transform duration-500 hover:scale-[1.01]"
-                />
-              </div>
-
-              {/* 3 Regional Hub Highlights below map */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-6 border-t border-slate-200">
-                
-                {/* Gurgaon Card */}
-                <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                        <Landmark size={18} />
-                      </div>
-                      <div>
-                        <h3 className="font-extrabold text-sm text-slate-900">Gurgaon Hub</h3>
-                        <p className="text-[11px] text-emerald-600 font-bold font-mono">West NCR Corridor</p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold border border-emerald-200/60">
-                      10 Services
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    In-person scoping at HiveRift's Delhi NCR office is available by appointment for teams across DLF Cyber City, Udyog Vihar, Golf Course Road, Sohna Road, and MG Road.
-                  </p>
-                  <div className="text-[11px] font-mono text-slate-500 space-y-1 pt-1 border-t border-slate-100">
-                    <div>• Delhi NCR office consultations by appointment</div>
-                    <div>• Senior architect project discussions</div>
-                  </div>
-                </div>
-
-                {/* Delhi Central Card */}
-                <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                        <MapPin size={18} />
-                      </div>
-                      <div>
-                        <h3 className="font-extrabold text-sm text-slate-900">Delhi Hub</h3>
-                        <p className="text-[11px] text-emerald-600 font-bold font-mono">Capital & Commercial Center</p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold border border-emerald-200/60">
-                      10 Services
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Serving Connaught Place, South Delhi (Saket, GK, Hauz Khas), Dwarka Sub-City, Nehru Place, and Okhla Industrial Area. Tailored for enterprise brands & D2C.
-                  </p>
-                  <div className="text-[11px] font-mono text-slate-500 space-y-1 pt-1 border-t border-slate-100">
-                    <div>• South Delhi Luxury & Retail Focus</div>
-                    <div>• Dwarka Tech & Enterprise Support</div>
-                  </div>
-                </div>
-
-                {/* Noida Card */}
-                <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                        <Building2 size={18} />
-                      </div>
-                      <div>
-                        <h3 className="font-extrabold text-sm text-slate-900">Noida Hub</h3>
-                        <p className="text-[11px] text-emerald-600 font-bold font-mono">East NCR Tech Corridor</p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full font-bold border border-emerald-200/60">
-                      10 Services
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Fast mobilization across Sector 62 IT Parks, Sector 18 Commercial District, Sector 125, Film City, and the Greater Noida Expressway corridor.
-                  </p>
-                  <div className="text-[11px] font-mono text-slate-500 space-y-1 pt-1 border-t border-slate-100">
-                    <div>• Sector 62 Software Parks Scoping</div>
-                    <div>• Media & EdTech Specialized Stacks</div>
-                  </div>
-                </div>
-
-              </div>
-
+            {/* Region Filter Buttons */}
+            <div className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/90 shadow-sm shrink-0">
+              {(["All", "Delhi", "Noida", "Gurgaon"] as const).map((region) => (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => setSelectedRegion(region)}
+                  className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    selectedRegion === region
+                      ? "bg-[#3452ff] text-white shadow-sm shadow-[#3452ff]/30"
+                      : "text-slate-600 hover:text-slate-950 hover:bg-[#f0f2f6]"
+                  }`}
+                >
+                  {region === "All" ? "All Locations (30)" : `${region} (10)`}
+                </button>
+              ))}
             </div>
-
           </div>
-        </section>
 
-        {/* ========================================================================= */}
-        {/* 4. ALL 30 LOCATIONS DIRECTORY (HIGH-INTENT COMMERCIAL CARDS & SEARCH)     */}
-        {/* ========================================================================= */}
-        <section id="all-locations" className="py-16 sm:py-24 bg-slate-50/80 border-b border-slate-200 scroll-mt-24">
-          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-            
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-800 text-xs font-mono font-bold uppercase tracking-wider mb-3 border border-emerald-200">
-                  <Layers size={13} className="text-emerald-700" />
-                  <span>30 Regional Service Offerings</span>
+          {/* Search Bar */}
+          <div className="relative mb-8 max-w-md">
+            <Search
+              size={16}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by location (e.g. South Delhi, Sector 62, Cyber City, WordPress)..."
+              className="hr-srv-input pl-11 pr-14 py-3.5 !bg-white shadow-sm"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-900 font-semibold cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {/* Location Cards Grid (no GSAP [data-srv-card] on filtered items to keep dynamic filters reliable) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {filteredLocations.map((item) => (
+              <div
+                key={item.id}
+                className="hr-srv-card p-6 sm:p-7 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Top Pill / Region Tag & Turnaround */}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span
+                      className={`text-[11px] font-semibold px-3 py-1 rounded-full border ${
+                        item.region === "Delhi"
+                          ? "bg-blue-50 text-[#2440eb] border-blue-200/70"
+                          : item.region === "Noida"
+                          ? "bg-indigo-50 text-indigo-700 border-indigo-200/70"
+                          : "bg-slate-100 text-slate-800 border-slate-200"
+                      }`}
+                    >
+                      {item.region} Hub
+                    </span>
+
+                    <span className="text-[11px] text-slate-600 bg-[#f0f2f6] px-2.5 py-1 rounded-full font-medium">
+                      {item.turnaround}
+                    </span>
+                  </div>
+
+                  {/* Main Keyword Title */}
+                  <h3 className="text-base sm:text-lg font-medium text-slate-950 group-hover:text-[#3452ff] transition-colors leading-snug mb-2">
+                    <Link href={`/locations/${getSlug(item.keyword)}`} className="hover:underline">
+                      {item.keyword}
+                    </Link>
+                  </h3>
+
+                  {/* Sub-District Tag */}
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-4">
+                    <MapPin size={13} className="text-[#3452ff] shrink-0" />
+                    <span className="font-medium">{item.district}</span>
+                  </div>
+
+                  <p className="text-xs text-slate-600 mb-4 leading-relaxed bg-[#f0f2f6] p-3.5 rounded-xl border border-slate-200/70">
+                    <strong className="text-slate-900 font-semibold">Focus:</strong> {item.focus}
+                  </p>
+
+                  {/* Deliverables Checklist */}
+                  <div className="space-y-2 mb-6">
+                    {item.deliverables.map((del, dIdx) => (
+                      <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-600">
+                        <CheckCircle2 size={14} className="text-[#3452ff] shrink-0" />
+                        <span>{del}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                  Commercial Web Development Directory
-                </h2>
-                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-                  Filter by regional hub or search for your local district to explore verified capabilities, tech stack deliverables, and turnaround times.
-                </p>
+
+                {/* Bottom Actions */}
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <Link
+                    href={`/locations/${getSlug(item.keyword)}`}
+                    className="text-xs font-semibold text-slate-600 hover:text-[#3452ff] flex items-center gap-1 transition-colors"
+                  >
+                    <span>Dedicated Hub Page</span>
+                    <ArrowRight size={12} className="text-[#3452ff]" />
+                  </Link>
+
+                  <Link
+                    href={`/locations/${getSlug(item.keyword)}`}
+                    className="px-3.5 py-1.5 rounded-full bg-[#f0f2f6] hover:bg-[#3452ff] text-slate-900 hover:text-white font-semibold text-xs border border-slate-200/80 hover:border-[#3452ff] transition-colors cursor-pointer"
+                  >
+                    View Specs & Scope
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Empty Search State */}
+          {filteredLocations.length === 0 && (
+            <div className="hr-srv-card text-center py-16 p-8 mt-4">
+              <MapPin size={36} className="text-slate-300 mx-auto mb-3" />
+              <h4 className="text-base font-semibold text-slate-900">
+                No matching locations found
+              </h4>
+              <p className="text-xs text-slate-500 mt-1.5 mb-6 max-w-md mx-auto">
+                We couldn&apos;t find any service matching &quot;{searchQuery}&quot;. Clear your search or contact our team directly for custom micro-district coverage.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="hr-srv-btn-dark !py-2.5 !px-5 !text-xs"
+              >
+                Clear Search Filter
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 4. OFFICE SCOPING & ENTERPRISE DELIVERY                                  */}
+      {/* ========================================================================= */}
+      <section className="hr-srv-section-white border-b border-slate-200/80">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6" data-srv-reveal="">
+              <div className="hr-srv-kicker-light !mb-0">
+                <ShieldCheck size={14} />
+                <span>Enterprise Delivery Standard</span>
               </div>
 
-              {/* Region Filter Buttons */}
-              <div className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
-                {(["All", "Delhi", "Noida", "Gurgaon"] as const).map((region) => (
-                  <button
-                    key={region}
-                    onClick={() => setSelectedRegion(region)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      selectedRegion === region
-                        ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/20 font-black"
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-semibold"
-                    }`}
+              <h2 className="hr-srv-h2 text-slate-950 text-[clamp(1.85rem,3.2vw,2.65rem)]">
+                In-Person Architectural Scoping at Our Office
+              </h2>
+
+              <p className="hr-srv-lead text-slate-600 text-sm sm:text-base leading-relaxed">
+                Discuss your business logic, compliance boundaries, and system architecture directly with a lead solutions architect at HiveRift&apos;s Delhi NCR office.
+              </p>
+
+              <div className="space-y-3.5 pt-1">
+                {[
+                  {
+                    title: "In-Person Whiteboarding",
+                    desc: "Schedule an office consultation to discuss data structures, API flows, and technical requirements with our lead solutions architect.",
+                  },
+                  {
+                    title: "Binding NDA & 100% Intellectual Property Ownership",
+                    desc: "Strict bilateral non-disclosure signed prior to any technical disclosure. All source code, Figma design files, and database schemas are transferred to you with zero vendor lock-in.",
+                  },
+                  {
+                    title: "Fixed-Price Scope & Milestone Roadmap",
+                    desc: "No surprise scope-creep billing. You receive a mathematically scoped timeline with deliverable milestones tied to your business objectives.",
+                  },
+                  {
+                    title: "Local Indian Invoicing & GST Compliance",
+                    desc: "Full GST-compliant tax invoices, compliant with Indian enterprise finance standards and international remittance protocols.",
+                  },
+                ].map((point, idx) => (
+                  <div
+                    key={idx}
+                    className="hr-srv-card-cool flex items-start gap-3.5 p-5 !rounded-2xl"
                   >
-                    {region === "All" ? "All Locations (30)" : `${region} (10)`}
-                  </button>
+                    <div className="hr-srv-icon-box !w-9 !h-9 !rounded-xl shrink-0 mt-0.5">
+                      <CheckCircle2 size={16} />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-semibold text-slate-950">{point.title}</h4>
+                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{point.desc}</p>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Search Bar */}
-            <div className="relative mb-8 max-w-md">
-              <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by location (e.g. South Delhi, Sector 62, Cyber City, WordPress)..."
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-sm"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 font-bold"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Location Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-              {filteredLocations.map((item) => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                  className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:border-emerald-400 hover:shadow-lg transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    
-                    {/* Top Pill / Region Tag & Turnaround */}
-                    <div className="flex items-center justify-between mb-3.5">
-                      <span
-                        className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full ${
-                          item.region === "Delhi"
-                            ? "bg-blue-50 text-blue-700 border border-blue-200/60"
-                            : item.region === "Noida"
-                            ? "bg-purple-50 text-purple-700 border border-purple-200/60"
-                            : "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                        }`}
-                      >
-                        {item.region} Hub
-                      </span>
-
-                      <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
-                        {item.turnaround}
-                      </span>
-                    </div>
-
-                    {/* Main Keyword Title */}
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug mb-2">
-                      <Link href={`/locations/${getSlug(item.keyword)}`} className="hover:underline">
-                        {item.keyword}
-                      </Link>
-                    </h3>
-
-                    {/* Sub-District Tag */}
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-3.5">
-                      <MapPin size={13} className="text-emerald-600 shrink-0" />
-                      <span className="font-medium">{item.district}</span>
-                    </div>
-
-                    <p className="text-xs text-slate-600 mb-4 leading-relaxed bg-[#f8fdfa] p-3 rounded-xl border border-emerald-100/60">
-                      <strong className="text-slate-800 font-bold">Focus:</strong> {item.focus}
-                    </p>
-
-                    {/* Deliverables Checklist */}
-                    <div className="space-y-2 mb-6">
-                      {item.deliverables.map((del, dIdx) => (
-                        <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-600">
-                          <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                          <span>{del}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                  </div>
-
-                  {/* Bottom Actions */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <Link
-                      href={`/locations/${getSlug(item.keyword)}`}
-                      className="text-xs font-bold text-slate-600 hover:text-emerald-600 flex items-center gap-1 transition-colors"
-                    >
-                      <span>Dedicated Hub Page</span>
-                      <ArrowRight size={12} className="text-emerald-600" />
-                    </Link>
-
-                    <Link
-                      href={`/locations/${getSlug(item.keyword)}`}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs border border-emerald-200/60 transition-all cursor-pointer shadow-sm"
-                    >
-                      View Specs & Scope
-                    </Link>
-                  </div>
-
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Empty Search State */}
-            {filteredLocations.length === 0 && (
-              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
-                <MapPin size={36} className="text-slate-300 mx-auto mb-3" />
-                <h4 className="text-base font-bold text-slate-800">No matching locations found</h4>
-                <p className="text-xs text-slate-500 mt-1 mb-5 max-w-md mx-auto">
-                  We couldn&apos;t find any service matching &quot;{searchQuery}&quot;. Clear your search or contact our team directly for custom micro-district coverage.
-                </p>
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all"
-                >
-                  Clear Search Filter
-                </button>
-              </div>
-            )}
-
-          </div>
-        </section>
-
-        {/* ========================================================================= */}
-        {/* 5. OFFICE SCOPING & ENTERPRISE DELIVERY                                  */}
-        {/* ========================================================================= */}
-        <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
-          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-            
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              
-              <div className="lg:col-span-6 space-y-6">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-mono font-bold uppercase tracking-wider border border-emerald-200">
-                  <ShieldCheck size={14} className="text-emerald-600" />
-                  <span>Enterprise Delivery Standard</span>
-                </div>
-
-                <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-                  In-Person Architectural Scoping at Our Office
-                </h2>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Discuss your business logic, compliance boundaries, and system architecture directly with a lead solutions architect at HiveRift's Delhi NCR office.
-                </p>
-
-                <div className="space-y-3.5 pt-2">
-                  {[
-                    {
-                      title: "In-Person Whiteboarding",
-                      desc: "Schedule an office consultation to discuss data structures, API flows, and technical requirements with our lead solutions architect."
-                    },
-                    {
-                      title: "Binding NDA & 100% Intellectual Property Ownership",
-                      desc: "Strict bilateral non-disclosure signed prior to any technical disclosure. All source code, Figma design files, and database schemas are transferred to you with zero vendor lock-in."
-                    },
-                    {
-                      title: "Fixed-Price Guarantee & Milestone Roadmap",
-                      desc: "No surprise scope-creep billing. You receive a mathematically scoped timeline with deliverable milestones tied to your business objectives."
-                    },
-                    {
-                      title: "Local Indian Invoicing & GST Compliance",
-                      desc: "Full GST-compliant tax invoices, compliant with Indian enterprise finance standards and international remittance protocols."
-                    }
-                  ].map((point, idx) => (
-                    <div key={idx} className="flex items-start gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                        <CheckCircle2 size={16} />
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-slate-900">{point.title}</h4>
-                        <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{point.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-              </div>
-
-              {/* Right Card: Scoping Consultation Form Trigger Card */}
-              <div className="lg:col-span-6 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 rounded-3xl p-6 sm:p-10 text-white border border-slate-800 shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            {/* Right Card: Scoping Consultation Trigger Card */}
+            <div className="lg:col-span-6" data-srv-dark-clip="">
+              <div className="hr-srv-dark-panel relative p-7 sm:p-10 shadow-2xl">
+                <SimplexGradientCanvas color1="#000775" speed={750} blendingMode="organic" />
 
                 <div className="relative z-10 space-y-5">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold">
+                  <div className="hr-srv-kicker-dark !mb-0">
                     <Zap size={13} />
                     <span>Rapid Scoping Booking</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-3xl font-black text-white leading-tight">
+                  <h3 className="text-xl sm:text-3xl font-medium tracking-tight text-white leading-tight">
                     Schedule a Visit to Our Delhi NCR Office
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
                     Meet with a senior Next.js solutions architect at our New Delhi office to discuss your existing code, technical requirements, and project scope.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5 text-xs text-slate-300">
-                    <div className="flex items-center gap-2">
-                      <Clock size={14} className="text-emerald-400" />
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5 text-xs text-white/80">
+                    <div className="flex items-center gap-2.5">
+                      <Clock size={14} className="text-[#93c5fd] shrink-0" />
                       <span>Choose your preferred visit date and time</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Users size={14} className="text-emerald-400" />
+                    <div className="flex items-center gap-2.5">
+                      <Users size={14} className="text-[#93c5fd] shrink-0" />
                       <span>Conducted by Senior Solutions Architect (Not Sales Reps)</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-emerald-400" />
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck size={14} className="text-[#93c5fd] shrink-0" />
                       <span>Includes Code Review, Tech Stack Recs & Fixed Quote</span>
                     </div>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => openEnquiryModal("Office Visit in Delhi NCR", "meeting")}
-                    className="w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2"
+                    className="hr-srv-btn-cobalt w-full"
                   >
                     <Calendar size={15} />
                     <span>Visit Our Office in Delhi NCR</span>
                   </button>
 
                   <div className="text-center">
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-white/60">
                       Prefer immediate phone consultation?{" "}
-                      <a href="tel:+918814930229" className="text-emerald-400 hover:underline font-bold">
+                      <a
+                        href="tel:+918814930229"
+                        className="text-[#93c5fd] hover:underline font-semibold"
+                      >
                         88149 30229
                       </a>
                     </span>
                   </div>
-
                 </div>
-
               </div>
-
             </div>
-
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ========================================================================= */}
-        {/* 6. REGIONAL FAQS SECTION                                                 */}
-        {/* ========================================================================= */}
-        <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
-          <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-            
-            <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                Frequently Asked Questions (Delhi NCR Scoping)
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-2">
-                Common questions about in-person consultations at our Delhi NCR office.
-              </p>
-            </div>
+      {/* ========================================================================= */}
+      {/* 5. REGIONAL FAQS SECTION                                                  */}
+      {/* ========================================================================= */}
+      <section className="hr-srv-section-cool border-b border-slate-200/80">
+        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+          <div className="text-center mb-12" data-srv-reveal="">
+            <h2 className="hr-srv-h2 text-slate-950 text-[clamp(1.75rem,3vw,2.5rem)]">
+              Frequently Asked Questions (Delhi NCR Scoping)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-3">
+              Common questions about in-person consultations at our Delhi NCR office.
+            </p>
+          </div>
 
-            <div className="space-y-3">
-              {[
-                {
-                  q: "How can we schedule an in-person consultation at HiveRift's office?",
-                  a: "Use the office visit form to choose a preferred date and time. Our team will confirm availability with you."
-                },
-                {
-                  q: "Do you build custom websites or use pre-made WordPress templates?",
-                  a: "We are an engineering-first agency. Over 85% of our projects are architected from the ground up using Next.js, React, Node.js, and Tailwind CSS. For clients requiring WordPress, we build custom headless architectures and bespoke Gutenberg components with zero bloated plugins, guaranteeing 95+ Google PageSpeed scores."
-                },
-                {
-                  q: "Do we get 100% intellectual property (IP) and source code ownership?",
-                  a: "Yes. Upon project milestone completion, 100% of all intellectual property, git repositories, deployment keys, Figma tokens, and database schemas are transferred directly to your organization under legally binding agreements."
-                },
-                {
-                  q: "What is your pricing structure for businesses in Delhi NCR?",
-                  a: "We work primarily on milestone-based fixed-price contracts. After our initial scoping session, you receive a detailed breakdown of sprints, timeline, and cost. There are no hourly overages or unexpected billing surprises."
-                },
-                {
-                  q: "Can we visit your office for in-person scoping?",
-                  a: "Yes. In-person scoping is available by appointment at HiveRift's Delhi NCR office."
-                }
-              ].map((faq, fIdx) => (
-                <div
-                  key={fIdx}
-                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition-all"
+          <div className="space-y-3.5" data-srv-reveal="">
+            {[
+              {
+                q: "How can we schedule an in-person consultation at HiveRift's office?",
+                a: "Use the office visit form to choose a preferred date and time. Our team will confirm availability with you.",
+              },
+              {
+                q: "Do you build custom websites or use pre-made WordPress templates?",
+                a: "We are an engineering-first agency. Most of our projects are built from the ground up using Next.js, React, Node.js, and Tailwind CSS. For clients requiring WordPress, we build clean custom themes and Gutenberg components without bloated plugins for fast, reliable performance.",
+              },
+              {
+                q: "Do we get 100% intellectual property (IP) and source code ownership?",
+                a: "Yes. Upon project milestone completion, 100% of all intellectual property, git repositories, deployment keys, Figma tokens, and database schemas are transferred directly to your organization under legally binding agreements.",
+              },
+              {
+                q: "What is your pricing structure for businesses in Delhi NCR?",
+                a: "We work primarily on milestone-based fixed-price contracts. After our initial scoping session, you receive a detailed breakdown of sprints, timeline, and cost. There are no hourly overages or unexpected billing surprises.",
+              },
+              {
+                q: "Can we visit your office for in-person scoping?",
+                a: "Yes. In-person scoping is available by appointment at HiveRift's Delhi NCR office.",
+              },
+            ].map((faq, fIdx) => (
+              <div key={fIdx} className="hr-srv-card overflow-hidden !rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(openFaq === fIdx ? null : fIdx)}
+                  aria-expanded={openFaq === fIdx}
+                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-slate-950 hover:text-[#3452ff] transition-colors cursor-pointer"
                 >
-                  <button
-                    onClick={() => setOpenFaq(openFaq === fIdx ? null : fIdx)}
-                    className="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-emerald-600 transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      size={16}
-                      className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-                        openFaq === fIdx ? "rotate-180 text-emerald-600" : ""
-                      }`}
-                    />
-                  </button>
-                  {openFaq === fIdx && (
-                    <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* ========================================================================= */}
-        {/* 7. HIGH INTENT BOTTOM CONSULTATION BANNER                                 */}
-        {/* ========================================================================= */}
-        <section className="container mx-auto px-4 sm:px-6 max-w-7xl py-16">
-          <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-xl space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-mono font-bold">
-                <ShieldCheck size={13} />
-                <span>Ready for Scalable Web Engineering?</span>
+                  <span>{faq.q}</span>
+                  <ChevronDown
+                    size={17}
+                    className={`text-slate-400 shrink-0 transition-transform duration-200 ${
+                      openFaq === fIdx ? "rotate-180 text-[#3452ff]" : ""
+                    }`}
+                  />
+                </button>
+                {openFaq === fIdx && (
+                  <div className="px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-[#f8fafc]">
+                    {faq.a}
+                  </div>
+                )}
               </div>
-              <h3 className="text-2xl sm:text-4xl font-black text-white leading-tight">
-                Let&apos;s Architect Your Digital Presence in Delhi NCR
-              </h3>
-              <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                Book a direct consultation with a senior technical architect. Get an architectural scope analysis, tech stack roadmap, and fixed quote within 24 hours.
-              </p>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
-              <button
-                onClick={() => openEnquiryModal("Locations Page Footer CTA")}
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-white text-slate-950 font-black text-sm shadow-xl hover:bg-slate-100 transition-all transform hover:-translate-y-0.5 cursor-pointer"
-              >
-                Schedule Location Scoping Call
-              </button>
-              <a
-                href="tel:+918814930229"
-                className="w-full sm:w-auto px-6 py-4 rounded-full bg-emerald-950/40 hover:bg-emerald-950/60 text-white font-bold text-xs sm:text-sm border border-white/20 transition-all text-center"
-              >
-                Call 88149 30229
-              </a>
+      {/* ========================================================================= */}
+      {/* 6. HIGH INTENT BOTTOM CONSULTATION BANNER                                 */}
+      {/* ========================================================================= */}
+      <section className="hr-srv-section-white !py-16 sm:!py-20">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <div
+            data-srv-dark-clip=""
+            className="hr-srv-dark-panel relative p-8 sm:p-12 lg:p-14 shadow-2xl"
+          >
+            <SimplexGradientCanvas color1="#000775" speed={750} blendingMode="organic" />
+
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="max-w-xl space-y-4">
+                <div className="hr-srv-kicker-dark !mb-0">
+                  <ShieldCheck size={13} />
+                  <span>Ready for Scalable Web Engineering?</span>
+                </div>
+                <h3 className="text-2xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
+                  Let&apos;s Architect Your Digital Presence in{" "}
+                  <span className="hr-srv-h2-glow">Delhi NCR</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                  Book a direct consultation with a senior technical architect. Get an architectural scope analysis, tech stack roadmap, and fixed quote within 24 hours.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full lg:w-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openEnquiryModal("Locations Page Footer CTA")}
+                  className="hr-srv-btn-cobalt w-full sm:w-auto"
+                >
+                  <span>Schedule Location Scoping Call</span>
+                  <ArrowRight size={15} />
+                </button>
+                <a
+                  href="tel:+918814930229"
+                  className="hr-srv-btn-outline-light w-full sm:w-auto"
+                >
+                  <Phone size={14} />
+                  <span>Call 88149 30229</span>
+                </a>
+              </div>
             </div>
           </div>
-        </section>
-
-      </main>
-
-      {/* 8. GLOBAL FOOTER */}
-      <Footer />
-
-    </div>
+        </div>
+      </section>
+    </ServiceDetailShell>
   );
 }

@@ -91,10 +91,10 @@ export default async function IndustryKeywordPage({ params }: Props) {
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.streetAddress,
-      addressLocality: "New Delhi",
-      addressRegion: "Delhi",
-      postalCode: "110005",
-      addressCountry: "IN"
+      addressLocality: siteConfig.address.addressLocality,
+      addressRegion: siteConfig.address.addressRegion,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.addressCountry
     },
     areaServed: [data.location, "Delhi NCR", "India", "Global"],
     description: data.metaDescription,

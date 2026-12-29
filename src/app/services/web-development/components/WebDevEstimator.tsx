@@ -87,28 +87,32 @@ export function WebDevEstimator({
   };
 
   return (
-    <section className="py-16 lg:py-24 bg-[#f8fdfa] border-b border-emerald-100/60 relative overflow-hidden">
+    <section className="hr-srv-section-cool border-b border-slate-200/70">
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-100 border border-emerald-300 rounded-full text-xs font-bold text-emerald-800 uppercase tracking-wider">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3" data-srv-reveal="">
+          <div className="hr-srv-kicker-light">
             INTERACTIVE SCOPE CONFIGURATOR
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Configure Your Project Scope & Architecture
+          <h2 className="hr-srv-h2 text-slate-950">
+            Configure Your{" "}
+            <span className="hr-srv-h2-cobalt">Project Scope &amp; Architecture</span>
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed font-normal">
+          <p className="hr-srv-lead text-slate-600">
             Select your desired website format and required features below to see instant technical recommendations and realistic delivery timeframes.
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
-          <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+        <div
+          data-srv-reveal=""
+          className="max-w-4xl mx-auto bg-white rounded-[26px] border border-slate-200/80 shadow-[0_24px_64px_-24px_rgba(15,23,42,0.12)] overflow-hidden"
+        >
+          <div className="p-5 sm:p-8 space-y-8">
             {/* Step 1: Select Website Type */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5 sm:mb-3">
+              <label className="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-3">
                 1. Select Web Platform Type
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
                   "Corporate Website",
                   "eCommerce Store",
@@ -119,10 +123,10 @@ export function WebDevEstimator({
                     key={type}
                     type="button"
                     onClick={() => setSelectedType(type)}
-                    className={`p-3 sm:p-3.5 rounded-2xl border text-xs font-bold transition-all text-center cursor-pointer ${
+                    className={`p-3.5 rounded-2xl border text-xs font-semibold transition-colors text-center cursor-pointer ${
                       selectedType === type
-                        ? "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20 scale-[1.02]"
-                        : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
+                        ? "bg-black text-white border-black"
+                        : "bg-[#f0f2f6] hover:bg-slate-200/70 border-slate-200/80 text-slate-700"
                     }`}
                   >
                     {type}
@@ -133,35 +137,35 @@ export function WebDevEstimator({
 
             {/* Step 2: Select Features */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5 sm:mb-3">
-                2. Select Core Capabilities & Integrations
+              <label className="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-3">
+                2. Select Core Capabilities &amp; Integrations
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {availableFeatures.map((feat) => {
                   const isChecked = selectedFeatures.includes(feat.id);
                   return (
                     <div
                       key={feat.id}
                       onClick={() => toggleFeature(feat.id)}
-                      className={`p-3 sm:p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
+                      className={`p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition-colors ${
                         isChecked
-                          ? "bg-emerald-50/60 border-emerald-400 text-slate-900"
-                          : "bg-slate-50/60 border-slate-200 text-slate-600 hover:border-slate-300"
+                          ? "bg-[#f0f2f6] border-[#3452ff] text-slate-950"
+                          : "bg-white border-slate-200/80 text-slate-600 hover:border-slate-300"
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2">
+                      <div className="flex items-center gap-3 min-w-0 pr-2">
                         <div
                           className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
                             isChecked
-                              ? "bg-emerald-600 text-white"
+                              ? "bg-[#3452ff] text-white"
                               : "border border-slate-300 bg-white"
                           }`}
                         >
                           {isChecked && <Check size={12} strokeWidth={3} />}
                         </div>
-                        <span className="text-xs font-semibold leading-snug">{feat.name}</span>
+                        <span className="text-xs font-medium leading-snug">{feat.name}</span>
                       </div>
-                      <span className="text-[9px] sm:text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">
+                      <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-white text-slate-500 border border-slate-200 shrink-0">
                         {feat.tier}
                       </span>
                     </div>
@@ -171,14 +175,14 @@ export function WebDevEstimator({
             </div>
 
             {/* Live Recommendation Output Banner */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-5 sm:p-6 rounded-2xl bg-black text-white border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-[10px] sm:text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <div className="text-[11px] font-mono text-[#93c5fd] font-semibold uppercase tracking-wider flex items-center gap-1.5">
                   <Layers size={12} />
                   <span>Architecture Specification</span>
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-white">
-                  Estimated Delivery: <span className="text-emerald-400 font-mono">{timeline}</span>
+                <div className="text-xs sm:text-sm font-medium text-white">
+                  Estimated Delivery: <span className="text-[#ffc444] font-mono font-semibold">{timeline}</span>
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-400">
                   Recommended Engine: <span className="text-slate-200 font-mono">{recommendedTech}</span>
@@ -188,7 +192,7 @@ export function WebDevEstimator({
               <button
                 type="button"
                 onClick={handleApplyToForm}
-                className="w-full sm:w-auto px-5 sm:px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+                className="hr-srv-btn-cobalt w-full sm:w-auto shrink-0"
               >
                 <span>Pre-fill Project Scope</span>
                 <ArrowRight size={14} />

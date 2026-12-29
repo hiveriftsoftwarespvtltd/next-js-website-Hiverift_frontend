@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "motion/react";
-import { Terminal, Copy, Check, ShieldCheck, Zap, Activity } from "lucide-react";
+import { Terminal, Copy, Check, Zap, Activity } from "lucide-react";
 import { openEnquiryModal } from "@/app/components/EnquiryModal";
 
 export interface TerminalLog {
@@ -38,12 +37,11 @@ export function ServiceLiveTerminal({
   branchInfo = "production (fastlane)",
   logs,
   specs,
-  ctaText = "Deploy Enterprise Architecture"
+  ctaText = "Deploy Enterprise Architecture",
 }: ServiceLiveTerminalProps) {
   const [copied, setCopied] = useState(false);
   const [visibleCount, setVisibleCount] = useState(logs.length);
 
-  // Re-run streaming animation
   useEffect(() => {
     setVisibleCount(0);
     const interval = setInterval(() => {
@@ -52,7 +50,7 @@ export function ServiceLiveTerminal({
         clearInterval(interval);
         return prev;
       });
-    }, 280);
+    }, 260);
     return () => clearInterval(interval);
   }, [logs]);
 
@@ -64,83 +62,92 @@ export function ServiceLiveTerminal({
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-slate-950 text-white relative overflow-hidden border-t border-slate-800">
-      {/* Background ambient mesh */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[350px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none" />
+    <section className="hr-srv-section-dark border-t border-white/10">
+      <div
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[340px] rounded-full opacity-30 blur-[140px]"
+        style={{ background: "radial-gradient(circle, #3452ff 0%, transparent 72%)" }}
+      />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
-        
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
-            <Activity size={14} className="animate-pulse" />
+        <div className="max-w-3xl mx-auto text-center mb-14" data-srv-reveal="">
+          <div className="hr-srv-kicker-dark">
+            <Activity size={13} />
             <span>{badgeText}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          <h2 className="hr-srv-h2 text-white">
             {heading}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
-              {highlightHeading}
-            </span>
+            <span className="hr-srv-h2-glow">{highlightHeading}</span>
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed font-normal">
-            {subheading}
-          </p>
+          <p className="hr-srv-lead mt-4 text-slate-300/80">{subheading}</p>
         </div>
 
         {/* Terminal Window */}
-        <div className="max-w-4xl mx-auto rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
-          
+        <div
+          data-srv-dark-clip=""
+          className="max-w-4xl mx-auto rounded-[24px] bg-[#0b0f1b] border border-white/15 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm"
+        >
           {/* Title Bar */}
-          <div className="px-4 py-3 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
+          <div className="px-4 py-3.5 bg-black/70 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-              <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-              <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              <span className="ml-3 text-slate-400 text-[11px] sm:text-xs font-semibold flex items-center gap-1.5">
-                <Terminal size={13} className="text-emerald-400" />
+              <div className="w-3 h-3 rounded-full bg-rose-500/85" />
+              <div className="w-3 h-3 rounded-full bg-[#ffc444]/85" />
+              <div className="w-3 h-3 rounded-full bg-[#3452ff]" />
+              <span className="ml-3 text-slate-300 text-[11px] sm:text-xs font-medium flex items-center gap-1.5">
+                <Terminal size={13} className="text-[#93c5fd]" />
                 {terminalTitle}
               </span>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="hidden sm:inline-block text-[11px] text-slate-500">
-                branch: <strong className="text-slate-300">{branchInfo}</strong>
+              <span className="hidden sm:inline-block text-[11px] text-slate-400">
+                branch: <strong className="text-slate-200">{branchInfo}</strong>
               </span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1 text-[11px]"
+                className="px-2.5 py-1 rounded-full hover:bg-white/10 text-slate-300 transition-colors flex items-center gap-1.5 text-[11px] border border-white/10"
                 title="Copy Terminal Logs"
               >
-                {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+                {copied ? (
+                  <Check size={12} className="text-[#93c5fd]" />
+                ) : (
+                  <Copy size={12} />
+                )}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
           </div>
 
           {/* Logs Area */}
-          <div className="p-5 sm:p-7 space-y-2.5 min-h-[300px] overflow-x-auto text-slate-300">
+          <div className="p-5 sm:p-7 space-y-2.5 min-h-[290px] overflow-x-auto text-slate-300">
             {logs.slice(0, visibleCount).map((log, index) => {
               let colorClass = "text-slate-300";
-              if (log.type === "cmd") colorClass = "text-cyan-400 font-bold";
-              else if (log.type === "success") colorClass = "text-emerald-400 font-semibold";
-              else if (log.type === "warning") colorClass = "text-amber-300";
-              else if (log.type === "cyan") colorClass = "text-teal-300 font-mono";
+              if (log.type === "cmd") colorClass = "text-[#93c5fd] font-semibold";
+              else if (log.type === "success")
+                colorClass = "text-[#c7d5ff] font-medium";
+              else if (log.type === "warning") colorClass = "text-[#ffc444]";
+              else if (log.type === "cyan") colorClass = "text-sky-300";
 
               return (
-                <div key={index} className="flex items-start gap-2.5 leading-relaxed">
+                <div
+                  key={index}
+                  className="flex items-start gap-2.5 leading-relaxed"
+                >
                   <span className="text-slate-600 select-none text-[11px] shrink-0 mt-0.5">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {log.tag && (
-                    <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-800 text-slate-400 shrink-0 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-white/5 text-slate-300 shrink-0 border border-white/10">
                       {log.tag}
                     </span>
                   )}
                   <span className={`${colorClass} break-all sm:break-normal`}>
-                    {log.type === "cmd" && <span className="text-emerald-500 select-none mr-1.5">$</span>}
+                    {log.type === "cmd" && (
+                      <span className="text-[#3452ff] select-none mr-1.5">$</span>
+                    )}
                     {log.text}
                   </span>
                 </div>
@@ -148,40 +155,43 @@ export function ServiceLiveTerminal({
             })}
 
             {visibleCount < logs.length && (
-              <div className="flex items-center gap-2 text-slate-500 italic pt-2">
-                <span className="w-1.5 h-3 bg-emerald-400 animate-pulse" />
+              <div className="flex items-center gap-2 text-slate-400 italic pt-2">
+                <span className="w-1.5 h-3.5 bg-[#3452ff] animate-pulse" />
                 <span>Executing automated pipelines...</span>
               </div>
             )}
           </div>
 
           {/* Bottom Live Specs Bar */}
-          <div className="px-5 py-3.5 bg-slate-950/90 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div className="px-5 py-4 bg-black/75 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             {specs.map((spec, sIdx) => (
               <div key={sIdx} className="flex flex-col">
-                <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">{spec.label}</span>
-                <span className="font-bold text-slate-200 mt-0.5">{spec.val}</span>
-                <span className="text-[10px] text-emerald-400 flex items-center gap-1">
-                  <span className="w-1 h-1 rounded-full bg-emerald-400" />
+                <span className="text-slate-400 text-[10px] uppercase font-semibold tracking-wider">
+                  {spec.label}
+                </span>
+                <span className="font-semibold text-white mt-0.5">
+                  {spec.val}
+                </span>
+                <span className="text-[10px] text-[#93c5fd] flex items-center gap-1.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#3452ff]" />
                   {spec.status}
                 </span>
               </div>
             ))}
           </div>
-
         </div>
 
         {/* CTA Strip */}
-        <div className="mt-8 text-center">
+        <div className="mt-9 text-center" data-srv-reveal="">
           <button
+            type="button"
             onClick={() => openEnquiryModal()}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20"
+            className="hr-srv-btn-cobalt"
           >
             <Zap size={15} />
             <span>{ctaText}</span>
           </button>
         </div>
-
       </div>
     </section>
   );

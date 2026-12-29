@@ -9,12 +9,6 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-function clampMetaDescription(value: string): string {
-  const cleanValue = value.replace(/\s+/g, " ").trim();
-  if (cleanValue.length <= 140) return cleanValue;
-  return `${cleanValue.slice(0, 137).trimEnd()}...`;
-}
-
 export async function generateStaticParams() {
   return LOCATIONS_DATA.map((loc) => ({
     slug: loc.slug,
@@ -95,10 +89,10 @@ export default async function LocationDetailPage({ params }: Props) {
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.streetAddress,
-      addressLocality: location.region === "Delhi" ? "New Delhi" : location.region,
-      addressRegion: location.region === "Delhi" ? "Delhi" : location.region === "Noida" ? "Uttar Pradesh" : "Haryana",
-      postalCode: location.region === "Delhi" ? "110005" : location.region === "Noida" ? "201301" : "122002",
-      addressCountry: "IN",
+      addressLocality: siteConfig.address.addressLocality,
+      addressRegion: siteConfig.address.addressRegion,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.addressCountry,
     },
     areaServed: [
       { "@type": "City", name: location.region },

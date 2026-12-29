@@ -152,7 +152,7 @@ export function LiveBusinessActivity() {
                 <span className="text-slate-400 text-[11px]">Real-Time Customer Journey:</span>
                 <span className="text-emerald-400 font-bold text-[11px] flex items-center gap-1">
                   {cartState === 0 && "1. Customer Added Item to Cart"}
-                  {cartState === 1 && "2. Seamless UPI / Card 1-Click Pay"}
+                  {cartState === 1 && "2. Fast UPI / Card 1-Click Pay"}
                   {cartState === 2 && "3. Payment Verified & WhatsApp Notification Sent! ✓"}
                 </span>
               </div>

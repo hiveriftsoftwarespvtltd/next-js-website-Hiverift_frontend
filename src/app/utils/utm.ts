@@ -3,6 +3,9 @@ export const UTM_KEYS = [
   "utm_medium",
   "utm_campaign",
   "utm_content",
+  "utm_term",
+  "gclid",
+  "fbclid",
 ] as const;
 
 export type UtmKey = (typeof UTM_KEYS)[number];
@@ -12,6 +15,9 @@ export interface UtmAttribution {
   utm_medium: string;
   utm_campaign: string;
   utm_content: string;
+  utm_term: string;
+  gclid: string;
+  fbclid: string;
   landing_page: string;
   sourcePage: string;
 }
@@ -66,6 +72,9 @@ export function getStoredUtmAttribution(): UtmAttribution {
       utm_medium: "",
       utm_campaign: "",
       utm_content: "",
+      utm_term: "",
+      gclid: "",
+      fbclid: "",
       landing_page: "",
       sourcePage: "",
     };
@@ -83,6 +92,9 @@ export function getStoredUtmAttribution(): UtmAttribution {
     utm_medium: readField("utm_medium"),
     utm_campaign: readField("utm_campaign"),
     utm_content: readField("utm_content"),
+    utm_term: readField("utm_term"),
+    gclid: readField("gclid"),
+    fbclid: readField("fbclid"),
     landing_page: landingPage,
     sourcePage: window.location.pathname || "/",
   };

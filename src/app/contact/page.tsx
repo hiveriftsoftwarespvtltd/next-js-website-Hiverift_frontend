@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     siteName: "HiveRift",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://hiverift.com/pages/locations/hero-delhi-team.webp", width: 1600, height: 900, alt: "Contact HiveRift Softwares Pvt. Ltd. in Delhi NCR" }],
   },
   alternates: {
     canonical: "https://hiverift.com/contact",
