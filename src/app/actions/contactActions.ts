@@ -56,9 +56,12 @@ export async function forwardLeadToCrmWebhook(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
-      keepalive: true,
       signal: controller.signal,
     });
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => "");
+      console.error("CRM Public Webhook Failed:", response.status, errBody);
+    }
     return response.ok;
   } catch (err) {
     console.warn("CRM Public Webhook Forward Error:", err);
