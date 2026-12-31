@@ -36,6 +36,7 @@ import {
   submitPricingCalculatorApi,
   trackPricingEventApi,
 } from "@/app/actions/pricingCalculatorActions";
+import { forwardLeadToCrmWebhook } from "@/app/actions/contactActions";
 import { FALLBACK_PRICING_CONFIG } from "./fallbackPricingConfig";
 
 type StepNumber = 1 | 2 | 3;
@@ -514,6 +515,17 @@ export default function PricingCalculatorClient() {
     setFormError(null);
 
     try {
+      const cityVal = MARKET_DEFAULT_CITY[activeMarket.code] || activeMarket.name;
+      const crmRequirement = [
+        `Pricing Calculator (${selectedServices.join(", ")})`,
+        companyName.trim() ? `Company: ${companyName.trim()}` : "",
+        expectedBudget ? `Budget: ${expectedBudget}` : "",
+        compiledNotes,
+      ]
+        .filter(Boolean)
+        .join(" | ")
+        .slice(0, 1500);
+
       const [submitRes, minPreviewRes, maxPreviewRes] = await Promise.all([
         submitPricingCalculatorApi({
           name: fullName.trim(),
@@ -522,7 +534,7 @@ export default function PricingCalculatorClient() {
           businessName: companyName.trim() || fullName.trim(),
           country: activeMarket.name,
           marketCode: activeMarket.code,
-          city: MARKET_DEFAULT_CITY[activeMarket.code] || activeMarket.name,
+          city: cityVal,
           industry: "General Business",
           selectedServices,
           projectAnswers: {},
@@ -548,6 +560,14 @@ export default function PricingCalculatorClient() {
           projectAnswers: {},
           complexity: "advanced",
           timelineUrgency,
+        }),
+        forwardLeadToCrmWebhook({
+          name: fullName.trim(),
+          phone: mobileNumber.trim(),
+          email: businessEmail.trim(),
+          city: cityVal,
+          requirement: crmRequirement,
+          source: "website",
         }),
       ]);
 

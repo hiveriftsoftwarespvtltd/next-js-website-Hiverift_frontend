@@ -13,6 +13,7 @@ import {
   Send,
 } from "lucide-react";
 import { apiClient, ENDPOINTS } from "@/app/config/api.config";
+import { submitContactForm } from "@/app/actions/contactActions";
 import { HOME_FAQS } from "./homeFaqsData";
 import { trackHomeEvent } from "./homeAnalytics";
 
@@ -124,13 +125,18 @@ export function HomeFaqProposalAndFooter() {
 
     setFormState({ status: "submitting", feedback: "" });
     try {
-      await apiClient.post(ENDPOINTS.SUBMIT_FORM, {
-        name: cleanName,
-        email: cleanEmail,
-        phone: cleanPhone,
-        service,
-        message: cleanMessage,
-      });
+      const fd = new FormData();
+      fd.set("name", cleanName);
+      fd.set("email", cleanEmail);
+      fd.set("phone", cleanPhone);
+      fd.set("service", service);
+      fd.set("message", cleanMessage);
+      fd.set("sourcePage", "/");
+
+      const result = await submitContactForm(fd);
+      if (!result.success) {
+        throw new Error(result.message || "Submission failed");
+      }
 
       // Track non-PII conversion event
       trackHomeEvent("proposal_form_submit", {

@@ -2,6 +2,72 @@ import { apiClient, ENDPOINTS, API_BASE_URL } from "@/app/config/api.config";
 import { getStoredUtmAttribution } from "@/app/utils/utm";
 import { getAuthHeaders } from "@/app/config/auth";
 
+export const CRM_PUBLIC_WEBHOOK_URL =
+  "https://api.hiveriftdesk.online/api/v1/leads/public-webhook";
+
+export interface CrmWebhookLeadInput {
+  name: string;
+  phone: string;
+  email?: string;
+  city?: string;
+  requirement: string;
+  source?: string;
+}
+
+function inferCityFromSource(sourcePage: string, landingPage: string): string {
+  const combined = `${sourcePage} ${landingPage}`.toLowerCase();
+  if (combined.includes("noida")) return "Noida";
+  if (combined.includes("gurgaon") || combined.includes("gurugram")) return "Gurgaon";
+  if (combined.includes("faridabad")) return "Faridabad";
+  if (combined.includes("ghaziabad")) return "Ghaziabad";
+  if (combined.includes("dwarka")) return "Dwarka, New Delhi";
+  return "Delhi";
+}
+
+/**
+ * Forwards website lead submissions directly to HiveRift Desk CRM webhook
+ * (`POST /api/v1/leads/public-webhook`) without blocking primary persistence.
+ */
+export async function forwardLeadToCrmWebhook(
+  lead: CrmWebhookLeadInput
+): Promise<boolean> {
+  const cleanName = lead.name.trim();
+  const cleanPhone = lead.phone.trim();
+  if (!cleanName || !cleanPhone || cleanPhone.toUpperCase() === "N/A") {
+    return false;
+  }
+
+  const body = {
+    name: cleanName,
+    phone: cleanPhone,
+    email: (lead.email || "").trim(),
+    city: (lead.city || "").trim() || "Delhi",
+    requirement: lead.requirement.trim() || "Website Inquiry",
+    source: lead.source || "website",
+  };
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+
+  try {
+    const response = await fetch(CRM_PUBLIC_WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      keepalive: true,
+      signal: controller.signal,
+    });
+    return response.ok;
+  } catch (err) {
+    console.warn("CRM Public Webhook Forward Error:", err);
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 function readFieldOrAttribution(
   formData: FormData,
   key: keyof ReturnType<typeof getStoredUtmAttribution>,
@@ -18,12 +84,12 @@ export async function submitContactForm(formData: FormData) {
   try {
     const attribution = getStoredUtmAttribution();
     const payload = {
-      name: formData.get("name") || "",
-      email: formData.get("email") || "",
-      phone: formData.get("phone") || "",
-      company: formData.get("company") || "",
-      service: formData.get("service") || "",
-      message: formData.get("message") || "",
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      phone: String(formData.get("phone") || ""),
+      company: String(formData.get("company") || ""),
+      service: String(formData.get("service") || ""),
+      message: String(formData.get("message") || ""),
       utm_source: readFieldOrAttribution(formData, "utm_source", attribution.utm_source),
       utm_medium: readFieldOrAttribution(formData, "utm_medium", attribution.utm_medium),
       utm_campaign: readFieldOrAttribution(formData, "utm_campaign", attribution.utm_campaign),
@@ -35,8 +101,46 @@ export async function submitContactForm(formData: FormData) {
       sourcePage: readFieldOrAttribution(formData, "sourcePage", attribution.sourcePage),
     };
 
-    const response = await apiClient.post(`${ENDPOINTS.SUBMIT_FORM}/contact`, payload);
-    return { success: true, data: response.data };
+    const explicitCity = String(formData.get("city") || "").trim();
+    const crmRequirement = [
+      payload.service.trim() ? `Service: ${payload.service.trim()}` : "",
+      payload.company.trim() && payload.company.trim() !== "Not Specified"
+        ? `Company: ${payload.company.trim()}`
+        : "",
+      payload.message.trim(),
+    ]
+      .filter(Boolean)
+      .join(" | ")
+      .slice(0, 1500);
+
+    const [primaryResult, crmResult] = await Promise.allSettled([
+      apiClient.post(`${ENDPOINTS.SUBMIT_FORM}/contact`, payload),
+      forwardLeadToCrmWebhook({
+        name: payload.name,
+        phone: payload.phone,
+        email: payload.email,
+        city:
+          explicitCity ||
+          inferCityFromSource(payload.sourcePage, payload.landing_page),
+        requirement: crmRequirement || "Website Inquiry",
+        source: "website",
+      }),
+    ]);
+
+    if (primaryResult.status === "fulfilled") {
+      return { success: true, data: primaryResult.value.data };
+    }
+
+    if (crmResult.status === "fulfilled" && crmResult.value) {
+      return { success: true, data: { crmSynced: true } };
+    }
+
+    const err: any = primaryResult.reason;
+    console.error("Contact Form Submission Error:", err);
+    return {
+      success: false,
+      message: err?.response?.data?.message || err?.message || "Failed to submit inquiry.",
+    };
   } catch (error: any) {
     console.error("Contact Form Submission Error:", error);
     return {
