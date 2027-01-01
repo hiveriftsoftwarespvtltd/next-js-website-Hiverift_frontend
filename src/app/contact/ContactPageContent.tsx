@@ -240,7 +240,7 @@ export default function ContactPageContent() {
                     required
                     autoComplete="tel"
                     inputMode="tel"
-                    pattern="[+0-9() -]{8,18}"
+                    pattern="[\+0-9\(\) \-]{8,18}"
                     placeholder="Phone Number *"
                     className="w-full rounded-[10px] border border-slate-200/60 bg-[#f4f5f7] px-4 py-3 text-sm font-medium text-slate-900 placeholder:text-slate-500 outline-none transition-all duration-200 hover:border-slate-300 focus:border-[#3452ff] focus:bg-white focus:ring-[3px] focus:ring-[#3452ff]/12"
                   />
